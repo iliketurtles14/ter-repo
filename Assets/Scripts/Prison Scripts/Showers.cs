@@ -9,7 +9,7 @@ public class Showers : MonoBehaviour
     private BoxCollider2D bc;
     private PauseController pc;
     private List<Transform> npcsInShower = new List<Transform>();
-    private bool playerIsInShower;
+    public bool playerIsInShower;
     private Transform player;
     private Transform aStar;
     private SpriteRenderer sr;
@@ -31,6 +31,7 @@ public class Showers : MonoBehaviour
         bc.Overlap(filter, hitCols);
         npcsInShower.Clear();
         bool shouldTurnOn = false;
+        playerIsInShower = false;
         foreach(Collider2D col in hitCols)
         {
             if (col.gameObject.name.Contains("Inmate") && col.GetComponent<NPCCollectionData>() != null && col.gameObject.layer == gameObject.layer)
@@ -79,6 +80,11 @@ public class Showers : MonoBehaviour
             if(player.GetComponent<OutfitController>().currentOutfitID != -1)
             {
                 player.Find("Outfit").GetComponent<SpriteRenderer>().enabled = true;
+            }
+            if(vitalScript.energyRateAmount == 5)
+            {
+                vitalScript.energyRate = 5;
+                vitalScript.energyRateAmount = 1;
             }
         }
     }

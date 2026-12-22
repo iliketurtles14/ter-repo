@@ -26,6 +26,8 @@ public class NPCData : ScriptableObject
     public bool isTied;
     public bool hasFood;
     public bool isSleeping;
+    public bool isSitting;
+    public bool isExercising;
     public GameObject bed;
     public GameObject desk;
     public Mission mission;

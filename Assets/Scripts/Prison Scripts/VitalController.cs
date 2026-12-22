@@ -31,7 +31,7 @@ public class VitalController : MonoBehaviour
     private StatEffects statEffectsScript;
     private SpriteRenderer sr;
     private PauseController pc;
-    private float hungerTime = 0;
+    public float hungerTime = 0;
 
     public void Start()
     {
@@ -242,7 +242,6 @@ public class VitalController : MonoBehaviour
     {
         while (true)
         {
-            yield return new WaitForSeconds(energyRate);
             float time = 0f;
             while(time < energyRate)
             {

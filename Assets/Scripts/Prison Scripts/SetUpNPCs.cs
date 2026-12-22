@@ -53,7 +53,8 @@ public class SetUpNPCs : MonoBehaviour
         foreach(Transform obj in tiles.Find("GroundObjects")) //make objects like seats that normally have collision have no collision for npc's
         {                 //REMEMBER TO ALSO ADD THIS TO THE LOWER FOREACH LOOP IF ADDING NEW OBJECTS THAT SHOULDNT HAVE COLLISION WITH INMATES
                           //NOW YOU ALSO HAVE TO ADD IT TO THE ASTAR LOOP BELOW
-            if (obj.name == "Seat" || obj.gameObject.CompareTag("Equipment") || obj.gameObject.CompareTag("Door") || obj.name.Contains("Bed"))
+                          //MAKE SURE TO NOT ADD ANY OBJECTS WITH A TRIGGER COLLIDER TO THE FOREACH BELOW
+            if (obj.name == "Seat" || obj.name == "ETSeat" || obj.gameObject.CompareTag("Equipment") || obj.gameObject.CompareTag("Door") || obj.name.Contains("Bed") || obj.name.Contains("Desk") || obj.name.Contains("Detector") || obj.name == "InmateShower")
             {
                 obj.GetComponent<BoxCollider2D>().isTrigger = true;
             }
@@ -89,7 +90,7 @@ public class SetUpNPCs : MonoBehaviour
         }
         foreach(Transform obj in tiles.Find("GroundObjects"))
         {
-            if(obj.name == "Seat" || obj.gameObject.CompareTag("Equipment") || obj.gameObject.CompareTag("Door") || obj.name.Contains("Bed"))
+            if(obj.name == "Seat" || obj.name == "ETSeat" || obj.gameObject.CompareTag("Equipment") || obj.gameObject.CompareTag("Door") || obj.name.Contains("Bed") || obj.name.Contains("Desk") || obj.name.Contains("Detector") || obj.name == "InmateShower")
             {
                 //do nothing
             }
@@ -116,7 +117,7 @@ public class SetUpNPCs : MonoBehaviour
 
         foreach (Transform obj in tiles.Find("GroundObjects"))
         {
-            if (obj.name == "Seat" || obj.gameObject.CompareTag("Equipment") || obj.gameObject.CompareTag("Door") || obj.name.Contains("Bed"))
+            if (obj.name == "Seat" || obj.name == "ETSeat" || obj.gameObject.CompareTag("Equipment") || obj.gameObject.CompareTag("Door") || obj.name.Contains("Bed") || obj.name.Contains("Desk"))
             {
                 obj.GetComponent<BoxCollider2D>().isTrigger = false;
             }

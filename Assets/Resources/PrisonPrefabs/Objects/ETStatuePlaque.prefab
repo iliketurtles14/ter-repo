@@ -11,9 +11,10 @@ GameObject:
   - component: {fileID: 3596967681169400212}
   - component: {fileID: -1617505782957786772}
   - component: {fileID: -7245176120136178171}
+  - component: {fileID: 7481033567267913893}
   m_Layer: 6
   m_Name: ETStatuePlaque
-  m_TagString: Untagged
+  m_TagString: ETPlaque
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -27,7 +28,7 @@ Transform:
   m_GameObject: {fileID: 4909510812668768199}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: -1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -138,3 +139,15 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &7481033567267913893
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4909510812668768199}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10820c5d843c47e498c4f5d408882fd2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ETPlaqueAnim

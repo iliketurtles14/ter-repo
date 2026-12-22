@@ -98,6 +98,21 @@ public class NPCIDInv : MonoBehaviour
             outfitSprite = clearSprite;
         }
 
+        try
+        {
+            if (npc.GetComponent<NPCCollectionData>().npcData.inventory[6].itemData.prefab == null ||
+                npc.GetComponent<NPCCollectionData>().npcData.inventory[6].itemData.id == -1)
+            {
+                weaponSprite = clearSprite;//please work omgggggg
+                npc.GetComponent<NPCCollectionData>().npcData.inventory[6].itemData = null;
+            }
+        }
+        catch
+        {
+            weaponSprite = clearSprite;//please work omgggggg
+            npc.GetComponent<NPCCollectionData>().npcData.inventory[6].itemData = null;
+        }
+
         transform.Find("Weapon").GetComponent<Image>().sprite = weaponSprite;
         transform.Find("Outfit").GetComponent<Image>().sprite = outfitSprite;
 

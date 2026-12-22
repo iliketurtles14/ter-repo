@@ -56,6 +56,11 @@ public class HighlightGrid : MonoBehaviour
                 bottomLeft += new Vector3(.1f, .1f, 0f);
             }
 
+            if (objectSelectScript.hasSelectedETPlaque)
+            {
+                bottomLeft += new Vector3(.5f, .3f, 0f);
+            }
+
             HighlightSquare(bottomLeft);
         }
 

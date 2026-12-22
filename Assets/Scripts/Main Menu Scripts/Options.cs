@@ -33,6 +33,7 @@ public class Options : MonoBehaviour
         { "PhysicsCheckBox", "PhysicsMode" },
         { "NewVisitorsCheckBox", "EnableNewVisitors" },
         { "DebugCheckBox", "DebugMode" },
+        { "SpeedrunCheckBox", "ShowSpeedrunTimers" },
         { "MusicSlider", "Music" },
         { "SoundsSlider", "Sounds" },
         { "ScreenPicker", "Screen" },
@@ -45,6 +46,7 @@ public class Options : MonoBehaviour
     public bool physicsMode;
     public bool enableNewVisitors;
     public bool debugMode;
+    public bool speedrunTimers;
     public bool useOriginalDeskRandomization;
 
     //visual
@@ -71,6 +73,7 @@ public class Options : MonoBehaviour
         physicsMode = iniFile.Read("PhysicsMode", "Settings") == "True";
         enableNewVisitors = iniFile.Read("EnableNewVisitors", "Settings") == "True";
         debugMode = iniFile.Read("DebugMode", "Settings") == "True";
+        speedrunTimers = iniFile.Read("ShowSpeedrunTimers", "Settings") == "True";
         screen = Convert.ToInt32(iniFile.Read("Screen", "Settings"));
         titleScreenBackground = Convert.ToInt32(iniFile.Read("TitleScreenBackground", "Settings"));
         music = Convert.ToInt32(iniFile.Read("Music", "Settings"));
@@ -238,6 +241,7 @@ public class Options : MonoBehaviour
             { "PhysicsCheckBox", physicsMode },
             { "NewVisitorsCheckBox", enableNewVisitors },
             { "DebugCheckBox", debugMode },
+            { "SpeedrunCheckBox", speedrunTimers }
         };
         intDict = new Dictionary<string, int>
         {

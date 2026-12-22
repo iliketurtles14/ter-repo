@@ -97,6 +97,14 @@ public class Shops : MonoBehaviour
             {
                 npc.transform.Find("IconCanvas").Find("ShopIcon").gameObject.SetActive(false);
             }
+            else
+            {
+                npc.transform.Find("IconCanvas").Find("ShopIcon").gameObject.SetActive(true);
+                if (npc.GetComponent<NPCCollectionData>().npcData.hasFavor)
+                {
+                    npc.GetComponent<NPCCollectionData>().npcData.hasFavor = false;
+                }
+            }
         }
     }
     private IEnumerator ShopLoop()
@@ -137,7 +145,15 @@ public class Shops : MonoBehaviour
         int count = availableNPCs.Count;
         if(count == 0)
         {
-            return;
+            if(npcs.Count != 0)
+            {
+                npcs[0].GetComponent<NPCCollectionData>().npcData.hasFavor = false;
+                availableNPCs.Add(npcs[0]);
+            }
+            else
+            {
+                return;
+            }
         }
         int rand1 = UnityEngine.Random.Range(0, count);
         int rand2 = UnityEngine.Random.Range(0, count);

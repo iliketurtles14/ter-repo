@@ -15,13 +15,18 @@ public class CameraFollow : MonoBehaviour
     public float maxY = float.PositiveInfinity;
 
     private Transform target;
-
+    private PauseController pc;
     private void Start()
     {
         target = RootObjectCache.GetRoot("Player").transform;
+        pc = RootObjectCache.GetRoot("ScriptObject").GetComponent<PauseController>();
     }
     void Update()
     {
+        if (pc.isPaused)
+        {
+            return;
+        }
         Vector3 targetPosition = target.position + offset;
         Vector3 smoothedPosition = Vector3.SmoothDamp(transform.position, targetPosition, ref velocity, smoothTime);
 

@@ -185,9 +185,9 @@ public class JobMenu : MonoBehaviour
                     button.Find("JobText").GetComponent<TextMeshProUGUI>().color = new Color(0, 113f / 255f, 170f / 255f);
                 }
             }
+            GoToAllJobView();
             CloseJobBoard();
             noteScript.CreateWardenNote("getJob", noteScript.GetNoteText("JobGet", -1), currentMap.warden);
-            GoToAllJobView();
         }
 
     }

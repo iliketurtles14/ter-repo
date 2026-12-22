@@ -23,6 +23,10 @@ public class Death : MonoBehaviour
     private Escaping escapingScript;
     private Lockdown lockdownScript;
     private LoadPrison loadPrisonScript;
+    private NPCSleep sleepScript;
+    private Exercising exercisingScript;
+    private MissionAsk missionAskScript;
+    private SpecialMessages specialMessagesScript;
     private void Start()
     {
         player = RootObjectCache.GetRoot("Player");
@@ -40,11 +44,29 @@ public class Death : MonoBehaviour
         escapingScript = RootObjectCache.GetRoot("ScriptObject").GetComponent<Escaping>();
         lockdownScript = RootObjectCache.GetRoot("ScriptObject").GetComponent<Lockdown>();
         loadPrisonScript = RootObjectCache.GetRoot("ScriptObject").GetComponent<LoadPrison>();
+        sleepScript = RootObjectCache.GetRoot("ScriptObject").GetComponent<NPCSleep>();
+        exercisingScript = player.GetComponent<Exercising>();
+        missionAskScript = mc.Find("MissionPanel").GetComponent<MissionAsk>();
+        specialMessagesScript = ic.Find("SpecialMessagePanel").GetComponent<SpecialMessages>();
 
         deathCanvas.gameObject.SetActive(false);
     }
     public void KillPlayer()
     {
+        if (exercisingScript.onEquipment)
+        {
+            exercisingScript.goToTile = player.GetComponent<PlayerFloorCollision>().playerFloor;
+            StartCoroutine(exercisingScript.LeaveEquipment());
+        }
+        if (sittablesScript.onBed)
+        {
+            escapingScript.bad += 10;
+        }
+        if (sittablesScript.onSittable)
+        {
+            sittablesScript.goToTile = player.GetComponent<PlayerFloorCollision>().playerFloor;
+            StartCoroutine(sittablesScript.LeaveSittable());
+        }
         player.GetComponent<PlayerCollectionData>().playerData.health = 0;
         player.GetComponent<HPAChecker>().isDead = true;
         player.GetComponent<PlayerCollectionData>().playerData.isDead = true;
@@ -67,6 +89,17 @@ public class Death : MonoBehaviour
                 else
                 {
                     player.transform.Find("Outfit").localPosition = new Vector3(0, -.02f, 0);
+                }
+            }
+            else if (outfitItemID == 33 || outfitItemID == 34 || outfitItemID == 35 || outfitItemID == 36)
+            {
+                if (NPCSave.instance.playerCharacter == 1)
+                {
+                    player.transform.Find("Outfit").localPosition = new Vector3(0, -.035f, 0);
+                }
+                else
+                {
+                    player.transform.Find("Outfit").localPosition = new Vector3(0, -.04f, 0);
                 }
             }
         }
@@ -123,8 +156,6 @@ public class Death : MonoBehaviour
         vitalScript.healthRate = 1;
         vitalScript.healthRateAmount = 1;
 
-        player.GetComponent<PlayerCollectionData>().playerData.energy -= 50;
-
         //lose bad items and reset outfit and weapon
         int i = 0;
         List<int> badItems = new List<int>();
@@ -161,16 +192,18 @@ public class Death : MonoBehaviour
             mc.Find("PlayerMenuPanel").Find("Weapon").GetComponent<Image>().sprite = clearSprite;
         }
 
-        yield return new WaitForSeconds(2);//waits for the animation to stop and for the game to allow the player to get off the bed
-        player.GetComponent<PlayerCollectionData>().playerData.isDead = false;
+        yield return new WaitForSeconds(1);
         player.GetComponent<PlayerCollectionData>().playerData.heat = 0;
         player.GetComponent<PlayerCollectionData>().playerData.energy -= 50;
         player.GetComponent<PlayerCollectionData>().playerData.health = Mathf.FloorToInt((player.GetComponent<PlayerCollectionData>().playerData.strength / 2) * .75f);
         player.GetComponent<PlayerCollectionData>().playerData.money -= Mathf.FloorToInt(player.GetComponent<PlayerCollectionData>().playerData.money * .1f);
+
+        yield return new WaitForSeconds(1);//waits for the animation to stop and for the game to allow the player to get off the bed
+        player.GetComponent<PlayerCollectionData>().playerData.isDead = false;
         sittablesScript.onSittable = true;
         deathCanvas.gameObject.SetActive(false);
     }
-    public void KillNPC(GameObject npc)
+    public void KillNPC(GameObject npc, GameObject personWhoKilled)
     {
         Debug.Log("Killing " + npc.name);
         npc.GetComponent<NPCCombat>().isAggro = false;
@@ -179,9 +212,16 @@ public class Death : MonoBehaviour
         npc.GetComponent<NavMeshAgent>().enabled = false;
         npc.GetComponent<AILerp>().enabled = false;
         npc.GetComponent<NPCAI>().enabled = false;
-        npc.GetComponent<NPCCollectionData>().npcData.isRecruited = false;
-        npc.GetComponent<NPCCollectionData>().npcData.isDead = true;
         npc.GetComponent<NPCAnimation>().enabled = false;
+        NPCCollectionData npcColData = npc.GetComponent<NPCCollectionData>();
+        npcColData.npcData.isRecruited = false;
+        npcColData.npcData.isDead = true;
+        if (npcColData.npcData.isSleeping)
+        {
+            sleepScript.Wake(npc);
+        }
+        npcColData.npcData.isSitting = false;
+        npcColData.npcData.isExercising = false;
         BodyController bc = npc.GetComponent<BodyController>();
         OutfitController oc = npc.GetComponent<OutfitController>();
         npc.GetComponent<SpriteRenderer>().sprite = bc.characterDict[bc.character][0][1];
@@ -200,13 +240,57 @@ public class Death : MonoBehaviour
                     npc.transform.Find("Outfit").localPosition = new Vector3(0, -.2f, 0);
                 }
             }
+            else if (outfitItemID == 33 || outfitItemID == 34 || outfitItemID == 35 || outfitItemID == 36)
+            {
+                if (npc.GetComponent<NPCCollectionData>().npcData.charNum == 1)
+                {
+                    npc.transform.Find("Outfit").localPosition = new Vector3(0, -.35f, 0);
+                }
+                else
+                {
+                    npc.transform.Find("Outfit").localPosition = new Vector3(0, -.4f, 0);
+                }
+            }
         }
         if (!loadPrisonScript.currentMap.tutorial)
         {
             StartCoroutine(NPCWake(npc));
         }
         PSoundController.PlaySound("en_hit");
+        if(personWhoKilled != null && personWhoKilled.name == "Player")
+        {
+            KillFavor(npc);
+        }
     }
+    private void KillFavor(GameObject npc)
+    {
+        List<Mission> killMissions = new List<Mission>();
+        foreach (Mission mission in missionAskScript.savedMissions)
+        {
+            if (mission.type == "guardBeat" || mission.type == "inmateBeat")
+            {
+                killMissions.Add(mission);
+            }
+        }
+
+        if (killMissions.Count == 0)
+        {
+            return;
+        }
+
+        foreach (Mission mission in killMissions)
+        {
+            if (mission.target == npc.GetComponent<NPCCollectionData>().npcData.displayName)
+            {
+                specialMessagesScript.MakeMessage("You completed a Favor!\n+$" + mission.pay, "favor");
+                GetComponent<PlayerCollectionData>().playerData.money += mission.pay;
+                missionAskScript.savedMissions.Remove(mission);
+                PSoundController.PlaySound("buy");
+                escapingScript.good += 10;
+            }
+        }
+    }
+
     private IEnumerator NPCWake(GameObject npc)
     {
         yield return new WaitForEndOfFrame();

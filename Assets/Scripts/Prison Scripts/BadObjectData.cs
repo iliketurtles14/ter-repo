@@ -16,4 +16,5 @@ public class BadObjectData : MonoBehaviour
     public bool shouldCall = false; //if true, this will make the inmate call a guard to this position.
     public GameObject attachedObject;
     public bool forInmate; //if this is true, this bad object will only do something if an inmate sees it
+    public string specificInmate = null;
 }

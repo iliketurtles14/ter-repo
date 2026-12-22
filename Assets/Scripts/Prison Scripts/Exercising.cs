@@ -25,7 +25,7 @@ public class Exercising : MonoBehaviour
     private int amountOfBars = 0;
     private Vector3 leaveVector;
     public bool clearTile;
-    private GameObject goToTile;
+    public GameObject goToTile;
     private bool isLeaving;
     public bool hasAdded;
     private int subDistanceNum;
@@ -63,7 +63,7 @@ public class Exercising : MonoBehaviour
         HPAScript.isExercising = onEquipment;
         isBusy = HPAScript.isBusy;
         
-        if (!isBusy && mcs.isTouchingEquipment && Input.GetMouseButtonDown(0) && !onEquipment)
+        if (!isBusy && mcs.isTouchingEquipment && Input.GetMouseButtonDown(0) && !onEquipment && !IsBeingUsed(mcs.touchedEquipment))
         {
             float distance = Vector2.Distance(transform.position, mcs.touchedEquipment.transform.position);
             if(distance <= 2.4f)
@@ -139,6 +139,14 @@ public class Exercising : MonoBehaviour
             }
         }
         catch { }
+    }
+    private bool IsBeingUsed(GameObject obj)
+    {
+        if (obj.CompareTag("Equipment"))
+        {
+            return obj.GetComponent<EquipmentNumber>().isBeingUsed;
+        }
+        return false;
     }
     public IEnumerator ClimbEquipment()
     {

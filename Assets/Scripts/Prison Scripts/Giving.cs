@@ -265,7 +265,7 @@ public class Giving : MonoBehaviour
     }
     private void GiveBackOnClose()
     {
-        if (!slotIsFull)
+        if (!slotIsFull || item == null || item.itemData == null)
         {
             return;
         }
@@ -323,6 +323,10 @@ public class Giving : MonoBehaviour
         }
 
         currentNPC.GetComponent<NPCCollectionData>().npcData.opinion += opinionToGive;
+        if(currentNPC.GetComponent<NPCCollectionData>().npcData.opinion > 100)
+        {
+            currentNPC.GetComponent<NPCCollectionData>().npcData.opinion = 100;
+        }
 
         player.GetComponent<PlayerCollectionData>().playerData.money -= money;
 
@@ -343,9 +347,11 @@ public class Giving : MonoBehaviour
                 currentNPC.GetComponent<NPCCollectionData>().npcData.inventory[5].itemData = item.itemData;
             }
 
+            Debug.Log("here");
             GiftFavor();
             GiftJob();
         }
+        slotIsFull = false;
         item = null;
         money = 0;
         StartCoroutine(CloseMenu(false, false, true));
@@ -379,13 +385,14 @@ public class Giving : MonoBehaviour
         {
             return;
         }
-
+        Debug.Log("here111111");
         foreach(Mission mission in giftMissions)
         {
-            if (mission.target == currentNPC.GetComponent<NPCCollectionData>().npcData.displayName &&
+            if (mission.giver == currentNPC.GetComponent<NPCCollectionData>().npcData.displayName &&
                 mission.item == item.itemData.id)
             {
-                StartCoroutine(specialMessagesScript.MakeMessage("You completed a Favor!\n+$" + mission.pay, "favor"));
+                Debug.Log("hi lool");
+                specialMessagesScript.MakeMessage("You completed a Favor!\n+$" + mission.pay, "favor");
                 player.GetComponent<PlayerCollectionData>().playerData.money += mission.pay;
                 missionAskScript.savedMissions.Remove(mission);
                 escapingScript.good += 10;

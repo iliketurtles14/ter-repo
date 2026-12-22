@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using TMPro;
 using UnityEngine;
@@ -27,8 +28,8 @@ public class NPCInv : MonoBehaviour
     private bool invIsFull;
     private int npcInvSlotNumber;
     private PauseController pauseController;
-    private NPCInvItem weapon;
-    private NPCInvItem outfit;
+    public NPCInvItem weapon;
+    public NPCInvItem outfit;
     private Transform npcInvMenu;
     private MissionAsk missionAskScript;
     private SpecialMessages specialMessagesScript;
@@ -37,6 +38,9 @@ public class NPCInv : MonoBehaviour
     private bool tookItem;
     private MakeBadObject mbo;
     private Escaping escapingScript;
+    private Transform weaponSlot;
+    private Transform outfitSlot;
+    private DataSender ds;
     public void Start()
     {
         aStar = RootObjectCache.GetRoot("A*").transform;
@@ -53,6 +57,9 @@ public class NPCInv : MonoBehaviour
         selectionScript = RootObjectCache.GetRoot("ScriptObject").GetComponent<InventorySelection>();
         mbo = RootObjectCache.GetRoot("ScriptObject").GetComponent<MakeBadObject>();
         escapingScript = RootObjectCache.GetRoot("ScriptObject").GetComponent<Escaping>();
+        weaponSlot = mc.Find("NPCMenuPanel").Find("Weapon");
+        outfitSlot = mc.Find("NPCMenuPanel").Find("Outfit");
+        ds = DataSender.instance;
 
         //make slot list
         foreach (Transform child in npcInvMenu.Find("ItemPanel"))
@@ -68,19 +75,37 @@ public class NPCInv : MonoBehaviour
         CloseNPCInv();
     }
     public void Update()
-    {        
+    {
         for(int i = 0; i < 8; i++)
         {
             try
             {
-                if (npcInv[i].itemData.sprite == null)
+                if (npcInv.Count != 0 && npcInv[i].itemData.sprite == null)
                 {
                     npcInv[i] = new NPCInvItem();
+                    npcInv[i].itemData = null;
                 }
             }
-            catch { }
+            catch 
+            {
+                npcInv[i] = new NPCInvItem();
+                npcInv[i].itemData = null;
+            }
         }
-        
+
+        try
+        {
+            if (npcInv.Count != 0 && npcInv[6].itemData.id == -1)
+            {
+                npcInv[6].itemData.sprite = clearSprite;
+                npcInv[6].itemData = null;
+            }
+        }
+        catch
+        {
+            npcInv[6].itemData = null;
+        }
+
         if (!menuIsOpen && !selectionScript.aSlotSelected)
         {
             npc = null;
@@ -259,7 +284,7 @@ public class NPCInv : MonoBehaviour
                         }
                     }
                     PSoundController.PlaySound("buy");
-                    StartCoroutine(specialMessagesScript.MakeMessage("You completed a Favor!\n+$" + cost, "favor"));
+                    specialMessagesScript.MakeMessage("You completed a Favor!\n+$" + cost, "favor");
                     escapingScript.good += 10;
                 }
                 npcInv[npcInvSlotNumber].itemData = null;
@@ -302,11 +327,13 @@ public class NPCInv : MonoBehaviour
                 {
                     weapon.itemData = null;
                     transform.Find("Weapon").GetComponent<Image>().sprite = clearSprite;
+                    PSoundController.PlaySound("step");
                 }
                 else if(mcs.touchedNPCInvSlot.name == "Outfit")
                 {
                     outfit.itemData = null;
                     transform.Find("Outfit").GetComponent<Image>().sprite = clearSprite;
+                    PSoundController.PlaySound("step");
                 }
                 tookItem = true;
             }

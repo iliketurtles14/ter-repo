@@ -102,6 +102,17 @@ public class SetInitialLocation : MonoBehaviour
                     player.transform.Find("Outfit").localPosition = new Vector3(0, -.02f, 0);
                 }
             }
+            else if (outfitItemID == 33 || outfitItemID == 34 || outfitItemID == 35 || outfitItemID == 36)
+            {
+                if (NPCSave.instance.playerCharacter == 1)
+                {
+                    player.transform.Find("Outfit").localPosition = new Vector3(0, -.035f, 0);
+                }
+                else
+                {
+                    player.transform.Find("Outfit").localPosition = new Vector3(0, -.04f, 0);
+                }
+            }
         }
     }
 }

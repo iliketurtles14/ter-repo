@@ -382,6 +382,7 @@ MonoBehaviour:
   isAtLockdown: 0
   isAtBed: 0
   dirToLook: 
+  ready: 0
   followSchedule: 1
   atCanteenSeat: 0
   atExerciseEquipment: 0
@@ -389,6 +390,8 @@ MonoBehaviour:
   atGuardRollcall: 0
   pc: {fileID: 0}
   jobQuota: 0
+  hasSetPath: 0
+  setPathID: 0
 --- !u!114 &-5813940400225957718
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -13,10 +13,12 @@ public class PMusicController : MonoBehaviour
     };
     private static AudioSource audioSource;
     private static IniFile iniFile;
+    private Escaping escapeScript;
     private void Start()
     {
         audioSource = GetComponent<AudioSource>();
         iniFile = new IniFile(System.IO.Path.Combine(UnityEngine.Application.streamingAssetsPath, "UserData.ini"));
+        escapeScript = RootObjectCache.GetRoot("ScriptObject").GetComponent<Escaping>();
         StartCoroutine(StartWait());
     }
     private IEnumerator StartWait()
@@ -30,7 +32,14 @@ public class PMusicController : MonoBehaviour
     }
     private void Update()
     {
-        audioSource.volume = Convert.ToInt32(iniFile.Read("Music", "Settings")) / 100f;
+        if (!escapeScript.hasEscaped)
+        {
+            audioSource.volume = Convert.ToInt32(iniFile.Read("Music", "Settings")) / 100f;
+        }
+        else
+        {
+            audioSource.volume = 0;
+        }
     }
     public static void PlayMusic(string musicClip)
     {

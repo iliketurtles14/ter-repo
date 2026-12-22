@@ -151,6 +151,7 @@ public class ShopMenu : MonoBehaviour
             //exiting the menu
             if(!mcs.isTouchingInvSlot && !mcs.isTouchingIDPanel && !mcs.isTouchingShopSlot && !mcs.isTouchingExtra && Input.GetMouseButtonDown(0) && !mcs.isTouchingButton)
             {
+                PSoundController.PlaySound("close");
                 StartCoroutine(CloseMenu(false, false));
             }
         }

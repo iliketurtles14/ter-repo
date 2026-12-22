@@ -111,7 +111,7 @@ public class InmatePlayerFight : MonoBehaviour
         List<Transform> availableInmates = new List<Transform>();
         foreach(Transform inmate in inmates)
         {
-            if(inmate.GetComponent<NPCCollectionData>().npcData.opinion < 15 && !inmate.GetComponent<NPCCollectionData>().npcData.isDead && !inmate.GetComponent<NPCCollectionData>().npcData.isAggro && Vector2.Distance(inmate.position, player.position) <= 7.2f)
+            if(inmate.GetComponent<NPCCollectionData>().npcData.opinion < 15 && !inmate.GetComponent<NPCCollectionData>().npcData.isDead && !inmate.GetComponent<NPCCollectionData>().npcData.isAggro && !inmate.GetComponent<NPCCollectionData>().npcData.isRecruited && Vector2.Distance(inmate.position, player.position) <= 7.2f)
             {
                 availableInmates.Add(inmate);
             }

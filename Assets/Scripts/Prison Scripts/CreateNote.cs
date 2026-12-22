@@ -13,10 +13,7 @@ public class CreateNote : MonoBehaviour
     public bool inNote;
     private string playerName;
     private Map currentMap;
-    private List<string> wardenNames = new List<string>
-    {
-        "Dean Hall", "Monkey Alan", "Alberto Valero", "Craig Monkford", "Patrick Garratt", "Chinsworth", "Stuart Foot", "Jim Sterling", "Geoff Lamp", "Paul Soares Jr.", "Davis", "Isaac", "Sparrow"
-    };
+    private string wardenName;
     private void Start()
     {
         mc = RootObjectCache.GetRoot("MenuCanvas").transform;
@@ -31,8 +28,19 @@ public class CreateNote : MonoBehaviour
         yield return new WaitForEndOfFrame();
         yield return new WaitForEndOfFrame();
         yield return new WaitForEndOfFrame();
+        yield return new WaitForEndOfFrame();
+        yield return new WaitForEndOfFrame();
+        yield return new WaitForEndOfFrame(); //extra wait for SetWardenName.cs
         playerName = RootObjectCache.GetRoot("Player").GetComponent<PlayerCollectionData>().playerData.displayName.Replace("\n", "");
         currentMap = RootObjectCache.GetRoot("ScriptObject").GetComponent<LoadPrison>().currentMap;
+        if (string.IsNullOrEmpty(currentMap.warden))
+        {
+            wardenName = currentMap.wardenName;
+        }
+        else
+        {
+            wardenName = currentMap.warden;
+        }
     }
     private void Update()
     {
@@ -114,11 +122,11 @@ public class CreateNote : MonoBehaviour
         }
         if (msg.Contains("$warden"))
         {
-            msg = msg.Replace("$warden", wardenNames[UnityEngine.Random.Range(0, wardenNames.Count)]);
+            msg = msg.Replace("$warden", wardenName);
         }
         if (warden.Contains("$warden"))
         {
-            warden = warden.Replace("$warden", wardenNames[UnityEngine.Random.Range(0, wardenNames.Count)]);
+            warden = warden.Replace("$warden", wardenName);
         }
         if (warden.Contains("$name"))
         {

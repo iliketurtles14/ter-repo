@@ -117,6 +117,7 @@ TagManager:
   - DTAFShark
   - AlcaBoat
   - Table
+  - ETPlaque
   layers:
   - Default
   - TransparentFX

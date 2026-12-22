@@ -12,6 +12,7 @@ public class Doors : MonoBehaviour
     private Transform mc;
     private DeskPickUp deskPickUpScript;
     private List<GameObject> openedDoors = new List<GameObject>();
+    private WarningMessage warningScript;
     private Dictionary<string, List<int>> doorKeyDict = new Dictionary<string, List<int>>() //go from door name to id's of keys that work on that door
     {
         { "CellDoor", new List<int>(){0,5} }, { "UtilityDoor", new List<int>(){2,7} },
@@ -29,6 +30,7 @@ public class Doors : MonoBehaviour
         inventoryScript = GetComponent<Inventory>();
         mc = RootObjectCache.GetRoot("MenuCanvas").transform;
         deskPickUpScript = GetComponent<DeskPickUp>();
+        warningScript = GetComponent<WarningMessage>();
         StartCoroutine(StartWait());
     }
     private IEnumerator StartWait()
@@ -61,8 +63,8 @@ public class Doors : MonoBehaviour
             bc.Overlap(filter, hitCols);
             bool isHit = false;
             foreach(Collider2D col in hitCols)
-            {
-                if(col.gameObject.name == "Player" && !Physics2D.GetIgnoreLayerCollision(LayerMask.NameToLayer("Player"), bc.gameObject.layer))
+            {                                                     //vvv just so that i know its the actual player and not the player in the player id menu
+                if(col.gameObject.name == "Player" && col.GetComponent<PlayerCtrl>() && !Physics2D.GetIgnoreLayerCollision(LayerMask.NameToLayer("Player"), bc.gameObject.layer))
                 {
                     isHit = true;
                     break;
@@ -75,6 +77,7 @@ public class Doors : MonoBehaviour
                     if (!bc.isTrigger)
                     {
                         PSoundController.PlaySound("door");
+                        RemoveKeyDurability(bc.gameObject);
                     }
                     bc.isTrigger = true;
                     bc.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 0);
@@ -104,6 +107,34 @@ public class Doors : MonoBehaviour
             deskPickUpScript.inDoor = false;
         }
     }
+    private void RemoveKeyDurability(GameObject door)
+    {
+        switch (door.name)
+        {
+            case "CellDoor":
+            case "UtilityDoor":
+            case "EnteranceDoor":
+            case "StaffDoor":
+            case "WorkDoor":
+                for (int i = 0; i < 6; i++)
+                {
+                    try
+                    {
+                        if (doorKeyDict[door.name].Contains(inventoryScript.inventory[i].itemData.id))
+                        {
+                            inventoryScript.inventory[i].itemData.currentDurability -= inventoryScript.inventory[i].itemData.durability;
+                            if (inventoryScript.inventory[i].itemData.currentDurability <= 0)
+                            {
+                                StartCoroutine(warningScript.CreateWarningMessage("The " + inventoryScript.inventory[i].itemData.displayName + " breaks..."));
+                                inventoryScript.inventory[i].itemData = null;
+                            }
+                        }
+                    }
+                    catch { }
+                }
+                break;
+        }
+    }
     private bool CanOpen(GameObject door)
     {
         if (deskPickUpScript.isPickedUp)
@@ -130,21 +161,12 @@ public class Doors : MonoBehaviour
                 {
                     return true;
                 }
-                else if(door.name == "WorkDoor")
-                {
-                    return false;
-                }
                 for(int i = 0; i < 6; i++)
                 {
                     try
                     {
                         if (doorKeyDict[door.name].Contains(inventoryScript.inventory[i].itemData.id))
                         {
-                            inventoryScript.inventory[i].itemData.currentDurability -= inventoryScript.inventory[i].itemData.durability;
-                            if (inventoryScript.inventory[i].itemData.currentDurability <= 0)
-                            {
-                                inventoryScript.inventory[i].itemData = null;
-                            }
                             return true;
                         }
                     }

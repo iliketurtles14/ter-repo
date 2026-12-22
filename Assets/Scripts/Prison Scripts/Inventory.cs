@@ -287,6 +287,7 @@ public class Inventory : MonoBehaviour
                     };
                     mbo.CreateBadObject(data, "item");
                 }
+                PSoundController.PlaySound("throw");
             }
             else if (!Physics2D.GetIgnoreLayerCollision(playerLayer, ventLayer)) //vent dropping
             {
@@ -297,6 +298,7 @@ public class Inventory : MonoBehaviour
                 droppedItem.GetComponent<SpriteRenderer>().sortingOrder = 2;
                 droppedItem.GetComponent<SpriteRenderer>().sortingLayerName = "Vents";
                 droppedItem.layer = ventLayer;
+                PSoundController.PlaySound("throw");
             }
             else if (!Physics2D.GetIgnoreLayerCollision(playerLayer, roofLayer)) // roof dropping
             {
@@ -307,6 +309,7 @@ public class Inventory : MonoBehaviour
                 droppedItem.GetComponent<SpriteRenderer>().sortingOrder = 2;
                 droppedItem.GetComponent<SpriteRenderer>().sortingLayerName = "Roof";
                 droppedItem.layer = roofLayer;
+                PSoundController.PlaySound("throw");
             }
             else if (!Physics2D.GetIgnoreLayerCollision(playerLayer, undergroundLayer)) //underground deropping
             {
@@ -317,6 +320,7 @@ public class Inventory : MonoBehaviour
                 droppedItem.GetComponent<SpriteRenderer>().sortingOrder = 2;
                 droppedItem.GetComponent<SpriteRenderer>().sortingLayerName = "UndergroundVisible";
                 droppedItem.layer = undergroundLayer;
+                PSoundController.PlaySound("throw");
             }
             else { return; }
             droppedDurability = inventory[slotIndex].itemData.currentDurability;

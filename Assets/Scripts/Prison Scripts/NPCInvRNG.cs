@@ -78,20 +78,27 @@ public class NPCInvRNG : MonoBehaviour
             npc.GetComponent<NPCCollectionData>().npcData.inventory[i] = item;
         }
 
-        int weaponRand = UnityEngine.Random.Range(0, weaponsInInmates.Count);
-        ItemData aData;
-        if(weaponRand != -1)
+        if(UnityEngine.Random.Range(0, 2) == 0)
         {
-            aData = creator.CreateItemData(weaponsInInmates[weaponRand]);
+            int weaponRand = UnityEngine.Random.Range(0, weaponsInInmates.Count);
+            ItemData aData;
+            if (weaponRand != -1)
+            {
+                aData = creator.CreateItemData(weaponsInInmates[weaponRand]);
+                NPCInvItem aItem = new NPCInvItem();
+                aItem.itemData = aData;
+                npc.GetComponent<NPCCollectionData>().npcData.inventory[6] = aItem;
+            }
+            else
+            {
+                npc.GetComponent<NPCCollectionData>().npcData.inventory[6].itemData = null;
+            }
         }
         else
         {
-            aData = null;
+            npc.GetComponent<NPCCollectionData>().npcData.inventory[6].itemData = null;
         }
-        NPCInvItem aItem = new NPCInvItem();
-        aItem.itemData = aData;
 
-        npc.GetComponent<NPCCollectionData>().npcData.inventory[6] = aItem;
     }
     public void SetGuardInv(GameObject npc)
     {

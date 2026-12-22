@@ -159,7 +159,8 @@ public class DebugMenu : MonoBehaviour
                 "/rudolph\n\t" +
                 "/wardenMove\n\t" +
                 "/getPlayerFloorTileData\n\t" +
-                "/sharkSpeed [float speed (default:3.5)]";
+                "/sharkSpeed [float speed (default:3.5)]\n\t" +
+                "/removeFood";
             return;
         }
 
@@ -425,6 +426,13 @@ public class DebugMenu : MonoBehaviour
                 }
             }
             output.text += "\nSetting the sharks' speeds to " + newSpeed.ToString() + ".";
+            return;
+        }
+        if (args[0] == "/removeFood")
+        {
+            player.GetComponent<PlayerCollectionData>().playerData.hasFood = false;
+            output.text += "\nSetting playerData.hasFood to false.";
+            return;
         }
         //keep at end
         output.text += "\nInvalid command. Type \"/help\" for help with using the Debug Menu.";

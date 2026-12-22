@@ -74,7 +74,7 @@ public class JobBoxes : MonoBehaviour
                 }
                 break;
             case "ClothesBox":
-                if(id == 152 || id == 148 || id == 178 || id == 135)
+                if(id == 152 || id == 148 || id == 178 || id == 135 || id == 132)
                 {
                     inventoryScript.inventory[invIndex].itemData = null;
                     denom = 10;

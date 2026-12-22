@@ -216,6 +216,13 @@ public class ExtraItemBehaviors : MonoBehaviour
                 }
             }
         }
+        else if(mcs.isTouchingEmptyDirt && Input.GetMouseButtonDown(0) && selectedItemID == 140)
+        {
+            if(Vector2.Distance(player.position, mcs.touchedEmptyDirt.transform.position) <= 2.4f)
+            {
+                PlaceBrace(selectionScript.selectedSlotNum, mcs.touchedEmptyDirt);
+            }
+        }
         bool hasFlashlight = false;
         foreach(InventoryItem item in inventoryScript.inventory)
         {
@@ -244,6 +251,16 @@ public class ExtraItemBehaviors : MonoBehaviour
         {
             undergroundLight.pointLightOuterRadius = 3.2f;
         }
+    }
+    private void PlaceBrace(int slot, GameObject dirt)
+    {
+        GameObject bracePrefab = Resources.Load<GameObject>("PrisonPrefabs/Objects/Brace");
+        GameObject braceObj = Instantiate(bracePrefab, dirt.transform.position, Quaternion.identity, tiles.Find("UndergroundObjects"));
+        dirt.GetComponent<BoxCollider2D>().enabled = false;
+        braceObj.GetComponent<SpriteRenderer>().sortingLayerName = "UndergroundVisible";
+        PSoundController.PlaySound("hit");
+        inventoryScript.inventory[slot].itemData = null;
+        invSlots[slot].GetComponent<Image>().sprite = clear;
     }
     private void TieUpNPC(int slot, GameObject npc)
     {
@@ -275,7 +292,7 @@ public class ExtraItemBehaviors : MonoBehaviour
         sheet.transform.position = new Vector3(bars.transform.position.x, bars.transform.position.y, -1);
         sheet.GetComponent<SpriteRenderer>().sprite = DataSender.instance.PrisonObjectImages[173];
         sheet.layer = bars.layer;
-        sheet.GetComponent<SpriteRenderer>().sortingLayerName = bars.GetComponent<SpriteRenderer>().sortingLayerName;
+        sheet.GetComponent<SpriteRenderer>().sortingLayerName = LayerMask.LayerToName(bars.layer);
         if(sheet.GetComponent<SpriteRenderer>().sortingLayerName == "Underground")
         {
             sheet.GetComponent<SpriteRenderer>().sortingLayerName = "UndergroundVisible";
@@ -287,6 +304,7 @@ public class ExtraItemBehaviors : MonoBehaviour
             messageType = "Sheets"
         };
         mbo.CreateBadObject(data, "sheets");
+        particlesScript.CreateDust(sheet.transform.position, 1, sheet.GetComponent<SpriteRenderer>().sortingLayerName);
         PSoundController.PlaySound("step");
     }
     private void PlaceBedDummy(int slot, GameObject bed)
@@ -686,7 +704,7 @@ public class ExtraItemBehaviors : MonoBehaviour
         inventoryScript.inventory[slot].itemData = null;
         invSlots[slot].GetComponent<Image>().sprite = clear;
         particlesScript.CreateDust(npc.transform.position, 1, npc.GetComponent<SpriteRenderer>().sortingLayerName);
-        deathScript.KillNPC(npc);
+        deathScript.KillNPC(npc, player.gameObject);
     }
     private void MakeShiv(int slot, Vector2 pos)
     {

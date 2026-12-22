@@ -21,6 +21,8 @@ public class Combat : MonoBehaviour
     private Particles particlesScript;
     private Escaping escapingScript;
     private LoadPrison loadPrisonScript;
+    private Sittables sittablesScript;
+    private Exercising exercisingScript;
     private void Start()
     {
         mcs = RootObjectCache.GetRoot("InventoryCanvas").transform.Find("MouseOverlay").GetComponent<MouseCollisionOnItems>();
@@ -34,6 +36,8 @@ public class Combat : MonoBehaviour
         particlesScript = RootObjectCache.GetRoot("ScriptObject").GetComponent<Particles>();
         escapingScript = RootObjectCache.GetRoot("ScriptObject").GetComponent<Escaping>();
         loadPrisonScript = RootObjectCache.GetRoot("ScriptObject").GetComponent<LoadPrison>();
+        exercisingScript = GetComponent<Exercising>();
+        sittablesScript = RootObjectCache.GetRoot("ScriptObject").GetComponent<Sittables>();
     }
     private void Update()
     {
@@ -59,7 +63,7 @@ public class Combat : MonoBehaviour
             LockOff();
         }
 
-        if(inAttackMode && mcs.isTouchingNPC && Input.GetMouseButtonDown(0) && !mcs.touchedNPC.GetComponent<NPCCollectionData>().npcData.isDead)
+        if(inAttackMode && mcs.isTouchingNPC && Input.GetMouseButtonDown(0) && !mcs.touchedNPC.GetComponent<NPCCollectionData>().npcData.isDead && !sittablesScript.onSittable && !exercisingScript.onEquipment)
         {
             LockOn(mcs.touchedNPC);
             return;
@@ -112,7 +116,7 @@ public class Combat : MonoBehaviour
         }
         else
         {
-            npcDef = 0;
+            npcDef = -1;
         }
         if(playerWeaponData != null)
         {
@@ -203,8 +207,7 @@ public class Combat : MonoBehaviour
     }
     public void KillNPC(GameObject npc)
     {
-        deathScript.KillNPC(npc);
-        KillFavor(npc);
+        deathScript.KillNPC(npc, gameObject);
         LockOff();
     }
     public void LockOn(GameObject npc)
@@ -248,33 +251,5 @@ public class Combat : MonoBehaviour
 
         combatHealth.transform.Find("Bar").GetComponent<SpriteRenderer>().size = new Vector2(barWidth, .02f);
         combatHealth.transform.Find("Bar").transform.localPosition = new Vector3(-.11f + (barWidth / 2), 0);
-    }
-    private void KillFavor(GameObject npc)
-    {
-        List<Mission> killMissions = new List<Mission>();
-        foreach(Mission mission in missionAskScript.savedMissions)
-        {
-            if(mission.type == "guardBeat" || mission.type == "inmateBeat")
-            {
-                killMissions.Add(mission);
-            }
-        }
-
-        if(killMissions.Count == 0)
-        {
-            return;
-        }
-
-        foreach(Mission mission in killMissions)
-        {
-            if(mission.target == npc.GetComponent<NPCCollectionData>().npcData.displayName)
-            {
-                StartCoroutine(specialMessagesScript.MakeMessage("You completed a Favor!\n+$" + mission.pay, "favor"));
-                GetComponent<PlayerCollectionData>().playerData.money += mission.pay;
-                missionAskScript.savedMissions.Remove(mission);
-                PSoundController.PlaySound("buy");
-                escapingScript.good += 10;
-            }
-        }
     }
 }

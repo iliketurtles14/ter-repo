@@ -11,7 +11,7 @@ public class Sittables : MonoBehaviour
     private Transform mc;
     public bool onSittable = false;
     public bool clearTile;
-    private GameObject goToTile;
+    public GameObject goToTile;
     public GameObject sittable;
     public bool onBed;
     private bool isBusy;
@@ -20,6 +20,8 @@ public class Sittables : MonoBehaviour
     private int previousBodyLayer;
     private int previousOutfitLayer;
     public bool canLeaveSittable;
+    public Vector3 verticalVect;
+    public Vector3 horizontalVect;
     private void Start()
     {
         mcs = RootObjectCache.GetRoot("InventoryCanvas").transform.Find("MouseOverlay").GetComponent<MouseCollisionOnItems>();
@@ -40,7 +42,7 @@ public class Sittables : MonoBehaviour
             ResetRates();
         }
         
-        if (!isBusy && mcs.isTouchingSittable && Input.GetMouseButtonDown(0) && !onSittable && !selectionScript.aSlotSelected)
+        if (!isBusy && mcs.isTouchingSittable && Input.GetMouseButtonDown(0) && !onSittable && !selectionScript.aSlotSelected && !IsBeingUsed(mcs.touchedSittable))
         {
             float distance = Vector2.Distance(player.transform.position, mcs.touchedSittable.transform.position);
             if (mcs.touchedSittable.name.Contains("Locker"))
@@ -159,6 +161,17 @@ public class Sittables : MonoBehaviour
             }
         }
     }
+    private bool IsBeingUsed(GameObject obj)
+    {
+        if(obj.name == "ETSeat" || obj.name == "Seat")
+        {
+            return obj.GetComponent<SeatNumber>().isBeingUsed;
+        }
+        else
+        {
+            return false;
+        }
+    }
     public IEnumerator LeaveSittable()
     {
         onSittable = false;
@@ -263,6 +276,17 @@ public class Sittables : MonoBehaviour
                         player.transform.Find("Outfit").localPosition = new Vector3(0, -.02f, 0);
                     }
                 }
+                else if(outfitItemID == 33 || outfitItemID == 34 || outfitItemID == 35 || outfitItemID == 36)
+                {
+                    if(NPCSave.instance.playerCharacter == 1)
+                    {
+                        player.transform.Find("Outfit").localPosition = new Vector3(0, -.035f, 0);
+                    }
+                    else
+                    {
+                        player.transform.Find("Outfit").localPosition = new Vector3(0, -.04f, 0);
+                    }
+                }
             }
         }
         else if (sittable.name.StartsWith("PlayerBedHorizontal"))
@@ -274,6 +298,11 @@ public class Sittables : MonoBehaviour
             if (player.transform.Find("Outfit").GetComponent<SpriteRenderer>().enabled)
             {
                 player.transform.Find("Outfit").GetComponent<SpriteRenderer>().sprite = oc.outfitDict[oc.outfit][0][2];
+                int outfitItemID = mc.Find("PlayerMenuPanel").GetComponent<PlayerIDInv>().idInv[0].itemData.id;
+                if (outfitItemID == 33 || outfitItemID == 34 || outfitItemID == 35 || outfitItemID == 36)
+                {
+                    player.transform.Find("Outfit").localPosition = new Vector3(-.01f, 0, 0);
+                }
             }
         }
         else if (sittable.name.StartsWith("Seat") || sittable.name.StartsWith("VisitorPlayer") || sittable.name == "ETChair")
@@ -283,7 +312,10 @@ public class Sittables : MonoBehaviour
             {
                 vitalScript.energyRateAmount = 6;
             }
-            vitalScript.energyRateAmount = 2;
+            else
+            {
+                vitalScript.energyRateAmount = 2;
+            }
         }
         else if (sittable.name.StartsWith("MedicBed"))
         {
@@ -308,6 +340,17 @@ public class Sittables : MonoBehaviour
                         player.transform.Find("Outfit").localPosition = new Vector3(0, -.02f, 0);
                     }                
                 }
+                else if (outfitItemID == 33 || outfitItemID == 34 || outfitItemID == 35 || outfitItemID == 36)
+                {
+                    if (NPCSave.instance.playerCharacter == 1)
+                    {
+                        player.transform.Find("Outfit").localPosition = new Vector3(0, -.035f, 0);
+                    }
+                    else
+                    {
+                        player.transform.Find("Outfit").localPosition = new Vector3(0, -.04f, 0);
+                    }
+                }
             }
         }
         else if (sittable.name.StartsWith("Lounger") || sittable.name.StartsWith("SolitaryBed"))
@@ -330,6 +373,17 @@ public class Sittables : MonoBehaviour
                         player.transform.Find("Outfit").localPosition = new Vector3(0, -.02f, 0);
                     }
                 }
+                else if (oc.outfit == "POW")
+                {
+                    if (NPCSave.instance.playerCharacter == 1)
+                    {
+                        player.transform.Find("Outfit").localPosition = new Vector3(0, -.035f, 0);
+                    }
+                    else
+                    {
+                        player.transform.Find("Outfit").localPosition = new Vector3(0, -.04f, 0);
+                    }
+                }
             }
         }
         else if (sittable.name.Contains("Locker"))
@@ -340,9 +394,17 @@ public class Sittables : MonoBehaviour
     }
     public void ResetRates()
     {
-        vitalScript.energyRate = 5;
+        if(vitalScript.hungerTime == 0 && vitalScript.energyRateAmount != 5) //no hunger and not in a shower
+        {
+            vitalScript.energyRateAmount = 1;
+            vitalScript.energyRate = 5;
+        }
+        if(!onSittable && vitalScript.energyRateAmount == 6)
+        {
+            vitalScript.energyRateAmount = 1;
+            vitalScript.energyRate = 5;
+        }
         vitalScript.healthRate = 3;
-        vitalScript.energyRateAmount = 1;
         vitalScript.healthRateAmount = 1;
     }
 }

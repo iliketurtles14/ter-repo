@@ -67,6 +67,7 @@ public class ItemBehaviours : MonoBehaviour
     public Sprite emptyVentSprite;
     private string whatAction;
     private bool isBusy;
+    private bool fatigued;
     //general
     public bool isDigging;
     public bool isChipping;
@@ -173,6 +174,8 @@ public class ItemBehaviours : MonoBehaviour
         }
         else { selectedItemData = null; }
 
+        fatigued = playerColData.playerData.energy >= 100;
+
         //HPA stuff
         HPAScript.isChipping = isChipping;
         HPAScript.isCutting = isCutting;
@@ -211,6 +214,13 @@ public class ItemBehaviours : MonoBehaviour
             float distance = Vector2.Distance(PlayerTransform.position, mcs.touchedWeed.transform.position);
             if(distance <= 2.4f)
             {
+                if (fatigued)
+                {
+                    StartCoroutine(warningScript.CreateWarningMessage("You are too fatigued."));
+                    PSoundController.PlaySound("lose");
+                    return;
+                }
+
                 whatAction = "weeding";
                 touchedTileObject = mcs.touchedWeed.gameObject;
                 StartCoroutine(DrawActionBar(false, true));
@@ -228,6 +238,13 @@ public class ItemBehaviours : MonoBehaviour
             float distance = Vector2.Distance(PlayerTransform.position, mcs.touchedSpill.transform.position);
             if(distance <= 2.4f)
             {
+                if (fatigued)
+                {
+                    StartCoroutine(warningScript.CreateWarningMessage("You are too fatigued."));
+                    PSoundController.PlaySound("lose");
+                    return;
+                }
+
                 whatAction = "cleaning";
                 touchedTileObject = mcs.touchedSpill.gameObject;
                 isCleaning = true;
@@ -246,6 +263,13 @@ public class ItemBehaviours : MonoBehaviour
             float distance = Vector2.Distance(PlayerTransform.position, mcs.touchedWall.transform.position);
             if (distance <= 2.4f)
             {
+                if (fatigued)
+                {
+                    StartCoroutine(warningScript.CreateWarningMessage("You are too fatigued."));
+                    PSoundController.PlaySound("lose");
+                    return;
+                }
+
                 whatAction = "chipping";
                 touchedTileObject = mcs.touchedWall.gameObject;
                 isChipping = true;
@@ -264,6 +288,13 @@ public class ItemBehaviours : MonoBehaviour
             float distance = Vector2.Distance(PlayerTransform.position, mcs.touchedFence.transform.position);
             if(distance <= 2.4f)
             {
+                if (fatigued)
+                {
+                    StartCoroutine(warningScript.CreateWarningMessage("You are too fatigued."));
+                    PSoundController.PlaySound("lose");
+                    return;
+                }
+
                 whatAction = "cutting fence";
                 touchedTileObject = mcs.touchedFence.gameObject;
                 isCutting = true;
@@ -281,6 +312,13 @@ public class ItemBehaviours : MonoBehaviour
             float distance = Vector2.Distance(PlayerTransform.position, mcs.touchedElectricFence.transform.position);
             if(distance <= 2.4f)
             {
+                if (fatigued)
+                {
+                    StartCoroutine(warningScript.CreateWarningMessage("You are too fatigued."));
+                    PSoundController.PlaySound("lose");
+                    return;
+                }
+
                 if (!genScript.genIsOff)
                 {
                     electrocutionScript.Electrocute();
@@ -304,6 +342,13 @@ public class ItemBehaviours : MonoBehaviour
             float distance = Vector2.Distance(PlayerTransform.position, mcs.touchedBars.transform.position);
             if(distance <= 2.4f)
             {
+                if (fatigued)
+                {
+                    StartCoroutine(warningScript.CreateWarningMessage("You are too fatigued."));
+                    PSoundController.PlaySound("lose");
+                    return;
+                }
+
                 whatAction = "cutting bars";
                 touchedTileObject = mcs.touchedBars.gameObject;
                 isCutting = true;
@@ -321,6 +366,13 @@ public class ItemBehaviours : MonoBehaviour
             float distance = Vector2.Distance(PlayerTransform.position, mcs.touchedVentCover.transform.position);
             if(distance <= 2.4f)
             {
+                if (fatigued)
+                {
+                    StartCoroutine(warningScript.CreateWarningMessage("You are too fatigued."));
+                    PSoundController.PlaySound("lose");
+                    return;
+                }
+
                 whatAction = "unscrewing vent";
                 touchedTileObject = mcs.touchedVentCover.gameObject;
                 isScrewing = true;
@@ -340,6 +392,13 @@ public class ItemBehaviours : MonoBehaviour
             float distance = Vector2.Distance(PlayerTransform.position, mcs.touchedVentCover.transform.position);
             if (distance <= 2.4f)
             {
+                if (fatigued)
+                {
+                    StartCoroutine(warningScript.CreateWarningMessage("You are too fatigued."));
+                    PSoundController.PlaySound("lose");
+                    return;
+                }
+
                 whatAction = "cutting vent";
                 touchedTileObject = mcs.touchedVentCover.gameObject;
                 isCutting = true;
@@ -359,6 +418,13 @@ public class ItemBehaviours : MonoBehaviour
             float distance = Vector2.Distance(PlayerTransform.position, mcs.touchedSlats.transform.position);
             if (distance <= 2.4f)
             {
+                if (fatigued)
+                {
+                    StartCoroutine(warningScript.CreateWarningMessage("You are too fatigued."));
+                    PSoundController.PlaySound("lose");
+                    return;
+                }
+
                 whatAction = "unscrewing slats";
                 touchedTileObject = mcs.touchedSlats.gameObject;
                 isScrewing = true;
@@ -378,6 +444,13 @@ public class ItemBehaviours : MonoBehaviour
             float distance = Vector2.Distance(PlayerTransform.position, mcs.touchedSlats.transform.position);
             if (distance <= 2.4f)
             {
+                if (fatigued)
+                {
+                    StartCoroutine(warningScript.CreateWarningMessage("You are too fatigued."));
+                    PSoundController.PlaySound("lose");
+                    return;
+                }
+
                 whatAction = "cutting slats";
                 touchedTileObject = mcs.touchedSlats.gameObject;
                 isCutting = true;
@@ -397,6 +470,13 @@ public class ItemBehaviours : MonoBehaviour
             float distance = Vector2.Distance(PlayerTransform.position, mcs.touchedFloor.transform.position);
             if(distance <= 2.4f)
             {
+                if (fatigued)
+                {
+                    StartCoroutine(warningScript.CreateWarningMessage("You are too fatigued."));
+                    PSoundController.PlaySound("lose");
+                    return;
+                }
+
                 touchedTileObject = mcs.touchedFloor.gameObject;
                 goodForDig = true;
                 foreach(Transform tile in tiles.Find("Underground"))
@@ -430,6 +510,13 @@ public class ItemBehaviours : MonoBehaviour
             float distance = Vector2.Distance(PlayerTransform.position, mcs.touchedEmptyDirt.transform.position);
             if (distance <= 2.4f)
             {
+                if (fatigued)
+                {
+                    StartCoroutine(warningScript.CreateWarningMessage("You are too fatigued."));
+                    PSoundController.PlaySound("lose");
+                    return;
+                }
+
                 touchedTileObject = mcs.touchedEmptyDirt.gameObject;
                 foreach (Transform obj in tiles.Find("GroundObjects")) //checks if able to dig
                 {
@@ -475,6 +562,13 @@ public class ItemBehaviours : MonoBehaviour
             float distance = Vector2.Distance(PlayerTransform.position, mcs.touchedDirt.transform.position);
             if (distance <= 2.4f)
             {
+                if (fatigued)
+                {
+                    StartCoroutine(warningScript.CreateWarningMessage("You are too fatigued."));
+                    PSoundController.PlaySound("lose");
+                    return;
+                }
+
                 touchedTileObject = mcs.touchedDirt;
                 CheckStability(mcs.touchedDirt);
                 if (!holeIsStable)
@@ -495,6 +589,13 @@ public class ItemBehaviours : MonoBehaviour
             float distance = Vector2.Distance(PlayerTransform.position, mcs.touchedRock.transform.position);
             if (distance <= 2.4f)
             {
+                if (fatigued)
+                {
+                    StartCoroutine(warningScript.CreateWarningMessage("You are too fatigued."));
+                    PSoundController.PlaySound("lose");
+                    return;
+                }
+
                 whatAction = "chipping rock";
                 touchedTileObject = mcs.touchedRock;
                 isChipping = true;
@@ -514,6 +615,13 @@ public class ItemBehaviours : MonoBehaviour
             float distance = Vector2.Distance(PlayerTransform.position, mcs.touchedRoofLedge.transform.position);
             if(distance <= 2.4f)
             {
+                if (fatigued)
+                {
+                    StartCoroutine(warningScript.CreateWarningMessage("You are too fatigued."));
+                    PSoundController.PlaySound("lose");
+                    return;
+                }
+
                 touchedTileObject = mcs.touchedRoofLedge;
                 StartCoroutine(Rope("rope"));
             }
@@ -525,6 +633,13 @@ public class ItemBehaviours : MonoBehaviour
             float distance = Vector2.Distance(PlayerTransform.position, mcs.touchedRoofLedge.transform.position);
             if (distance <= 2.4f)
             {
+                if (fatigued)
+                {
+                    StartCoroutine(warningScript.CreateWarningMessage("You are too fatigued."));
+                    PSoundController.PlaySound("lose");
+                    return;
+                }
+
                 touchedTileObject = mcs.touchedRoofLedge;
                 StartCoroutine(Rope("sheet"));
             }
@@ -536,41 +651,19 @@ public class ItemBehaviours : MonoBehaviour
             float distance = Vector2.Distance(PlayerTransform.position, mcs.touchedRoofLedge.transform.position);
             if (distance <= 2.4f)
             {
+                if (fatigued)
+                {
+                    StartCoroutine(warningScript.CreateWarningMessage("You are too fatigued."));
+                    PSoundController.PlaySound("lose");
+                    return;
+                }
+
                 touchedTileObject = mcs.touchedRoofLedge;
                 StartCoroutine(Rope("grapple"));
             }
         }
 
-        ///SPECIAL
-        //timeber braces
-        if (selectionScript.aSlotSelected && selectedItemData.id == 140 && Input.GetMouseButtonDown(0) && mcs.isTouchingEmptyDirt && !Physics2D.GetIgnoreLayerCollision(playerLayer, undergroundLayer))
-        {
-            float distance = Vector2.Distance(PlayerTransform.position, mcs.touchedEmptyDirt.transform.position);
-            if(distance <= 2.4f)
-            {
-                GameObject bracePrefab = Resources.Load<GameObject>("PrisonPrefabs/Objects/Brace");
-                GameObject braceObj = Instantiate(bracePrefab, mcs.touchedEmptyDirt.transform.position, Quaternion.identity, tiles.Find("UndergroundObjects"));
-                mcs.touchedEmptyDirt.GetComponent<BoxCollider2D>().enabled = false;
-                braceObj.GetComponent<SpriteRenderer>().sortingLayerName = "UndergroundVisible";
-                PSoundController.PlaySound("hit");
-
-                //remove brace from inv
-                foreach(InventoryItem item in inventoryList)
-                {
-                    if(item.itemData.id == 140)
-                    {
-                        int index = inventoryList.IndexOf(item);
-                        string slotName = "Slot" + (index + 1);
-
-                        inventoryList[index].itemData = null;
-                        InventoryCanvas.transform.Find("GUIPanel/" + slotName).GetComponent<Image>().sprite = clearSprite;
-                        break;
-                    }
-                }
-            }
-            Deselect();
-        }
-
+        //vvv keep at bottom vvv
         if (barIsMoving)
         {
             float distance = Vector2.Distance(oldPlayerTransform.position, PlayerTransform.position);

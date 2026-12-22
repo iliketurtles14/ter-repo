@@ -514,6 +514,44 @@ public class ApplyPrisonData : MonoBehaviour
             i++;
         }
     }
+    public Sprite RemoveWhitePixels(Sprite sprite) //ts ai
+    {
+        Texture2D original = sprite.texture;
+
+        // Create a copy of the texture
+        Texture2D newTexture = new Texture2D(
+            original.width,
+            original.height,
+            TextureFormat.RGBA32,
+            false
+        );
+
+        newTexture.filterMode = FilterMode.Point;
+
+        Color[] pixels = original.GetPixels();
+
+        // Replace white pixels with transparent pixels
+        for (int i = 0; i < pixels.Length; i++)
+        {
+            if (pixels[i].r == 1f &&
+                pixels[i].g == 1f &&
+                pixels[i].b == 1f)
+            {
+                pixels[i] = new Color(0, 0, 0, 0);
+            }
+        }
+
+        newTexture.SetPixels(pixels);
+        newTexture.Apply();
+
+        // Create and return the new sprite
+        return Sprite.Create(
+            newTexture,
+            sprite.rect,
+            sprite.pivot,
+            sprite.pixelsPerUnit
+        );
+    }
     private void LoadImages()
     {
         SpriteState spriteState;
@@ -604,6 +642,8 @@ public class ApplyPrisonData : MonoBehaviour
         mc.Find("NPCMenuPanel").Find("PlayerBackdrop").GetComponent<Image>().sprite = UISprites[255];
         mc.Find("NPCMenuPanel").Find("OutfitBackdrop").GetComponent<Image>().sprite = UISprites[33];
         mc.Find("NPCMenuPanel").Find("WeaponBackdrop").GetComponent<Image>().sprite = UISprites[33];
+        //et plaque
+        mc.Find("ETPlaqueMenuPanel").GetComponent<Image>().sprite = UISprites[511];
         //mission request
         mc.Find("MissionPanel").GetComponent<Image>().sprite = UISprites[148];
         mc.Find("MissionPanel").Find("YesButton").GetComponent<Image>().sprite = UISprites[373];
@@ -2565,9 +2605,9 @@ public class ApplyPrisonData : MonoBehaviour
         GuardOutfitHoldingSprites.Add(NPCSprites[634]);
         GuardOutfitHoldingSprites.Add(NPCSprites[636]);
         GuardOutfitHoldingSprites.Add(NPCSprites[635]);
-        SoldierOutfitSleepDeadSprites.Add(NPCSprites[1534]);
-        SoldierOutfitSleepDeadSprites.Add(NPCSprites[1534]);
-        SoldierOutfitSleepDeadSprites.Add(NPCSprites[1534]);
+        SoldierOutfitSleepDeadSprites.Add(RemoveWhitePixels(NPCSprites[1534]));
+        SoldierOutfitSleepDeadSprites.Add(RemoveWhitePixels(NPCSprites[1534]));
+        SoldierOutfitSleepDeadSprites.Add(RemoveWhitePixels(NPCSprites[1534]));
         SoldierOutfitDiggingSprites.Add(NPCSprites[1748]);
         SoldierOutfitDiggingSprites.Add(NPCSprites[1749]);
         SoldierOutfitDiggingSprites.Add(NPCSprites[1754]);

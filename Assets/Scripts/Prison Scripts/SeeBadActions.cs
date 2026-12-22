@@ -372,10 +372,17 @@ public class SeeBadActions : MonoBehaviour
         //should aggro
         if (data.shouldAggro) //make this also work for searching inmate desks when the same inmate sees it
         {
-            GetComponent<NPCCombat>().isAggro = true;
-            GetComponent<NPCCombat>().target = data.attachedObject;
-
-            DistractionFavor();
+            if(data.forInmate && GetComponent<NPCCollectionData>().npcData.displayName == data.specificInmate && !GetComponent<NPCCollectionData>().npcData.isRecruited)
+            {
+                GetComponent<NPCCombat>().isAggro = true;
+                GetComponent<NPCCombat>().target = data.attachedObject;
+            }
+            else if (!data.forInmate)
+            {
+                GetComponent<NPCCombat>().isAggro = true;
+                GetComponent<NPCCombat>().target = data.attachedObject;
+                DistractionFavor();
+            }
         }
 
         //solitary
@@ -753,7 +760,7 @@ public class SeeBadActions : MonoBehaviour
         {
             if(mission.period == currentPeriod)
             {
-                StartCoroutine(specialMessagesScript.MakeMessage("You completed a Favor!\n+$" + mission.pay, "favor"));
+                specialMessagesScript.MakeMessage("You completed a Favor!\n+$" + mission.pay, "favor");
                 player.GetComponent<PlayerCollectionData>().playerData.money += mission.pay;
                 missionAskScript.savedMissions.Remove(mission);
                 escapingScript.good += 10;

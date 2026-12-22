@@ -1815,9 +1815,13 @@ public class LoadPrison : MonoBehaviour
                 {
                     objInst.GetComponent<SpriteRenderer>().sortingOrder = 7;
                 }
-                else if(objInst.name == "SSCarpet" || objInst.name == "DTAFCarpet" || objInst.name == "DTAFSharkWalkway")
+                else if(objInst.name == "SSCarpet" || objInst.name == "DTAFCarpet" || objInst.name == "DTAFSharkWalkway" || objInst.name == "ETStatueWalkway")
                 {
                     objInst.transform.position = new Vector3(objInst.transform.position.x, objInst.transform.position.y, 1);
+                }
+                else if(objInst.name == "ETStatuePlaque")
+                {
+                    objInst.transform.position = new Vector3(objInst.transform.position.x, objInst.transform.position.y, -1);
                 }
                 else if(objInst.name == "DTAFPlantTop")
                 {

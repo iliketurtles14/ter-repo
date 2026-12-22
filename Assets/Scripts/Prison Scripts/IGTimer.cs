@@ -10,11 +10,18 @@ public class IGTimer : MonoBehaviour
     private TextMeshProUGUI tmp;
     private TextMeshProUGUI pausedTMP;
     private PauseController pc;
+    private IniFile iniFile;
     private void Start()
     {
         tmp = RootObjectCache.GetRoot("InventoryCanvas").transform.Find("IGT").GetComponent<TextMeshProUGUI>();
         pausedTMP = RootObjectCache.GetRoot("InventoryCanvas").transform.Find("PausedIGT").GetComponent<TextMeshProUGUI>();
         pc = GetComponent<PauseController>();
+        iniFile = new IniFile(System.IO.Path.Combine(Application.streamingAssetsPath, "UserData.ini"));
+        if(iniFile.Read("ShowSpeedrunTimers", "Settings") == "False")
+        {
+            tmp.color = new Color(0, 0, 0, 0);
+            pausedTMP.color = new Color(0, 0, 0, 0);
+        }
         StartCoroutine(TimerLoop());
     }
     private IEnumerator TimerLoop()

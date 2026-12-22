@@ -13,8 +13,8 @@ public class Jobs : MonoBehaviour
     private Transform ic;
     private Transform player;
     private bool isShowing;
-    private bool doneWithJob;
-    private string currentJob;
+    public bool doneWithJob;
+    public string currentJob;
     private Map currentMap;
     private Sprite quotaSprite1; //brightest
     private Sprite quotaSprite2; //2nd brightest

@@ -39,7 +39,12 @@ public class MakeBadObject : MonoBehaviour
     private UnlockDoors unlockDoorsScript;
     private NPCPickup npcPickupScript;
     private Solitary solitaryScript;
-
+    private SniperLeave sniperLeaveScript;
+    private Jobs jobsScript;
+    private List<string> importantJobs = new List<string>
+    {
+        "Woodshop", "Metalshop", "Deliveries", "Kitchen", "Laundry", "Tailorshop", "Letter Organization", "Toymaker"
+    };
     private List<int> badOutfitIDs = new List<int>()
     {
         39, 44, 49, 54, 103
@@ -91,7 +96,8 @@ public class MakeBadObject : MonoBehaviour
         pc = GetComponent<PauseController>();
         npcPickupScript = GetComponent<NPCPickup>();
         solitaryScript = GetComponent<Solitary>();
-
+        sniperLeaveScript = scriptObject.GetComponent<SniperLeave>();
+        jobsScript = scriptObject.GetComponent<Jobs>();
         StartCoroutine(StartWait());
     }
     private IEnumerator StartWait()
@@ -126,6 +132,8 @@ public class MakeBadObject : MonoBehaviour
         // some bad actions can have multiple instances of it occuring (because of how this script is
         // set up, that cant happen within this script).
         // MISSING: ... there is nothing here ... :3 good job!!!
+
+        bool hasImportantJob = importantJobs.Contains(jobsScript.currentJob);
 
         ///bool management
         //bad/inmate outfit
@@ -204,7 +212,8 @@ public class MakeBadObject : MonoBehaviour
                 shouldAggro = true,
                 forInmate = true,
                 attachedObject = player,
-                messageType = "Chair_Push"
+                messageType = "Chair_Push",
+                specificInmate = mc.Find("DeskMenuPanel").GetComponent<DeskInv>().inmateName
             };
 
             CreateBadObject(guardData, "guardSearchingDesk");
@@ -381,7 +390,7 @@ public class MakeBadObject : MonoBehaviour
         }
 
         //not at work
-        if (!notAtWork && !zonesScript.isTouchingCurrentZone && scheduleScript.periodCode == "W" && zonesScript.timeInPeriod / .75f >= 25f)
+        if (!notAtWork && !zonesScript.isTouchingCurrentZone && scheduleScript.periodCode == "W" && zonesScript.timeInPeriod / .75f >= 25f && !jobsScript.doneWithJob && hasImportantJob)
         {
             notAtWork = true;
 
@@ -393,7 +402,7 @@ public class MakeBadObject : MonoBehaviour
             };
             CreateBadObject(data, "notAtWork");
         }
-        else if (notAtWork && (zonesScript.isTouchingCurrentZone || scheduleScript.periodCode != "W" || zonesScript.timeInPeriod / .75f < 25f))
+        else if (notAtWork && (zonesScript.isTouchingCurrentZone || scheduleScript.periodCode != "W" || zonesScript.timeInPeriod / .75f < 25f || jobsScript.doneWithJob || !hasImportantJob))
         {
             notAtWork = false;
             DestroyBadObject("notAtWork");
@@ -578,13 +587,13 @@ public class MakeBadObject : MonoBehaviour
             StartCoroutine(SniperShoot());
         }
 
-        if(!Physics2D.GetIgnoreLayerCollision(playerLayer, LayerMask.NameToLayer("Roof")) && hasInmateOutfit)
+        if(!Physics2D.GetIgnoreLayerCollision(playerLayer, LayerMask.NameToLayer("Roof")) && hasInmateOutfit && sniperLeaveScript.snipersAreHere)
         {
             player.GetComponent<PlayerCollectionData>().playerData.heat = 99;
         }
 
         //chipping/cutting/etc outside
-        if(isOutside && !isShooting &&
+        if(isOutside && !isShooting && sniperLeaveScript.snipersAreHere && sniperList.Count != 0 && 
             (itemBehavioursScript.isChipping || itemBehavioursScript.isCutting ||
             itemBehavioursScript.isDigging || itemBehavioursScript.isScrewing))
         {
@@ -603,13 +612,13 @@ public class MakeBadObject : MonoBehaviour
         }
 
         //in unsafe zone outside
-        if(isOutside && zonesScript.isTouchingUnsafe)
+        if(isOutside && zonesScript.isTouchingUnsafe && sniperLeaveScript.snipersAreHere)
         {
             player.GetComponent<PlayerCollectionData>().playerData.heat = 99;
         }
 
         //broken tiles outside
-        if (hasSniper)
+        if (sniperLeaveScript.snipersAreHere)
         {
             foreach (Transform bo in badObjects)
             {
@@ -666,7 +675,7 @@ public class MakeBadObject : MonoBehaviour
     }
     private IEnumerator SniperShoot()
     {
-        if (!hasSniper)
+        if (!sniperLeaveScript.snipersAreHere)
         {
             isShooting = false;
             yield break;
@@ -676,7 +685,7 @@ public class MakeBadObject : MonoBehaviour
             isShooting = false;
             yield break;
         }
-        if(scheduleScript.periodCode == "LO")
+        if(sniperList.Count == 0)
         {
             isShooting = false;
             yield break;

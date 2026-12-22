@@ -58,6 +58,7 @@ public class NPCAI : MonoBehaviour
     private int currentSetWPIndex;
     private Vector3 oldPos;
     private bool checkingForStall;
+    private bool isRerouting;
     private void Start()
     {   
         //get npctype and num
@@ -388,6 +389,7 @@ public class NPCAI : MonoBehaviour
         isAtLockdown = false;
         isAtBed = false;
         followSchedule = true;
+        isRerouting = false;
         dirToLook = "any";
         StopAllCoroutines();
         seeker.CancelCurrentPathRequest(true);
@@ -416,10 +418,12 @@ public class NPCAI : MonoBehaviour
         //get period
         period = scheduleScript.periodCode;
 
-        if(period != "W")
-        {
-            jobQuota = 0;
-        }
+
+        //THE NPCTakeJob.cs SCRIPT NOW SETS jobQuota TO 0
+        //if(period != "W")
+        //{
+        //    jobQuota = 0;
+        //}
 
         if(job != npcColData.npcData.job)
         {
@@ -430,6 +434,11 @@ public class NPCAI : MonoBehaviour
         if(hasSetPath)
         {
             StartCoroutine(GoToSetWaypoint());
+        }
+
+        if(period != "B" && period != "L" && period != "D" && period != "E")
+        {
+            isRerouting = false;
         }
 
         if (!followSchedule || hasSetPath)
@@ -469,11 +478,13 @@ public class NPCAI : MonoBehaviour
             isInCanteen = false;
             atCanteenSeat = false;
             npcColData.npcData.hasFood = false;
+            npcColData.npcData.isSitting = false;
         }
         if (period != "E")
         {
             isInGym = false;
             atExerciseEquipment = false;
+            npcColData.npcData.isExercising = false;
         }
         if(period != "W")
         {
@@ -796,6 +807,10 @@ public class NPCAI : MonoBehaviour
     }
     private IEnumerator InmateCanteen()
     {
+        if (isRerouting)
+        {
+            yield break;
+        }
         atCanteenSeat = false;
         
         //get canteen postiions
@@ -897,6 +912,8 @@ public class NPCAI : MonoBehaviour
             yield return null;
         }
         seeker.CancelCurrentPathRequest(true);
+        currentWaypoint.GetComponent<SeatNumber>().isBeingUsed = true;
+        npcColData.npcData.isSitting = true;
         atCanteenSeat = true;
         transform.position = currentCanteenSeatPos;
         canChangeDir = true;
@@ -905,6 +922,107 @@ public class NPCAI : MonoBehaviour
         isFinishing = false;
 
         yield return new WaitForSeconds(.5f);
+        canChangeDir = false;
+    }
+    public IEnumerator RerouteCanteen()
+    {
+        if (isRerouting)
+        {
+            yield break;
+        }
+
+        canChangeDir = false;
+        dirToLook = "any";
+        isRerouting = true;
+
+        //get a new chair
+        Transform newSeat = null;
+        foreach (Transform seat in tiles.Find("GroundObjects"))
+        {
+            if (seat.name == "Seat" || seat.name == "ETSeat")
+            {
+                SeatNumber data = seat.GetComponent<SeatNumber>();
+                if (data.isValidSeat && !data.isBeingUsed)
+                {
+                    newSeat = seat;
+                }
+            }
+        }
+        if (newSeat == null)
+        {
+            Debug.Log("newSeat was null sadge");
+            yield break;
+        }
+
+        GetComponent<AILerp>().canMove = true;
+
+        seeker.StartPath(transform.position, newSeat.position);
+        while (true)
+        {
+            float distance = Vector2.Distance(transform.position, newSeat.position);
+            if (distance < .01f)
+            {
+                break;
+            }
+            yield return null;
+        }
+        newSeat.GetComponent<SeatNumber>().isBeingUsed = true;
+        seeker.CancelCurrentPathRequest(true);
+        transform.position = newSeat.position;
+
+        isRerouting = false;
+        canChangeDir = true;
+    }
+    public IEnumerator RerouteEquipment()
+    {
+        if (isRerouting)
+        {
+            yield break;
+        }
+
+        isRerouting = true;
+        canChangeDir = true;
+        //get a new equipment
+        Transform newEquipment = null;
+        foreach (Transform equipment in tiles.Find("GroundObjects"))
+        {
+            if (equipment.CompareTag("Equipment"))
+            {
+                EquipmentNumber data = equipment.GetComponent<EquipmentNumber>();
+                if (data.isValidEquipment && !data.isBeingUsed)
+                {
+                    newEquipment = equipment;
+                    break;
+                }
+            }
+        }
+        if (newEquipment == null)
+        {
+            Debug.Log("newEqupiment was null sadge");
+            yield break;
+        }
+
+        GetComponent<NPCAnimation>().enabled = true;
+        GetComponent<AILerp>().canMove = true;
+
+        Debug.Log("pos is: " + newEquipment.position);
+
+        seeker.StartPath(transform.position, newEquipment.position);
+        while (true)
+        {
+            float distance = Vector2.Distance(transform.position, newEquipment.position);
+            if (distance < .01f)
+            {
+                break;
+            }
+            yield return null;
+        }
+        newEquipment.GetComponent<EquipmentNumber>().isBeingUsed = true;
+        seeker.CancelCurrentPathRequest(true);
+        transform.position = newEquipment.position;
+        isRerouting = false;
+        yield return new WaitForEndOfFrame();
+        StartCoroutine(SetExercisingAnim(newEquipment.gameObject));
         canChangeDir = false;
     }
     private IEnumerator InmateLockdown()
@@ -979,6 +1097,11 @@ public class NPCAI : MonoBehaviour
     }
     private IEnumerator InmateExercise()
     {
+        if (isRerouting)
+        {
+            yield break;
+        }
+        
         atExerciseEquipment = false;
         GameObject currentEquipment = null;
         
@@ -1013,9 +1136,16 @@ public class NPCAI : MonoBehaviour
         }
         seeker.CancelCurrentPathRequest(true);
         atExerciseEquipment = true;
-        transform.position = currentEquipmentPos;
+        npcColData.npcData.isExercising = true;
+        currentEquipment.GetComponent<EquipmentNumber>().isBeingUsed = true;
 
         //set animation
+        StartCoroutine(SetExercisingAnim(currentEquipment));
+    }
+    private IEnumerator SetExercisingAnim(GameObject currentEquipment)
+    {
+        //set animation
+        Vector3 currentEquipmentPos = currentEquipment.transform.position;
         Vector3 offset;
         BodyController bc = GetComponent<BodyController>();
         OutfitController oc = GetComponent<OutfitController>();
@@ -1039,7 +1169,7 @@ public class NPCAI : MonoBehaviour
                         float timer = 0f;
                         while (timer < .266f)
                         {
-                            if (!isInGym)
+                            if (!isInGym || isRerouting)
                             {
                                 yield break;
                             }
@@ -1059,7 +1189,7 @@ public class NPCAI : MonoBehaviour
                         timer = 0f;
                         while (timer < .266f)
                         {
-                            if (!isInGym)
+                            if (!isInGym || isRerouting)
                             {
                                 yield break;
                             }
@@ -1079,7 +1209,7 @@ public class NPCAI : MonoBehaviour
                         timer = 0f;
                         while (timer < .266f)
                         {
-                            if (!isInGym)
+                            if (!isInGym || isRerouting)
                             {
                                 yield break;
                             }
@@ -1100,7 +1230,7 @@ public class NPCAI : MonoBehaviour
                         timer = 0f;
                         while (timer < .266f)
                         {
-                            if (!isInGym)
+                            if (!isInGym || isRerouting)
                             {
                                 yield break;
                             }
@@ -1113,7 +1243,7 @@ public class NPCAI : MonoBehaviour
                             yield return null;
                         }
 
-                        if (!isInGym)
+                        if (!isInGym || isRerouting)
                         {
                             break;
                         }
@@ -1136,7 +1266,7 @@ public class NPCAI : MonoBehaviour
                         float timer = 0f;
                         while (timer < .266f)
                         {
-                            if (!isInGym)
+                            if (!isInGym || isRerouting)
                             {
                                 yield break;
                             }
@@ -1156,7 +1286,7 @@ public class NPCAI : MonoBehaviour
                         timer = 0f;
                         while (timer < .266f)
                         {
-                            if (!isInGym)
+                            if (!isInGym || isRerouting)
                             {
                                 yield break;
                             }
@@ -1169,7 +1299,7 @@ public class NPCAI : MonoBehaviour
                             yield return null;
                         }
 
-                        if (!isInGym)
+                        if (!isInGym || isRerouting)
                         {
                             break;
                         }
@@ -1191,7 +1321,7 @@ public class NPCAI : MonoBehaviour
                         float timer = 0f;
                         while (timer < .266f)
                         {
-                            if (!isInGym)
+                            if (!isInGym || isRerouting)
                             {
                                 yield break;
                             }
@@ -1211,7 +1341,7 @@ public class NPCAI : MonoBehaviour
                         timer = 0f;
                         while (timer < .266f)
                         {
-                            if (!isInGym)
+                            if (!isInGym || isRerouting)
                             {
                                 yield break;
                             }
@@ -1224,7 +1354,7 @@ public class NPCAI : MonoBehaviour
                             yield return null;
                         }
 
-                        if (!isInGym)
+                        if (!isInGym || isRerouting)
                         {
                             break;
                         }
@@ -1246,7 +1376,7 @@ public class NPCAI : MonoBehaviour
                         float timer = 0f;
                         while (timer < .266f)
                         {
-                            if (!isInGym)
+                            if (!isInGym || isRerouting)
                             {
                                 yield break;
                             }
@@ -1267,7 +1397,7 @@ public class NPCAI : MonoBehaviour
                         timer = 0f;
                         while (timer < .266f)
                         {
-                            if (!isInGym)
+                            if (!isInGym || isRerouting)
                             {
                                 yield break;
                             }
@@ -1289,7 +1419,7 @@ public class NPCAI : MonoBehaviour
                         timer = 0f;
                         while (timer < .117f)
                         {
-                            if (!isInGym)
+                            if (!isInGym || isRerouting)
                             {
                                 yield break;
                             }
@@ -1306,7 +1436,7 @@ public class NPCAI : MonoBehaviour
                         timer = 0f;
                         while (timer < .117f)
                         {
-                            if (!isInGym)
+                            if (!isInGym || isRerouting)
                             {
                                 yield break;
                             }
@@ -1323,7 +1453,7 @@ public class NPCAI : MonoBehaviour
                         timer = 0f;
                         while (timer < .117f)
                         {
-                            if (!isInGym)
+                            if (!isInGym || isRerouting)
                             {
                                 yield break;
                             }
@@ -1340,7 +1470,7 @@ public class NPCAI : MonoBehaviour
                         timer = 0f;
                         while (timer < .116f)
                         {
-                            if (!isInGym)
+                            if (!isInGym || isRerouting)
                             {
                                 yield break;
                             }
@@ -1354,7 +1484,7 @@ public class NPCAI : MonoBehaviour
                             yield return null;
                         }
 
-                        if (!isInGym)
+                        if (!isInGym || isRerouting)
                         {
                             break;
                         }
@@ -1376,7 +1506,7 @@ public class NPCAI : MonoBehaviour
                         float timer = 0f;
                         while (timer < .266f)
                         {
-                            if (!isInGym)
+                            if (!isInGym || isRerouting)
                             {
                                 yield break;
                             }
@@ -1397,7 +1527,7 @@ public class NPCAI : MonoBehaviour
                         timer = 0f;
                         while (timer < .266f)
                         {
-                            if (!isInGym)
+                            if (!isInGym || isRerouting)
                             {
                                 yield break;
                             }
@@ -1419,7 +1549,7 @@ public class NPCAI : MonoBehaviour
                         timer = 0f;
                         while (timer < .15f)
                         {
-                            if (!isInGym)
+                            if (!isInGym || isRerouting)
                             {
                                 yield break;
                             }
@@ -1436,7 +1566,7 @@ public class NPCAI : MonoBehaviour
                         timer = 0f;
                         while (timer < .15f)
                         {
-                            if (!isInGym)
+                            if (!isInGym || isRerouting)
                             {
                                 yield break;
                             }
@@ -1453,7 +1583,7 @@ public class NPCAI : MonoBehaviour
                         timer = 0f;
                         while (timer < .15f)
                         {
-                            if (!isInGym)
+                            if (!isInGym || isRerouting)
                             {
                                 yield break;
                             }
@@ -1467,7 +1597,7 @@ public class NPCAI : MonoBehaviour
                             yield return null;
                         }
 
-                        if (!isInGym)
+                        if (!isInGym || isRerouting)
                         {
                             break;
                         }
@@ -1495,7 +1625,7 @@ public class NPCAI : MonoBehaviour
                         float timer = 0f;
                         while (timer < .266f)
                         {
-                            if (!isInGym)
+                            if (!isInGym || isRerouting)
                             {
                                 yield break;
                             }
@@ -1510,7 +1640,7 @@ public class NPCAI : MonoBehaviour
                         }
                         i++;
 
-                        if (!isInGym)
+                        if (!isInGym || isRerouting)
                         {
                             break;
                         }
@@ -1532,7 +1662,7 @@ public class NPCAI : MonoBehaviour
                         float timer = 0f;
                         while (timer < .266f)
                         {
-                            if (!isInGym)
+                            if (!isInGym || isRerouting)
                             {
                                 yield break;
                             }
@@ -1553,7 +1683,7 @@ public class NPCAI : MonoBehaviour
                         timer = 0f;
                         while (timer < .266f)
                         {
-                            if (!isInGym)
+                            if (!isInGym || isRerouting)
                             {
                                 yield break;
                             }
@@ -1574,7 +1704,7 @@ public class NPCAI : MonoBehaviour
                         timer = 0f;
                         while (timer < .266f)
                         {
-                            if (!isInGym)
+                            if (!isInGym || isRerouting)
                             {
                                 yield break;
                             }
@@ -1595,7 +1725,7 @@ public class NPCAI : MonoBehaviour
                         timer = 0f;
                         while (timer < .266f)
                         {
-                            if (!isInGym)
+                            if (!isInGym || isRerouting)
                             {
                                 yield break;
                             }
@@ -1609,7 +1739,7 @@ public class NPCAI : MonoBehaviour
                             yield return null;
                         }
 
-                        if (!isInGym)
+                        if (!isInGym || isRerouting)
                         {
                             break;
                         }
@@ -1622,17 +1752,19 @@ public class NPCAI : MonoBehaviour
         finally
         {
             isInGym = false;
+            //npcColData.npcData.isExercising = false;
+            //currentEquipment.GetComponent<EquipmentNumber>().isBeingUsed = false;
             isMoving = true;
             isFinishing = false;
             GetComponent<NPCAnimation>().enabled = true;
             GetComponent<AILerp>().canMove = true;
-            foreach(Transform equipment in tiles.Find("GroundObjects")) //reset bags
+            foreach (Transform equipment in tiles.Find("GroundObjects")) //reset bags
             {
-                if(equipment.name == "PunchingMat")
+                if (equipment.name == "PunchingMat")
                 {
                     equipment.Find("Bag").GetComponent<SpriteRenderer>().sprite = applyPrisonDataScript.PrisonObjectSprites[234];
                 }
-                else if(equipment.name == "SpeedBag")
+                else if (equipment.name == "SpeedBag")
                 {
                     equipment.Find("Bag").GetComponent<SpriteRenderer>().sprite = applyPrisonDataScript.PrisonObjectSprites[258];
                 }
@@ -1650,13 +1782,13 @@ public class NPCAI : MonoBehaviour
                 if(i == positions.Count)
                 {
                     i = 0;
-                    jobQuota++;
-                }
-                else if(i == 1 && (job == "Deliveries" || job == "Letter Organization"))
-                {
-                    jobQuota++;
+                    if(job != "Deliveries" && job != "Letter Organization")
+                    {
+                        jobQuota++;
+                    }
                 }
 
+                Debug.Log(name + ": " + positions.Count.ToString() + "," + i.ToString());
                 Transform currentObj = positions[i];
                 if(currentObj != null)
                 {
@@ -1670,6 +1802,11 @@ public class NPCAI : MonoBehaviour
                             break;
                         }
                         yield return null;
+                    }
+
+                    if ((i == 1 || i == 2) && (job == "Deliveries" || job == "Letter Organization"))
+                    {
+                        jobQuota++;
                     }
 
                     float time = 0f;

@@ -47,6 +47,7 @@ public class DeskInv : MonoBehaviour
     private WarningMessage warningScript;
     private Escaping escapingScript;
     private PauseController pc;
+    public string inmateName;
 
     public void Start()
     {
@@ -105,6 +106,7 @@ public class DeskInv : MonoBehaviour
                 if (distance <= 2.4f)
                 {
                     deskText = GetDeskText(desk);
+                    inmateName = GetInmateName(desk);
                     deskInv = desk.GetComponent<DeskData>().deskInv;
                     currentDesk = desk;
                     StartCoroutine(OpenDesk());
@@ -240,7 +242,7 @@ public class DeskInv : MonoBehaviour
                         }
                     }
 
-                    StartCoroutine(specialMessagesScript.MakeMessage("You completed a Favor!\n+$" + cost, "favor"));
+                    specialMessagesScript.MakeMessage("You completed a Favor!\n+$" + cost, "favor");
                     player.GetComponent<PlayerCollectionData>().playerData.money += cost;
                     PSoundController.PlaySound("buy");
                 }
@@ -266,6 +268,29 @@ public class DeskInv : MonoBehaviour
             }
         }
     }
+    private string GetInmateName(GameObject aDesk)
+    {
+        if(aDesk.name == "NPCDesk" || aDesk.name == "ETNPCDesk")
+        {
+            int deskNumber = aDesk.GetComponent<DeskData>().inmateCorrelationNumber;
+            foreach (Transform npc in aStar.transform)
+            {
+                if (npc.name.StartsWith("Inmate"))
+                {
+                    int inmateNumber = npc.GetComponent<NPCCollectionData>().npcData.order;
+                    if (inmateNumber == deskNumber)
+                    {
+                        return npc.GetComponent<NPCCollectionData>().npcData.displayName;
+                    }
+                }
+            }
+        }
+        else
+        {
+            return null;
+        }
+        return null;
+    }
     private string GetDeskText(GameObject aDesk)
     {
         switch (aDesk.name)
@@ -286,18 +311,18 @@ public class DeskInv : MonoBehaviour
             case "NPCDesk":
             case "ETNPCDesk":
                 int deskNumber = aDesk.GetComponent<DeskData>().inmateCorrelationNumber;
-                    foreach (Transform npc in aStar.transform)
+                foreach (Transform npc in aStar.transform)
+                {
+                    if (npc.name.StartsWith("Inmate"))
                     {
-                        if (npc.name.StartsWith("Inmate"))
+                        int inmateNumber = npc.GetComponent<NPCCollectionData>().npcData.order;
+                        if (inmateNumber == deskNumber)
                         {
-                            int inmateNumber = npc.GetComponent<NPCCollectionData>().npcData.order;
-                            if (inmateNumber == deskNumber)
-                            {
-                                return npc.GetComponent<NPCCollectionData>().npcData.displayName.Replace("\r\n", "").Replace("\n", "").Replace("\r", "") + "'s Desk";
-                            }
+                            return npc.GetComponent<NPCCollectionData>().npcData.displayName.Replace("\r\n", "").Replace("\n", "").Replace("\r", "") + "'s Desk";
                         }
                     }
-                    return "Desk";
+                }
+                return "Desk";
             default:
                 {
                     return "Desk";

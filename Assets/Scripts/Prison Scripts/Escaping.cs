@@ -39,6 +39,7 @@ public class Escaping : MonoBehaviour
     public int totalHeat;
     public int effNum;
     private bool canQuit = false;
+    private IniFile iniFile;
     private void Start()
     {
         player = RootObjectCache.GetRoot("Player").transform;
@@ -49,6 +50,7 @@ public class Escaping : MonoBehaviour
         aStar = RootObjectCache.GetRoot("A*").transform;
         ic = RootObjectCache.GetRoot("InventoryCanvas").transform;
         blocker = RootObjectCache.GetRoot("BlockerCanvas").transform;
+        iniFile = new IniFile(System.IO.Path.Combine(Application.streamingAssetsPath, "UserData.ini"));
         StartCoroutine(StartWait());
     }
     private IEnumerator StartWait()
@@ -127,8 +129,15 @@ public class Escaping : MonoBehaviour
         
         //do black bar anim
         Transform ec = RootObjectCache.GetRoot("EscapeCanvas").transform;
+        if(iniFile.Read("ShowSpeedrunTimers", "Settings") == "False")
+        {
+            ec.Find("EscapeMenuPanel").Find("IGT").GetComponent<TextMeshProUGUI>().color = new Color(0, 0, 0, 0);
+            ec.Find("EscapeMenuPanel").Find("PausedIGT").GetComponent<TextMeshProUGUI>().color = new Color(0, 0, 0, 0);
+        }
         ec.Find("EscapeMenuPanel").Find("IGT").GetComponent<TextMeshProUGUI>().text = ic.Find("IGT").GetComponent<TextMeshProUGUI>().text;
         ec.Find("EscapeMenuPanel").Find("PausedIGT").GetComponent<TextMeshProUGUI>().text = ic.Find("PausedIGT").GetComponent<TextMeshProUGUI>().text;
+        Debug.Log("IGT: " + ec.Find("EscapeMenuPanel").Find("IGT").GetComponent<TextMeshProUGUI>().text);
+        Debug.Log("Paused IGT: " + ec.Find("EscapeMenuPanel").Find("PausedIGT").GetComponent<TextMeshProUGUI>().text);
         ec.GetComponent<Animator>().enabled = true;
         yield return new WaitForSeconds(.49f);
 

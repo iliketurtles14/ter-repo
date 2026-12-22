@@ -31,6 +31,7 @@ public class Solitary : MonoBehaviour
     private Transform badObjects;
     private NPCInvRNG npcInvRNGScript;
     private Escaping escapingScript;
+    private JobMenu jobMenuScript;
     private void Start()
     {
         solitaryCanvas = RootObjectCache.GetRoot("SolitaryBlockerCanvas").transform;
@@ -54,6 +55,7 @@ public class Solitary : MonoBehaviour
         badObjects = RootObjectCache.GetRoot("BadObjects").transform;
         npcInvRNGScript = GetComponent<NPCInvRNG>();
         escapingScript = GetComponent<Escaping>();
+        jobMenuScript = mc.Find("JobMenuPanel").GetComponent<JobMenu>();
 
         StartCoroutine(StartWait());
     }
@@ -184,6 +186,7 @@ public class Solitary : MonoBehaviour
 
         //remove job
         player.GetComponent<PlayerCollectionData>().playerData.job = "";
+        jobMenuScript.ResetJobButtons();
 
         //remove items from inv
         foreach (Transform slot in ic.Find("GUIPanel"))
@@ -243,6 +246,17 @@ public class Solitary : MonoBehaviour
                 else
                 {
                     player.transform.Find("Outfit").localPosition = new Vector3(0, -.02f, 0);
+                }
+            }
+            else if (oc.outfit == "POW")
+            {
+                if (NPCSave.instance.playerCharacter == 1)
+                {
+                    player.transform.Find("Outfit").localPosition = new Vector3(0, -.035f, 0);
+                }
+                else
+                {
+                    player.transform.Find("Outfit").localPosition = new Vector3(0, -.04f, 0);
                 }
             }
 

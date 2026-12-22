@@ -17,6 +17,9 @@ public class NPCCombat : MonoBehaviour
     private MakeBadObject mbo;
     private Transform badObjects;
     private PauseController pc;
+    private Transform aStar;
+    private Electrocution electrocutionScript;
+    private HPAChecker hpa;
     private void Start()
     {
         mc = RootObjectCache.GetRoot("MenuCanvas").transform;
@@ -27,6 +30,9 @@ public class NPCCombat : MonoBehaviour
         mbo = RootObjectCache.GetRoot("ScriptObject").GetComponent<MakeBadObject>();
         badObjects = RootObjectCache.GetRoot("BadObjects").transform;
         pc = RootObjectCache.GetRoot("ScriptObject").GetComponent<PauseController>();
+        aStar = RootObjectCache.GetRoot("A*").transform;
+        electrocutionScript = RootObjectCache.GetRoot("ScriptObject").GetComponent<Electrocution>();
+        hpa = RootObjectCache.GetRoot("Player").GetComponent<HPAChecker>();
     }
 
     private void Update()
@@ -115,6 +121,9 @@ public class NPCCombat : MonoBehaviour
     {
         GetComponent<NPCAI>().enabled = false;
         GetComponent<AILerp>().enabled = false;
+        GetComponent<NPCAnimation>().enabled = true;
+        GetComponent<NPCAnimation>().shouldUseHalfLooks = false;
+        GetComponent<NPCAnimation>().shouldUseNoLooks = false;
         GetComponent<NavMeshAgent>().enabled = true;
         GetComponent<NavMeshAgent>().destination = aTarget.transform.position;
         GetComponent<NavMeshAgent>().stoppingDistance = 1.1f;
@@ -155,80 +164,98 @@ public class NPCCombat : MonoBehaviour
         }
 
         //take away target health
-        if(targetOutfitData != null)
+        if(npcWeaponData == null || npcWeaponData.id != 207) //not stun rod
         {
-            targetDef = targetOutfitData.defense;
-        }
-        else
-        {
-            targetDef = 0;
-        }
-
-        if(npcWeaponData != null)
-        {
-            npcWeaponStr = npcWeaponData.strength;
-        }
-        else
-        {
-            npcWeaponStr = 0;
-        }
-
-        npcStr = GetComponent<NPCCollectionData>().npcData.strength;
-
-        realNPCStr = Mathf.FloorToInt(npcStr / 20) - 1;
-
-        netDamage = realNPCStr + npcWeaponStr - targetDef;
-        if(netDamage < 0)
-        {
-            netDamage = 0;
-        }
-
-        if(aTarget.name != "Player")
-        {
-            aTarget.GetComponent<NPCCollectionData>().npcData.health -= netDamage;
-            if(aTarget.GetComponent<NPCCollectionData>().npcData.health < 0)
+            if (targetOutfitData != null)
             {
-                aTarget.GetComponent<NPCCollectionData>().npcData.health = 0;
+                targetDef = targetOutfitData.defense;
             }
-            if(aTarget.GetComponent<NPCCollectionData>().npcData.health == 0)
+            else
             {
-                deathScript.KillNPC(aTarget);
+                targetDef = -1;
             }
+
+            if (npcWeaponData != null)
+            {
+                npcWeaponStr = npcWeaponData.strength;
+            }
+            else
+            {
+                npcWeaponStr = 0;
+            }
+
+            npcStr = GetComponent<NPCCollectionData>().npcData.strength;
+
+            realNPCStr = Mathf.FloorToInt(npcStr / 10) - 1;
+
+            netDamage = realNPCStr + npcWeaponStr - targetDef;
+            if (netDamage < 0)
+            {
+                netDamage = 0;
+            }
+
+            if (aTarget.name != "Player")
+            {
+                aTarget.GetComponent<NPCCollectionData>().npcData.health -= netDamage;
+                if (aTarget.GetComponent<NPCCollectionData>().npcData.health < 0)
+                {
+                    aTarget.GetComponent<NPCCollectionData>().npcData.health = 0;
+                }
+                if (aTarget.GetComponent<NPCCollectionData>().npcData.health == 0)
+                {
+                    deathScript.KillNPC(aTarget, gameObject);
+                }
+            }
+            else if (aTarget.name == "Player" && !aTarget.GetComponent<PlayerCollectionData>().playerData.inGodMode)
+            {
+                aTarget.GetComponent<PlayerCollectionData>().playerData.health -= netDamage;
+                if (aTarget.GetComponent<PlayerCollectionData>().playerData.health < 0)
+                {
+                    aTarget.GetComponent<PlayerCollectionData>().playerData.health = 0;
+                }
+                if (aTarget.GetComponent<PlayerCollectionData>().playerData.health == 0)
+                {
+                    deathScript.KillPlayer();
+                    DeAggro();
+                }
+            }
+
+            if (aTarget.name.StartsWith("Inmate") && !aTarget.GetComponent<NPCCombat>().isAggro)
+            {
+                StartCoroutine(aTarget.GetComponent<NPCSpeech>().MakeTextBox(aTarget.GetComponent<NPCSpeech>().GetMessage("Attacked"), aTarget.transform, false));
+            }
+
+            //aggro target if not player
+            if (aTarget.name != "Player")
+            {
+                aTarget.GetComponent<NPCCombat>().isAggro = true;
+                aTarget.GetComponent<NPCCombat>().target = gameObject;
+            }
+
+            if (aTarget.name == "Player")
+            {
+                fightFX.MakeScreenShake();
+            }
+
+            fightFX.MakeStar(aTarget.transform.position, aTarget.GetComponent<SpriteRenderer>().sortingLayerName);
+            particlesScript.CreateDust(aTarget.transform.position, 1, aTarget.GetComponent<SpriteRenderer>().sortingLayerName);
+            PSoundController.PlaySound("punch_new", GetComponent<AudioSource>());
         }
-        else if(aTarget.name == "Player" && !aTarget.GetComponent<PlayerCollectionData>().playerData.inGodMode)
+        else if(npcWeaponData != null && npcWeaponData.id == 207) //stun rod
         {
-            aTarget.GetComponent<PlayerCollectionData>().playerData.health -= netDamage;
-            if(aTarget.GetComponent<PlayerCollectionData>().playerData.health < 0)
+            if(aTarget.name == "Player" && !aTarget.GetComponent<PlayerCollectionData>().playerData.inGodMode && !hpa.isBeingElectrocuted)
             {
                 aTarget.GetComponent<PlayerCollectionData>().playerData.health = 0;
-            }
-            if(aTarget.GetComponent<PlayerCollectionData>().playerData.health == 0)
-            {
-                deathScript.KillPlayer();
+                fightFX.MakeScreenShake();
                 DeAggro();
+                electrocutionScript.Electrocute();
+            }
+            else if(aTarget.name != "Player")
+            {
+                aTarget.GetComponent<NPCCollectionData>().npcData.health = 0;
+                electrocutionScript.ElectrocuteNPC(aTarget);
             }
         }
-
-        if (aTarget.name.StartsWith("Inmate") && !aTarget.GetComponent<NPCCombat>().isAggro)
-        {
-            StartCoroutine(aTarget.GetComponent<NPCSpeech>().MakeTextBox(aTarget.GetComponent<NPCSpeech>().GetMessage("Attacked"), aTarget.transform, false));
-        }
-
-        //aggro target if not player
-        if (aTarget.name != "Player")
-        {
-            aTarget.GetComponent<NPCCombat>().isAggro = true;
-            aTarget.GetComponent<NPCCombat>().target = gameObject;
-        }
-
-        if(aTarget.name == "Player")
-        {
-            fightFX.MakeScreenShake();
-        }
-
-        fightFX.MakeStar(aTarget.transform.position, aTarget.GetComponent<SpriteRenderer>().sortingLayerName);
-        particlesScript.CreateDust(aTarget.transform.position, 1, aTarget.GetComponent<SpriteRenderer>().sortingLayerName);
-        PSoundController.PlaySound("punch_new", GetComponent<AudioSource>());
         //punch anim plays
 
         int lookNum = 0;
@@ -260,6 +287,13 @@ public class NPCCombat : MonoBehaviour
                 attachedObject = gameObject
             };
             mbo.CreateBadObject(data, "inmatePunch");
+        }
+        foreach(Transform npc in aStar)
+        {
+            if (npc.name.Contains("Inmate") && npc.GetComponent<NPCCollectionData>().npcData.isRecruited)
+            {
+                npc.GetComponent<NPCCombat>().SetTarget(gameObject);
+            }
         }
         float time = 0f;
         while(time < .45f)

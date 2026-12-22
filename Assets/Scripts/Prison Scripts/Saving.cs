@@ -989,7 +989,7 @@ public class Saving : MonoBehaviour
 				npcColData.npcData.isTied = GetINIVar(npc.name, "Tied", saveFile) == "True";
 				if (GetINIVar(npc.name, "Dead", saveFile) == "True")
 				{
-					deathScript.KillNPC(npc.gameObject);
+					deathScript.KillNPC(npc.gameObject, null);
 				}
 
 				npcColData.npcData.job = GetINIVar(npc.name, "Job", saveFile);

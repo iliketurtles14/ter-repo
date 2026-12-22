@@ -11,6 +11,7 @@ public class BedDummySheetRemove : MonoBehaviour
     private List<GameObject> slots = new List<GameObject>();
     private ItemDataCreator creator;
     private Transform badObjects;
+    private Particles particlesScript;
     private void Start()
     {
         mcs = RootObjectCache.GetRoot("InventoryCanvas").transform.Find("MouseOverlay").GetComponent<MouseCollisionOnItems>();
@@ -18,6 +19,7 @@ public class BedDummySheetRemove : MonoBehaviour
         invScript = GetComponent<Inventory>();
         creator = GetComponent<ItemDataCreator>();
         badObjects = RootObjectCache.GetRoot("BadObjects").transform;
+        particlesScript = GetComponent<Particles>();
         foreach(Transform slot in RootObjectCache.GetRoot("InventoryCanvas").transform.Find("GUIPanel"))
         {
             slots.Add(slot.gameObject);
@@ -91,6 +93,7 @@ public class BedDummySheetRemove : MonoBehaviour
             }
         }
         PSoundController.PlaySound("pickup");
+        particlesScript.CreateDust(obj.transform.position, 1, obj.GetComponent<SpriteRenderer>().sortingLayerName);
         Destroy(obj);
     }
 }

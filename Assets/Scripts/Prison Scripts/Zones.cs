@@ -54,7 +54,7 @@ public class Zones : MonoBehaviour
     };
     private List<string> jobZones = new List<string>()
     {
-        "Woodshop", "Metalshop", "Deliveries", "Kitchen", "Laundry", "Tailorshop"
+        "Woodshop", "Metalshop", "Deliveries", "Kitchen", "Laundry", "Tailorshop", "Letter Organization", "Toymaker"
     };
 
     private void Start()
@@ -111,7 +111,8 @@ public class Zones : MonoBehaviour
             if (zone.name == "Unsafe" || zone.name == "Safe" || zone.name == "Escape" ||
                 zone.name == "Cells" || zone.name == "Solitary" || zone.name == "YourCell" ||
                 zone.name == "Woodshop" || zone.name == "Metalshop" || zone.name == "Deliveries" ||
-                zone.name == "Kitchen" || zone.name == "Laundry" || zone.name == "Tailorshop")
+                zone.name == "Kitchen" || zone.name == "Laundry" || zone.name == "Tailorshop" || 
+                zone.name == "Toymaker" || zone.name == "Letter Organization")
             {
                 specialZones.Add(zone.gameObject);
             }

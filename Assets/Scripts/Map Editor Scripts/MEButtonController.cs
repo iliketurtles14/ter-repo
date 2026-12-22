@@ -1293,9 +1293,6 @@ public class MEButtonController : MonoBehaviour
         advanced.Find("SpeechButton").GetComponent<Button>().enabled = false;
         advanced.Find("SpeechCancel").GetComponent<Button>().enabled = false;
         advanced.Find("SpeechAdd").GetComponent<Button>().enabled = false;
-        advanced.Find("TooltipsButton").GetComponent<Button>().enabled = false;
-        advanced.Find("TooltipsCancel").GetComponent<Button>().enabled = false;
-        advanced.Find("TooltipsAdd").GetComponent<Button>().enabled = false;
         advanced.Find("MusicButton").GetComponent<Button>().enabled = false;
         advanced.Find("ItemsButton").GetComponent<Button>().enabled = false;
         advanced.Find("ItemsCancel").GetComponent<Button>().enabled = false;
@@ -1304,9 +1301,6 @@ public class MEButtonController : MonoBehaviour
         advanced.Find("SpeechButton").GetComponent<EventTrigger>().enabled = false;
         advanced.Find("SpeechCancel").GetComponent<EventTrigger>().enabled = false;
         advanced.Find("SpeechAdd").GetComponent<EventTrigger>().enabled = false;
-        advanced.Find("TooltipsButton").GetComponent<EventTrigger>().enabled = false;
-        advanced.Find("TooltipsCancel").GetComponent<EventTrigger>().enabled = false;
-        advanced.Find("TooltipsAdd").GetComponent<EventTrigger>().enabled = false;
         advanced.Find("MusicButton").GetComponent<EventTrigger>().enabled = false;
         advanced.Find("ItemsButton").GetComponent<EventTrigger>().enabled = false;
         advanced.Find("ItemsCancel").GetComponent<EventTrigger>().enabled = false;
@@ -1341,9 +1335,6 @@ public class MEButtonController : MonoBehaviour
         advanced.Find("SpeechButton").GetComponent<Button>().enabled = true;
         advanced.Find("SpeechCancel").GetComponent<Button>().enabled = true;
         advanced.Find("SpeechAdd").GetComponent<Button>().enabled = true;
-        advanced.Find("TooltipsButton").GetComponent<Button>().enabled = true;
-        advanced.Find("TooltipsCancel").GetComponent<Button>().enabled = true;
-        advanced.Find("TooltipsAdd").GetComponent<Button>().enabled = true;
         advanced.Find("MusicButton").GetComponent<Button>().enabled = true;
         advanced.Find("ItemsButton").GetComponent<Button>().enabled = true;
         advanced.Find("ItemsCancel").GetComponent<Button>().enabled = true;
@@ -1352,9 +1343,6 @@ public class MEButtonController : MonoBehaviour
         advanced.Find("SpeechButton").GetComponent<EventTrigger>().enabled = true;
         advanced.Find("SpeechCancel").GetComponent<EventTrigger>().enabled = true;
         advanced.Find("SpeechAdd").GetComponent<EventTrigger>().enabled = true;
-        advanced.Find("TooltipsButton").GetComponent<EventTrigger>().enabled = true;
-        advanced.Find("TooltipsCancel").GetComponent<EventTrigger>().enabled = true;
-        advanced.Find("TooltipsAdd").GetComponent<EventTrigger>().enabled = true;
         advanced.Find("MusicButton").GetComponent<EventTrigger>().enabled = true;
         advanced.Find("ItemsButton").GetComponent<EventTrigger>().enabled = true;
         advanced.Find("ItemsCancel").GetComponent<EventTrigger>().enabled = true;

@@ -284,7 +284,11 @@ public class SetFacingDirections : MonoBehaviour //this is for what direction np
                     }
                 }
 
-                inmateWP.GetComponent<WaypointData>().dir = GetDirection(inmateWP.position, lowestDistanceWP.position);
+                try
+                {
+                    inmateWP.GetComponent<WaypointData>().dir = GetDirection(inmateWP.position, lowestDistanceWP.position);
+                }
+                catch { } //trying because there might be no guard rollcall waypoints
             }
         }
     }

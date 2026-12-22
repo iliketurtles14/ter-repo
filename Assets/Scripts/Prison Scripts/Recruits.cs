@@ -17,6 +17,7 @@ public class Recruits : MonoBehaviour
     private WarningMessage warningScript;
     private Map currentMap;
     private string[] speechFile;
+    private NPCSleep sleepScript;
     private void Start()
     {
         mcs = RootObjectCache.GetRoot("InventoryCanvas").transform.Find("MouseOverlay").GetComponent<MouseCollisionOnItems>();
@@ -25,6 +26,7 @@ public class Recruits : MonoBehaviour
         playerColData = player.GetComponent<PlayerCollectionData>();
         aStar = RootObjectCache.GetRoot("A*").transform;
         warningScript = GetComponent<WarningMessage>();
+        sleepScript = GetComponent<NPCSleep>();
         StartCoroutine(StartWait());
     }
     private IEnumerator StartWait()
@@ -90,7 +92,7 @@ public class Recruits : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.Q) && mcs.isTouchingNPC && mcs.touchedNPC.name.Contains("Inmate") &&
             !mcs.touchedNPC.GetComponent<NPCCollectionData>().npcData.isDead &&
-            !mcs.touchedNPC.GetComponent<NPCCollectionData>().npcData.isAggro)
+            !mcs.touchedNPC.GetComponent<NPCCollectionData>().npcData.isAggro) 
         {
             Transform npc = mcs.touchedNPC.transform;
             if (!npc.GetComponent<NPCCollectionData>().npcData.isRecruited &&
@@ -115,13 +117,21 @@ public class Recruits : MonoBehaviour
         }
         npc.GetComponent<NPCAI>().enabled = false;
         npc.GetComponent<AILerp>().enabled = false;
+        npc.GetComponent<NPCAnimation>().enabled = true;
+        npc.GetComponent<NPCAnimation>().shouldUseHalfLooks = false;
+        npc.GetComponent<NPCAnimation>().shouldUseNoLooks = false;
         npc.GetComponent<NavMeshAgent>().enabled = true;
         npc.GetComponent<NavMeshAgent>().destination = player.position;
         npc.GetComponent<NavMeshAgent>().stoppingDistance = 2.8f;
 
         NPCCollectionData npcColData = npc.GetComponent<NPCCollectionData>();
         npcColData.npcData.hasFood = false;
-        npcColData.npcData.isSleeping = false;
+        if (npcColData.npcData.isSleeping)
+        {
+            sleepScript.Wake(npc.gameObject);
+        }
+        npcColData.npcData.isSitting = false;
+        npcColData.npcData.isExercising = false;
 
         if (addToRecruitNum)
         {

@@ -10,7 +10,11 @@ public class SpecialMessages : MonoBehaviour
     private int here;
 
     private int which = 1; //this is just for testing
-    public IEnumerator MakeMessage(string message, string type) //types: favor, guard, achievement (?)
+    public void MakeMessage(string message, string type)
+    {
+        StartCoroutine(_MakeMessage(message, type));
+    }
+    public IEnumerator _MakeMessage(string message, string type) //types: favor, guard, achievement (?)
     {
         here++;
         int waitTime = here;
@@ -66,8 +70,8 @@ public class SpecialMessages : MonoBehaviour
     {
         //if (Input.GetKeyDown(KeyCode.F2))
         //{
-        //    StartCoroutine(MakeMessage("This is the " + which + " test!!!", "favor"));
-        //    StartCoroutine(MakeMessage("This is the " + which + " (2) test!!!", "favor"));
+        //    MakeMessage("This is the " + which + " test!!!", "favor");
+        //    MakeMessage("This is the " + which + " (2) test!!!", "favor");
         //    which++;
         //}
     }

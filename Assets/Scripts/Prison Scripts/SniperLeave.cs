@@ -11,6 +11,7 @@ public class SniperLeave : MonoBehaviour
     private Transform tiles;
     private bool ready = false;
     private Takeover takeoverScript;
+    public bool snipersAreHere;
     private List<string> objLayers = new List<string>
     {
         "UndergroundObjects", "GroundObjects", "VentObjects", "RoofObjects"
@@ -40,6 +41,12 @@ public class SniperLeave : MonoBehaviour
                 }
             }
         }
+        if(srList.Count == 0)
+        {
+            snipersAreHere = false;
+            yield break;
+        }
+        snipersAreHere = false;
         ready = true;
     }
     private void Update()
@@ -59,6 +66,7 @@ public class SniperLeave : MonoBehaviour
             {
                 bc.enabled = false;
             }
+            snipersAreHere = false;
         }
         else
         {
@@ -70,6 +78,7 @@ public class SniperLeave : MonoBehaviour
             {
                 bc.enabled = true;
             }
+            snipersAreHere = true;
         }
     }
 }

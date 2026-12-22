@@ -152,6 +152,8 @@ public class MouseCollisionOnItems : MonoBehaviour //this started as an item scr
     public GameObject touchedDTAFShark;
     public bool isTouchingAlcaBoat;
     public GameObject touchedAlcaBoat;
+    public bool isTouchingETPlaque;
+    public GameObject touchedETPlaque;
 
     //IF YOU ARE ADDING A UI ELEMENT, MAKE SURE TO ADD IT INTO PauseController.cs !!!!!!!!!
     private void Start()
@@ -208,6 +210,7 @@ public class MouseCollisionOnItems : MonoBehaviour //this started as an item scr
             "EscapeObject",
             "Generator",
             "Sign",
+            "ETPlaque",
             "Toilet",
             "Stash",
             "PatchUp",
@@ -399,6 +402,10 @@ public class MouseCollisionOnItems : MonoBehaviour //this started as an item scr
                 case "Sign":
                     isTouchingSign = true;
                     touchedSign = highestPriorityObject;
+                    break;
+                case "ETPlaque":
+                    isTouchingETPlaque = true;
+                    touchedETPlaque = highestPriorityObject;
                     break;
                 case "Toilet":
                     isTouchingToilet = true;
@@ -726,5 +733,7 @@ public class MouseCollisionOnItems : MonoBehaviour //this started as an item scr
         touchedDTAFShark = null;
         isTouchingAlcaBoat = false;
         touchedAlcaBoat = null;
+        isTouchingETPlaque = false;
+        touchedETPlaque = null;
     }
 }

@@ -1758,6 +1758,19 @@ public class Tooltips : MonoBehaviour
 			DestroyTooltip();
 			return;
 		}
+		//et plaque
+		if(mcs.isTouchingETPlaque && !showingTooltip)
+		{
+			toPrint = "Statue Plaque";
+			tooltipType = "etPlaque";
+			StartCoroutine(DrawTooltip(toPrint));
+			return;
+		}
+		if(showingTooltip && tooltipType == "etPlaque" && !mcs.isTouchingETPlaque)
+		{
+			DestroyTooltip();
+			return;
+		}
 		//alca boat
 		if(mcs.isTouchingAlcaBoat && !showingTooltip)
 		{
