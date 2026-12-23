@@ -17,6 +17,8 @@ TER uses Unity 6000.3.9f1 as of February 24, 2026. This is not expected to chang
 
 The source code presented in the ``main`` branch is stuff pushed daily, and will not be the same as what is seen in the released versions most of the time.
 
+If you would like to build straight from the source code, make sure to install Discord's Social SDK for Unity in the resulting Unity project. **(THIS IS NOT REQUIRED FOR REGULAR INSTALLATION.)**
+
 # Installation
 
 Note: There is a warning screen that will appear at the start of the game if you do not have everything installed correctly.
