@@ -64411,7 +64411,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eee790c6fe3ea364f88b63f9ab9ee886, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  movSpeed: 10
+  movSpeed: 9.5
   canMove: 0
 --- !u!1 &4898695327062444335
 GameObject:

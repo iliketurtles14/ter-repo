@@ -98,6 +98,10 @@ public class Jobs : MonoBehaviour
         {
             return;
         }
+        if(scheduleScript.periodCode != "W")
+        {
+            return;
+        }
 
         PSoundController.PlaySound("buy");
         

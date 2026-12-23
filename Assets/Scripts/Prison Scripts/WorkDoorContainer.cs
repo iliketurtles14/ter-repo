@@ -32,8 +32,10 @@ public class WorkDoorContainer : MonoBehaviour
                 {
                     string rawPos = line.Split("=")[1].Split(";")[0];
                     string aJob = line.Split(";")[1];
-                    float posX = Convert.ToInt32(rawPos.Split(",")[0]) * 1.6f - 1.6f;
-                    float posY = Convert.ToInt32(rawPos.Split(",")[1]) * 1.6f - 1.6f;
+                    float posX = Convert.ToSingle(rawPos.Split(",")[0]) * 1.6f - 1.6f;
+                    float posY = Convert.ToSingle(rawPos.Split(",")[1]) * 1.6f - 1.6f;
+
+                    Debug.Log(transform.position + " to " + posX + ", " + posY);
 
                     if (Vector2.Distance(transform.position, new Vector2(posX, posY)) <= .1f)
                     {

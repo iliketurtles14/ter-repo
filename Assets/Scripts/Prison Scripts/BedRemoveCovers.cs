@@ -70,6 +70,7 @@ public class BedRemoveCovers : MonoBehaviour //also puts them on
     }
     private void PutOn(int slot, GameObject bed)
     {
+        PSoundController.PlaySound("step");
         int id = invScript.inventory[slot].itemData.id;
         DataSender ds = DataSender.instance;
         SpriteRenderer sr = bed.GetComponent<SpriteRenderer>();
@@ -117,9 +118,11 @@ public class BedRemoveCovers : MonoBehaviour //also puts them on
         }
         if (invIsFull)
         {
+            PSoundController.PlaySound("lose");
             return;
         }
 
+        PSoundController.PlaySound("step");
         DataSender ds = DataSender.instance;
         SpriteRenderer sr = bed.GetComponent<SpriteRenderer>();
         if (bed.name.Contains("BedVertical"))

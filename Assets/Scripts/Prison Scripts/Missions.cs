@@ -48,6 +48,10 @@ public class Missions : MonoBehaviour
         {
             if (npc.name.Contains("Inmate"))
             {
+                if (!npc.GetComponent<NPCCollectionData>().npcData.hasFavor)
+                {
+                    npc.GetComponent<NPCCollectionData>().npcData.mission = new Mission("", -1, "", "", "", "", -1);
+                }
                 if (String.IsNullOrEmpty(npc.GetComponent<NPCCollectionData>().npcData.mission.type))
                 {
                     npc.Find("IconCanvas").Find("MissionIcon").gameObject.SetActive(false);
@@ -135,11 +139,13 @@ public class Missions : MonoBehaviour
         {
             if (npc.name.Contains("Inmate"))
             {
+                npc.GetComponent<NPCCollectionData>().npcData.hasFavor = false;
                 npc.GetComponent<NPCCollectionData>().npcData.mission = new Mission("", -1, "", "", "", "", -1);
             }
         }
         while (true) //a bunch of gross magic numbers. sorryyyy
         {
+            int amountOfMissions = 0;
             List<GameObject> availableInmates = new List<GameObject>();
             foreach (Transform npc in aStar)
             {
@@ -149,20 +155,19 @@ public class Missions : MonoBehaviour
                     {
                         availableInmates.Add(npc.gameObject);
                     }
+                    if (npc.GetComponent<NPCCollectionData>().npcData.hasFavor)
+                    {
+                        amountOfMissions++;
+                    }
                 }
             }
 
             int available = 0;
-            int amountOfMissions = 0;
             foreach(GameObject npc in availableInmates)
             {
-                if(String.IsNullOrEmpty(npc.GetComponent<NPCCollectionData>().npcData.mission.type))
+                if(!npc.GetComponent<NPCCollectionData>().npcData.hasFavor)
                 {
                     available++;
-                }
-                else
-                {
-                    amountOfMissions++;
                 }
             }
             if (available > 0 && amountOfMissions < 4)
@@ -291,6 +296,7 @@ public class Missions : MonoBehaviour
 
         Mission mission = new Mission(type, item, giver, target, message, period, payout);
         inmate.GetComponent<NPCCollectionData>().npcData.mission = mission;
+        inmate.GetComponent<NPCCollectionData>().npcData.hasFavor = true;
 
         SetMissionIcon(inmate);
     }

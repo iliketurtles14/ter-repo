@@ -93,16 +93,17 @@ public class DeskInv : MonoBehaviour
             currentDesk = null;
             if (mcs.isTouchingDesk && Input.GetMouseButtonDown(0))
             {
-                if(mcs.touchedDesk.name == "MedicDesk")
+                desk = mcs.touchedDesk;
+                distance = Vector2.Distance(player.transform.position, desk.transform.position);
+                if (mcs.touchedDesk.name == "MedicDesk" && distance <= 2.4f)
                 {
-                    if(player.GetComponent<OutfitController>().outfit != "Medic")
+                    if (player.GetComponent<OutfitController>().outfit != "Medic")
                     {
                         StartCoroutine(warningScript.CreateWarningMessage("Infirmary staff only!"));
+                        PSoundController.PlaySound("lose");
                         return;
                     }
                 }
-                desk = mcs.touchedDesk;
-                distance = Vector2.Distance(player.transform.position, desk.transform.position);
                 if (distance <= 2.4f)
                 {
                     deskText = GetDeskText(desk);

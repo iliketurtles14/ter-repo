@@ -94,7 +94,7 @@ public class WeedController : MonoBehaviour //also for spills
         {
             foreach (Transform tile in tiles.Find("Ground"))
             {
-                if (tile.position == pos && tile.name == "Empty")
+                if (tile.position == pos && TileTools.GetTileObj(tile.gameObject, currentMap).GetTileType() == "outFloor")
                 {
                     actualWeedLocations.Add(pos);
                 }
@@ -104,7 +104,7 @@ public class WeedController : MonoBehaviour //also for spills
         {
             foreach(Transform tile in tiles.Find("Ground"))
             {
-                if(tile.position == pos && tile.CompareTag("Digable") && tile.name != "Empty")
+                if(tile.position == pos && TileTools.GetTileObj(tile.gameObject, currentMap).GetTileType() == "inFloor")
                 {
                     actualSpillLocations.Add(pos);
                 }
@@ -116,7 +116,7 @@ public class WeedController : MonoBehaviour //also for spills
             {
                 foreach (Transform tile in tiles.Find("Ground"))
                 {
-                    if (tile.position == pos && tile.name == "Empty")
+                    if (tile.position == pos && TileTools.GetTileObj(tile.gameObject, currentMap).GetTileType() == "outFloor")
                     {
                         actualPoopLocations.Add(pos);
                     }

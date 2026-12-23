@@ -16,6 +16,8 @@ using Image = UnityEngine.UI.Image;
 public class ItemBehaviours : MonoBehaviour
 {
     private InventorySelection selectionScript;
+    private WeedController weedScript;
+    private Jobs jobsScript;
     private PauseController pc;
     private Transform badObjects;
     private MakeBadObject mbo;
@@ -131,6 +133,8 @@ public class ItemBehaviours : MonoBehaviour
         pc = GetComponent<PauseController>();
         vitalScript = player.GetComponent<VitalController>();
         playerColData = player.GetComponent<PlayerCollectionData>();
+        weedScript = GetComponent<WeedController>();
+        jobsScript = GetComponent<Jobs>();
         
         playerLayer = LayerMask.NameToLayer("Player");
         groundLayer = LayerMask.NameToLayer("Ground");
@@ -223,7 +227,8 @@ public class ItemBehaviours : MonoBehaviour
 
                 whatAction = "weeding";
                 touchedTileObject = mcs.touchedWeed.gameObject;
-                StartCoroutine(DrawActionBar(false, true));
+                isWeeding = true;
+                StartCoroutine(DrawActionBar(true, true));
                 CreateActionText("Weeding");
                 Deselect();
             }
@@ -248,7 +253,7 @@ public class ItemBehaviours : MonoBehaviour
                 whatAction = "cleaning";
                 touchedTileObject = mcs.touchedSpill.gameObject;
                 isCleaning = true;
-                StartCoroutine(DrawActionBar(false, true));
+                StartCoroutine(DrawActionBar(true, true));
                 CreateActionText("Cleaning");
                 Deselect();
             }
@@ -1593,9 +1598,15 @@ public class ItemBehaviours : MonoBehaviour
         selectedCuttingItem = false;
         selectedDiggingItem = false;
         selectedVentBreakingItem = false;
+        selectedCleaningItem = false;
+        selectedGardeningItem = false;
     }
     public void RemoveItemDurability(int currentDurability, int durability)
     {
+        if(usedItemData.durability == -1)
+        {
+            return;
+        }
         usedItemData.currentDurability = currentDurability - durability;
         if(usedItemData.currentDurability <= 0)
         {
@@ -1632,15 +1643,6 @@ public class ItemBehaviours : MonoBehaviour
     }
     public IEnumerator DrawActionBar(bool isTool, bool normal)
     {
-        if (isTool)
-        {
-            if (player.GetComponent<PlayerCollectionData>().playerData.energy >= 100)
-            {
-                StartCoroutine(warningScript.CreateWarningMessage("You are too fatigued."));
-                PSoundController.PlaySound("lose");
-                yield break;
-            }
-        }
         cancelBar = false;
         barIsMoving = true;
         oldPlayerTransform.position = PlayerTransform.position;
@@ -1694,9 +1696,29 @@ public class ItemBehaviours : MonoBehaviour
                 case "digging up": RemoveTileDurability(touchedTileObject, touchedTileObject.GetComponent<TileCollectionData>().tileData.currentDurability, usedItemData.diggingPower); break;
                 case "digging": RemoveTileDurability(touchedTileObject, touchedTileObject.GetComponent<TileCollectionData>().tileData.currentDurability, usedItemData.diggingPower); break;
                 case "chipping rock": RemoveTileDurability(touchedTileObject, touchedTileObject.GetComponent<TileCollectionData>().tileData.currentDurability, usedItemData.chippingPower); break;
+                case "weeding": RemoveWeed(touchedTileObject); break;
+                case "cleaning": RemoveWeed(touchedTileObject); break;
                 default: break;
             }
         }
+    }
+    private void RemoveWeed(GameObject obj)
+    {
+        player.GetComponent<PlayerCollectionData>().playerData.energy += 5;
+        switch (obj.name)
+        {
+            case "Weed":
+                weedScript.weedAmount--;
+                break;
+            case "Spill":
+                weedScript.spillAmount--;
+                break;
+            case "Poop":
+                weedScript.poopAmount--;
+                break;
+        }
+        Destroy(obj);
+        jobsScript.AddToQuota(1, 5);
     }
     private IEnumerator ParticleLoop()
     {
@@ -1769,6 +1791,8 @@ public class ItemBehaviours : MonoBehaviour
         isChipping = false;
         isCutting = false;
         isScrewing = false;
+        isCleaning = false;
+        isWeeding = false;
     }
     public void BreakItem()
     {

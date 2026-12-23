@@ -24,6 +24,7 @@ public class ExtraItemBehaviors : MonoBehaviour
     private MakeBadObject mbo;
     private Transform badObjects;
     private Light2D undergroundLight;
+    private WarningMessage warningScript;
     private void Start()
     {
         selectionScript = GetComponent<InventorySelection>();
@@ -41,6 +42,7 @@ public class ExtraItemBehaviors : MonoBehaviour
         mbo = GetComponent<MakeBadObject>();
         badObjects = RootObjectCache.GetRoot("BadObjects").transform;
         undergroundLight = RootObjectCache.GetRoot("UndergroundLight").GetComponent<Light2D>();
+        warningScript = GetComponent<WarningMessage>();
         foreach(Transform slot in ic.Find("GUIPanel"))
         {
             invSlots.Add(slot.gameObject);
@@ -708,6 +710,13 @@ public class ExtraItemBehaviors : MonoBehaviour
     }
     private void MakeShiv(int slot, Vector2 pos)
     {
+        if(player.GetComponent<PlayerCollectionData>().playerData.energy >= 100)
+        {
+            StartCoroutine(warningScript.CreateWarningMessage("You are too fatigued."));
+            PSoundController.PlaySound("lose");
+            return;
+        }
+        player.GetComponent<PlayerCollectionData>().playerData.energy += 10;
         int id = inventoryScript.inventory[slot].itemData.id;
         int idToMake = 0;
         switch (id)

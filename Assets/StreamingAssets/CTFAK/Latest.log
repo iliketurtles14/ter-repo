@@ -1,159 +1,159 @@
-[22:58:20:86] Reading PackData
-[22:58:20:87] Found PAMU header
-[22:58:20:87] New packfile: mmfs2.dll, Compressed: False
-[22:58:20:89] New packfile: mmf2d3d9.dll, Compressed: True
-[22:58:20:89] New packfile: mmf2d3d8.dll, Compressed: True
-[22:58:20:89] New packfile: kclist.mfx, Compressed: True
-[22:58:20:89] New packfile: AdvDir.mfx, Compressed: True
-[22:58:20:89] New packfile: StringTokenizer.mfx, Compressed: True
-[22:58:20:89] New packfile: Select.mfx, Compressed: True
-[22:58:20:89] New packfile: nvar.mfx, Compressed: True
-[22:58:20:89] New packfile: KcArray.mfx, Compressed: True
-[22:58:20:89] New packfile: kcwctrl.mfx, Compressed: True
-[22:58:20:90] New packfile: Steamworks.mfx, Compressed: True
-[22:58:20:90] New packfile: steam_api.dll, Compressed: True
-[22:58:20:90] New packfile: MMKPathPlanner.mfx, Compressed: True
-[22:58:20:90] New packfile: ForEach.mfx, Compressed: True
-[22:58:20:90] New packfile: kcfile.mfx, Compressed: True
-[22:58:20:90] New packfile: Yaso.mfx, Compressed: True
-[22:58:20:90] New packfile: process.mfx, Compressed: True
-[22:58:20:90] New packfile: txtblt.mfx, Compressed: True
-[22:58:20:90] New packfile: Blowfish.mfx, Compressed: True
-[22:58:20:90] New packfile: INI++15.mfx, Compressed: True
-[22:58:20:91] New packfile: Layer.mfx, Compressed: True
-[22:58:20:91] New packfile: StringReplace.mfx, Compressed: True
-[22:58:20:91] New packfile: kcedit.mfx, Compressed: True
-[22:58:20:91] New packfile: KcBoxB.mfx, Compressed: True
-[22:58:20:91] New packfile: Get.mfx, Compressed: True
-[22:58:20:91] New packfile: ultimatefullscreen.mfx, Compressed: True
-[22:58:20:91] New packfile: MoveIt.mfx, Compressed: True
-[22:58:20:91] New packfile: parser.mfx, Compressed: True
-[22:58:20:91] New packfile: OpenURLs.mfx, Compressed: True
-[22:58:20:91] New packfile: kcclock.mfx, Compressed: True
-[22:58:20:91] New packfile: ctrlx.mfx, Compressed: True
-[22:58:20:91] New packfile: kcpica.mfx, Compressed: True
-[22:58:20:91] New packfile: kcpict.mfx, Compressed: True
-[22:58:20:91] New packfile: KcBoxA.mfx, Compressed: True
-[22:58:20:91] New packfile: CalcRect.mfx, Compressed: True
-[22:58:20:91] New packfile: kcini.mfx, Compressed: True
-[22:58:20:91] New packfile: SimpleActive.mfx, Compressed: True
-[22:58:20:91] New packfile: fontembed.mfx, Compressed: True
-[22:58:20:91] New packfile: fcFolder.mfx, Compressed: True
-[22:58:20:91] New packfile: cctrans.dll, Compressed: True
-[22:58:20:91] New packfile: tgaflt.ift, Compressed: True
-[22:58:20:91] New packfile: pngflt.ift, Compressed: True
-[22:58:20:91] New packfile: jpgflt.ift, Compressed: True
-[22:58:20:91] New packfile: gifflt.ift, Compressed: True
-[22:58:20:91] New packfile: fliflt.ift, Compressed: True
-[22:58:20:91] New packfile: bmpflt.ift, Compressed: True
-[22:58:20:91] New packfile: aviflt.ift, Compressed: True
-[22:58:20:91] New packfile: pcxflt.ift, Compressed: True
-[22:58:20:91] New packfile: waveflt.sft, Compressed: True
-[22:58:20:92] New packfile: oggflt.sft, Compressed: True
-[22:58:20:92] New packfile: aiffflt.sft, Compressed: True
-[22:58:20:92] New packfile: modflt.sft, Compressed: True
-[22:58:20:92] New packfile: mp3flt.sft, Compressed: True
-[22:58:20:92] Running 7/17/23 build.
-[22:58:20:92] Game Header: PAMU
-[22:58:20:92] Fusion Build: 286
-[22:58:20:92] Reading Chunk 8739 (Header)
-[22:58:20:92] Reading Chunk 8785
-[22:58:20:92] No Reader for Chunk 8785
-[22:58:20:92] Reading Chunk 8740 (Name)
-[22:58:20:92] Reading Chunk 8741 (Author)
-[22:58:20:92] Reading Chunk 8763 (Copyright)
-[22:58:20:92] Reading Chunk 8751 (App Target-Filename)
-[22:58:20:92] Reading Chunk 8750 (App Editor-Filename)
-[22:58:20:92] Reading Chunk 8762 (About Text)
-[22:58:20:92] No Reader for Chunk 8762
-[22:58:20:92] Reading Chunk 8757 (Icon 16x16)
-[22:58:20:92] Reading Chunk 8773 (Extended Header)
-[22:58:20:92] Skipping problematic chunk 8783 with flag Compressed
-[22:58:20:92] Skipping chunk 8783 due to null data
-[22:58:20:93] Error decompressing block: Bad state (unknown compression method (0xA2))
-[22:58:20:93] Error decompressing chunk 8754 with flag CompressedAndEncrypted: Bad state (unknown compression method (0xA2))
-[22:58:20:93] Skipping chunk 8754 due to null data
-[22:58:20:93] Error decompressing block: Bad state (unknown compression method (0xA2))
-[22:58:20:93] Error decompressing chunk 8755 with flag CompressedAndEncrypted: Bad state (unknown compression method (0xA2))
-[22:58:20:93] Skipping chunk 8755 due to null data
-[22:58:20:93] Reading Chunk 8742 (Menu)
-[22:58:20:93] Reading Chunk 8748 (Extension Data)
-[22:58:20:93] Found file , 3
-[22:58:20:93] Reading Chunk 8756 (Extension List)
-[22:58:20:93] Reading Chunk 8753 (Other Extensions)
-[22:58:20:93] No Reader for Chunk 8753
-[22:58:20:93] Reading Chunk 8771 (Shaders)
-[22:58:20:94] Reading Chunk 8745 (Frame Items)
-[22:58:20:94] Error decompressing block: Bad state (unknown compression method (0xA2))
-[22:58:20:94] Error decompressing chunk 17476 with flag CompressedAndEncrypted: Bad state (unknown compression method (0xA2))
-[22:58:20:94] Error reading chunk 8745: Buffer cannot be null. (Parameter 'buffer')
-[22:58:20:94] Error decompressing block: Bad state (unknown compression method (0xA2))
-[22:58:20:94] Error decompressing chunk 8759 with flag CompressedAndEncrypted: Bad state (unknown compression method (0xA2))
-[22:58:20:94] Skipping chunk 8759 due to null data
-[22:58:20:95] Error decompressing block: Bad state (unknown compression method (0xA2))
-[22:58:20:95] Error decompressing chunk 8747 with flag CompressedAndEncrypted: Bad state (unknown compression method (0xA2))
-[22:58:20:95] Skipping chunk 8747 due to null data
-[22:58:20:95] Reading Chunk 8768 (Exe Only)
-[22:58:20:95] Reading Chunk 8781
-[22:58:20:95] No Reader for Chunk 8781
-[22:58:20:95] Reading Chunk 13107 (Frame)
-[22:58:20:95] Error decompressing block: Bad state (unknown compression method (0xA2))
-[22:58:20:95] Error decompressing chunk 13108 with flag CompressedAndEncrypted: Bad state (unknown compression method (0xA2))
-[22:58:20:95] Error reading chunk 13107: Buffer cannot be null. (Parameter 'buffer')
-[22:58:20:95] Reading Chunk 13107 (Frame)
-[22:58:20:96] Error decompressing block: Bad state (unknown compression method (0xA2))
-[22:58:20:96] Error decompressing chunk 13108 with flag CompressedAndEncrypted: Bad state (unknown compression method (0xA2))
-[22:58:20:96] Error reading chunk 13107: Buffer cannot be null. (Parameter 'buffer')
-[22:58:20:96] Reading Chunk 13107 (Frame)
-[22:58:20:96] Error decompressing block: Bad state (unknown compression method (0xA2))
-[22:58:20:96] Error decompressing chunk 13108 with flag CompressedAndEncrypted: Bad state (unknown compression method (0xA2))
-[22:58:20:96] Error reading chunk 13107: Buffer cannot be null. (Parameter 'buffer')
-[22:58:20:96] Reading Chunk 13107 (Frame)
-[22:58:20:97] Error decompressing block: Bad state (unknown compression method (0xA2))
-[22:58:20:97] Error decompressing chunk 13108 with flag CompressedAndEncrypted: Bad state (unknown compression method (0xA2))
-[22:58:20:97] Error reading chunk 13107: Buffer cannot be null. (Parameter 'buffer')
-[22:58:20:97] Reading Chunk 13107 (Frame)
-[22:58:20:97] Error decompressing block: Bad state (unknown compression method (0xA2))
-[22:58:20:97] Error decompressing chunk 13108 with flag CompressedAndEncrypted: Bad state (unknown compression method (0xA2))
-[22:58:20:97] Error reading chunk 13107: Buffer cannot be null. (Parameter 'buffer')
-[22:58:20:97] Reading Chunk 13107 (Frame)
-[22:58:20:98] Error decompressing block: Bad state (unknown compression method (0xA2))
-[22:58:20:98] Error decompressing chunk 13108 with flag CompressedAndEncrypted: Bad state (unknown compression method (0xA2))
-[22:58:20:98] Error reading chunk 13107: Buffer cannot be null. (Parameter 'buffer')
-[22:58:20:98] Reading Chunk 13107 (Frame)
-[22:58:20:98] Error decompressing block: Bad state (unknown compression method (0xA2))
-[22:58:20:98] Error decompressing chunk 13108 with flag CompressedAndEncrypted: Bad state (unknown compression method (0xA2))
-[22:58:20:98] Error reading chunk 13107: Buffer cannot be null. (Parameter 'buffer')
-[22:58:20:98] Reading Chunk 13107 (Frame)
-[22:58:20:99] Error decompressing block: Bad state (unknown compression method (0xA2))
-[22:58:20:99] Error decompressing chunk 13108 with flag CompressedAndEncrypted: Bad state (unknown compression method (0xA2))
-[22:58:20:99] Error reading chunk 13107: Buffer cannot be null. (Parameter 'buffer')
-[22:58:20:99] Reading Chunk 13107 (Frame)
-[22:58:20:99] Error decompressing block: Bad state (unknown compression method (0xA2))
-[22:58:20:99] Error decompressing chunk 13108 with flag CompressedAndEncrypted: Bad state (unknown compression method (0xA2))
-[22:58:20:99] Error reading chunk 13107: Buffer cannot be null. (Parameter 'buffer')
-[22:58:20:99] Reading Chunk 13107 (Frame)
-[22:58:21:00] Error decompressing block: Bad state (unknown compression method (0xA2))
-[22:58:21:00] Error decompressing chunk 13108 with flag CompressedAndEncrypted: Bad state (unknown compression method (0xA2))
-[22:58:21:00] Error reading chunk 13107: Buffer cannot be null. (Parameter 'buffer')
-[22:58:21:00] Reading Chunk 13107 (Frame)
-[22:58:21:01] Error decompressing block: Bad state (unknown compression method (0xA2))
-[22:58:21:01] Error decompressing chunk 13108 with flag CompressedAndEncrypted: Bad state (unknown compression method (0xA2))
-[22:58:21:01] Error reading chunk 13107: Buffer cannot be null. (Parameter 'buffer')
-[22:58:21:01] Reading Chunk 13107 (Frame)
-[22:58:21:02] Error decompressing block: Bad state (unknown compression method (0xA2))
-[22:58:21:02] Error decompressing chunk 13108 with flag CompressedAndEncrypted: Bad state (unknown compression method (0xA2))
-[22:58:21:02] Error reading chunk 13107: Buffer cannot be null. (Parameter 'buffer')
-[22:58:21:02] Reading Chunk 8770 (Protection)
-[22:58:21:02] No Reader for Chunk 8770
-[22:58:21:02] Reading Chunk 26214 (Images)
-[22:58:21:14] Reading Chunk 21845 (Image Handles)
-[22:58:21:14] No Reader for Chunk 21845
-[22:58:21:14] Reading Chunk 26215 (Fonts)
-[22:58:21:14] Reading Chunk 21846 (Font Handles)
-[22:58:21:14] No Reader for Chunk 21846
-[22:58:21:14] Reading Chunk 26216 (Sounds)
-[22:58:21:16] Reading Chunk 21847 (Sound Handles)
-[22:58:21:16] No Reader for Chunk 21847
-[22:58:21:16] Reading Chunk 32639 (Last Chunk)
-[22:58:21:16] No Reader for Chunk 32639
+[03:32:43:35] Reading PackData
+[03:32:43:35] Found PAMU header
+[03:32:43:35] New packfile: mmfs2.dll, Compressed: False
+[03:32:43:37] New packfile: mmf2d3d9.dll, Compressed: True
+[03:32:43:38] New packfile: mmf2d3d8.dll, Compressed: True
+[03:32:43:38] New packfile: kclist.mfx, Compressed: True
+[03:32:43:38] New packfile: AdvDir.mfx, Compressed: True
+[03:32:43:38] New packfile: StringTokenizer.mfx, Compressed: True
+[03:32:43:38] New packfile: Select.mfx, Compressed: True
+[03:32:43:38] New packfile: nvar.mfx, Compressed: True
+[03:32:43:38] New packfile: KcArray.mfx, Compressed: True
+[03:32:43:38] New packfile: kcwctrl.mfx, Compressed: True
+[03:32:43:38] New packfile: Steamworks.mfx, Compressed: True
+[03:32:43:38] New packfile: steam_api.dll, Compressed: True
+[03:32:43:39] New packfile: MMKPathPlanner.mfx, Compressed: True
+[03:32:43:39] New packfile: ForEach.mfx, Compressed: True
+[03:32:43:39] New packfile: kcfile.mfx, Compressed: True
+[03:32:43:39] New packfile: Yaso.mfx, Compressed: True
+[03:32:43:39] New packfile: process.mfx, Compressed: True
+[03:32:43:39] New packfile: txtblt.mfx, Compressed: True
+[03:32:43:39] New packfile: Blowfish.mfx, Compressed: True
+[03:32:43:39] New packfile: INI++15.mfx, Compressed: True
+[03:32:43:39] New packfile: Layer.mfx, Compressed: True
+[03:32:43:39] New packfile: StringReplace.mfx, Compressed: True
+[03:32:43:39] New packfile: kcedit.mfx, Compressed: True
+[03:32:43:39] New packfile: KcBoxB.mfx, Compressed: True
+[03:32:43:39] New packfile: Get.mfx, Compressed: True
+[03:32:43:39] New packfile: ultimatefullscreen.mfx, Compressed: True
+[03:32:43:39] New packfile: MoveIt.mfx, Compressed: True
+[03:32:43:39] New packfile: parser.mfx, Compressed: True
+[03:32:43:39] New packfile: OpenURLs.mfx, Compressed: True
+[03:32:43:39] New packfile: kcclock.mfx, Compressed: True
+[03:32:43:39] New packfile: ctrlx.mfx, Compressed: True
+[03:32:43:39] New packfile: kcpica.mfx, Compressed: True
+[03:32:43:39] New packfile: kcpict.mfx, Compressed: True
+[03:32:43:39] New packfile: KcBoxA.mfx, Compressed: True
+[03:32:43:39] New packfile: CalcRect.mfx, Compressed: True
+[03:32:43:39] New packfile: kcini.mfx, Compressed: True
+[03:32:43:40] New packfile: SimpleActive.mfx, Compressed: True
+[03:32:43:40] New packfile: fontembed.mfx, Compressed: True
+[03:32:43:40] New packfile: fcFolder.mfx, Compressed: True
+[03:32:43:40] New packfile: cctrans.dll, Compressed: True
+[03:32:43:40] New packfile: tgaflt.ift, Compressed: True
+[03:32:43:40] New packfile: pngflt.ift, Compressed: True
+[03:32:43:40] New packfile: jpgflt.ift, Compressed: True
+[03:32:43:40] New packfile: gifflt.ift, Compressed: True
+[03:32:43:40] New packfile: fliflt.ift, Compressed: True
+[03:32:43:40] New packfile: bmpflt.ift, Compressed: True
+[03:32:43:40] New packfile: aviflt.ift, Compressed: True
+[03:32:43:40] New packfile: pcxflt.ift, Compressed: True
+[03:32:43:40] New packfile: waveflt.sft, Compressed: True
+[03:32:43:40] New packfile: oggflt.sft, Compressed: True
+[03:32:43:40] New packfile: aiffflt.sft, Compressed: True
+[03:32:43:40] New packfile: modflt.sft, Compressed: True
+[03:32:43:40] New packfile: mp3flt.sft, Compressed: True
+[03:32:43:40] Running 7/17/23 build.
+[03:32:43:40] Game Header: PAMU
+[03:32:43:40] Fusion Build: 286
+[03:32:43:40] Reading Chunk 8739 (Header)
+[03:32:43:41] Reading Chunk 8785
+[03:32:43:41] No Reader for Chunk 8785
+[03:32:43:41] Reading Chunk 8740 (Name)
+[03:32:43:41] Reading Chunk 8741 (Author)
+[03:32:43:41] Reading Chunk 8763 (Copyright)
+[03:32:43:41] Reading Chunk 8751 (App Target-Filename)
+[03:32:43:41] Reading Chunk 8750 (App Editor-Filename)
+[03:32:43:41] Reading Chunk 8762 (About Text)
+[03:32:43:41] No Reader for Chunk 8762
+[03:32:43:41] Reading Chunk 8757 (Icon 16x16)
+[03:32:43:41] Reading Chunk 8773 (Extended Header)
+[03:32:43:41] Skipping problematic chunk 8783 with flag Compressed
+[03:32:43:41] Skipping chunk 8783 due to null data
+[03:32:43:41] Error decompressing block: Bad state (unknown compression method (0xA2))
+[03:32:43:41] Error decompressing chunk 8754 with flag CompressedAndEncrypted: Bad state (unknown compression method (0xA2))
+[03:32:43:41] Skipping chunk 8754 due to null data
+[03:32:43:41] Error decompressing block: Bad state (unknown compression method (0xA2))
+[03:32:43:41] Error decompressing chunk 8755 with flag CompressedAndEncrypted: Bad state (unknown compression method (0xA2))
+[03:32:43:41] Skipping chunk 8755 due to null data
+[03:32:43:41] Reading Chunk 8742 (Menu)
+[03:32:43:42] Reading Chunk 8748 (Extension Data)
+[03:32:43:42] Found file , 3
+[03:32:43:42] Reading Chunk 8756 (Extension List)
+[03:32:43:42] Reading Chunk 8753 (Other Extensions)
+[03:32:43:42] No Reader for Chunk 8753
+[03:32:43:42] Reading Chunk 8771 (Shaders)
+[03:32:43:42] Reading Chunk 8745 (Frame Items)
+[03:32:43:42] Error decompressing block: Bad state (unknown compression method (0xA2))
+[03:32:43:42] Error decompressing chunk 17476 with flag CompressedAndEncrypted: Bad state (unknown compression method (0xA2))
+[03:32:43:42] Error reading chunk 8745: Buffer cannot be null. (Parameter 'buffer')
+[03:32:43:43] Error decompressing block: Bad state (unknown compression method (0xA2))
+[03:32:43:43] Error decompressing chunk 8759 with flag CompressedAndEncrypted: Bad state (unknown compression method (0xA2))
+[03:32:43:43] Skipping chunk 8759 due to null data
+[03:32:43:43] Error decompressing block: Bad state (unknown compression method (0xA2))
+[03:32:43:43] Error decompressing chunk 8747 with flag CompressedAndEncrypted: Bad state (unknown compression method (0xA2))
+[03:32:43:43] Skipping chunk 8747 due to null data
+[03:32:43:43] Reading Chunk 8768 (Exe Only)
+[03:32:43:43] Reading Chunk 8781
+[03:32:43:43] No Reader for Chunk 8781
+[03:32:43:43] Reading Chunk 13107 (Frame)
+[03:32:43:44] Error decompressing block: Bad state (unknown compression method (0xA2))
+[03:32:43:44] Error decompressing chunk 13108 with flag CompressedAndEncrypted: Bad state (unknown compression method (0xA2))
+[03:32:43:44] Error reading chunk 13107: Buffer cannot be null. (Parameter 'buffer')
+[03:32:43:44] Reading Chunk 13107 (Frame)
+[03:32:43:44] Error decompressing block: Bad state (unknown compression method (0xA2))
+[03:32:43:44] Error decompressing chunk 13108 with flag CompressedAndEncrypted: Bad state (unknown compression method (0xA2))
+[03:32:43:44] Error reading chunk 13107: Buffer cannot be null. (Parameter 'buffer')
+[03:32:43:44] Reading Chunk 13107 (Frame)
+[03:32:43:44] Error decompressing block: Bad state (unknown compression method (0xA2))
+[03:32:43:44] Error decompressing chunk 13108 with flag CompressedAndEncrypted: Bad state (unknown compression method (0xA2))
+[03:32:43:44] Error reading chunk 13107: Buffer cannot be null. (Parameter 'buffer')
+[03:32:43:44] Reading Chunk 13107 (Frame)
+[03:32:43:45] Error decompressing block: Bad state (unknown compression method (0xA2))
+[03:32:43:45] Error decompressing chunk 13108 with flag CompressedAndEncrypted: Bad state (unknown compression method (0xA2))
+[03:32:43:45] Error reading chunk 13107: Buffer cannot be null. (Parameter 'buffer')
+[03:32:43:45] Reading Chunk 13107 (Frame)
+[03:32:43:45] Error decompressing block: Bad state (unknown compression method (0xA2))
+[03:32:43:45] Error decompressing chunk 13108 with flag CompressedAndEncrypted: Bad state (unknown compression method (0xA2))
+[03:32:43:45] Error reading chunk 13107: Buffer cannot be null. (Parameter 'buffer')
+[03:32:43:45] Reading Chunk 13107 (Frame)
+[03:32:43:46] Error decompressing block: Bad state (unknown compression method (0xA2))
+[03:32:43:46] Error decompressing chunk 13108 with flag CompressedAndEncrypted: Bad state (unknown compression method (0xA2))
+[03:32:43:46] Error reading chunk 13107: Buffer cannot be null. (Parameter 'buffer')
+[03:32:43:46] Reading Chunk 13107 (Frame)
+[03:32:43:46] Error decompressing block: Bad state (unknown compression method (0xA2))
+[03:32:43:46] Error decompressing chunk 13108 with flag CompressedAndEncrypted: Bad state (unknown compression method (0xA2))
+[03:32:43:46] Error reading chunk 13107: Buffer cannot be null. (Parameter 'buffer')
+[03:32:43:46] Reading Chunk 13107 (Frame)
+[03:32:43:47] Error decompressing block: Bad state (unknown compression method (0xA2))
+[03:32:43:47] Error decompressing chunk 13108 with flag CompressedAndEncrypted: Bad state (unknown compression method (0xA2))
+[03:32:43:47] Error reading chunk 13107: Buffer cannot be null. (Parameter 'buffer')
+[03:32:43:47] Reading Chunk 13107 (Frame)
+[03:32:43:47] Error decompressing block: Bad state (unknown compression method (0xA2))
+[03:32:43:47] Error decompressing chunk 13108 with flag CompressedAndEncrypted: Bad state (unknown compression method (0xA2))
+[03:32:43:47] Error reading chunk 13107: Buffer cannot be null. (Parameter 'buffer')
+[03:32:43:47] Reading Chunk 13107 (Frame)
+[03:32:43:47] Error decompressing block: Bad state (unknown compression method (0xA2))
+[03:32:43:47] Error decompressing chunk 13108 with flag CompressedAndEncrypted: Bad state (unknown compression method (0xA2))
+[03:32:43:47] Error reading chunk 13107: Buffer cannot be null. (Parameter 'buffer')
+[03:32:43:47] Reading Chunk 13107 (Frame)
+[03:32:43:48] Error decompressing block: Bad state (unknown compression method (0xA2))
+[03:32:43:48] Error decompressing chunk 13108 with flag CompressedAndEncrypted: Bad state (unknown compression method (0xA2))
+[03:32:43:48] Error reading chunk 13107: Buffer cannot be null. (Parameter 'buffer')
+[03:32:43:49] Reading Chunk 13107 (Frame)
+[03:32:43:49] Error decompressing block: Bad state (unknown compression method (0xA2))
+[03:32:43:49] Error decompressing chunk 13108 with flag CompressedAndEncrypted: Bad state (unknown compression method (0xA2))
+[03:32:43:49] Error reading chunk 13107: Buffer cannot be null. (Parameter 'buffer')
+[03:32:43:49] Reading Chunk 8770 (Protection)
+[03:32:43:49] No Reader for Chunk 8770
+[03:32:43:49] Reading Chunk 26214 (Images)
+[03:32:43:57] Reading Chunk 21845 (Image Handles)
+[03:32:43:57] No Reader for Chunk 21845
+[03:32:43:57] Reading Chunk 26215 (Fonts)
+[03:32:43:58] Reading Chunk 21846 (Font Handles)
+[03:32:43:58] No Reader for Chunk 21846
+[03:32:43:58] Reading Chunk 26216 (Sounds)
+[03:32:43:58] Reading Chunk 21847 (Sound Handles)
+[03:32:43:58] No Reader for Chunk 21847
+[03:32:43:58] Reading Chunk 32639 (Last Chunk)
+[03:32:43:58] No Reader for Chunk 32639

@@ -54,6 +54,10 @@ public class DumperStartStop : MonoBehaviour
                 titlePanelImg.sprite = blueSprite;
                 break;
         }
+
+        QualitySettings.vSyncCount = 1;
+        Application.targetFrameRate = -1;
+
         StartCoroutine(LoadAll());
     }
     private void Update()

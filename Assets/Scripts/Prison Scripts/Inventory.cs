@@ -129,6 +129,7 @@ public class Inventory : MonoBehaviour
                 {
                     ItemCollectionData itemCollectionData = itemObject.GetComponent<ItemCollectionData>();
                     Add(itemCollectionData.itemData);
+                    PSoundController.PlaySound("pickup");
                     foreach(Transform badObject in badObjects)
                     {
                         if(badObject.GetComponent<BadObjectData>().attachedObject == ItemTransform.gameObject)

@@ -279,7 +279,48 @@ public class Zones : MonoBehaviour
                 yield return new WaitForSeconds(.1f);
                 continue;
             }
-            
+
+             //moved the special zone stuff to herevvv
+            isTouchingCells = false;
+            isTouchingEscape = false;
+            isTouchingSafe = false;
+            isTouchingUnsafe = false;
+            isTouchingSolitary = false;
+            isTouchingYourCell = false;
+            isTouchingCurrentJobZone = false;
+            foreach (GameObject zone in specialZones)
+            {
+                if (player.GetComponent<CapsuleCollider2D>().IsTouching(zone.GetComponent<BoxCollider2D>()))
+                {
+                    switch (zone.name)
+                    {
+                        case "Cells":
+                            isTouchingCells = true;
+                            break;
+                        case "Escape":
+                            isTouchingEscape = true;
+                            break;
+                        case "Safe":
+                            isTouchingSafe = true;
+                            break;
+                        case "Unsafe":
+                            isTouchingUnsafe = true;
+                            break;
+                        case "Solitary":
+                            isTouchingSolitary = true;
+                            break;
+                        case "YourCell":
+                            isTouchingYourCell = true;
+                            break;
+                    }
+                    if (zone.name == player.GetComponent<PlayerCollectionData>().playerData.job)
+                    {
+                        isTouchingCurrentJobZone = true;
+                    }
+                }
+            }
+            //end of special zone stuff
+
             periodCode = scheduleScript.periodCode;
             if(periodCode != "FT" && periodCode != "W")
             {
@@ -370,44 +411,6 @@ public class Zones : MonoBehaviour
                 }
             }
 
-            isTouchingCells = false;
-            isTouchingEscape = false;
-            isTouchingSafe = false;
-            isTouchingUnsafe = false;
-            isTouchingSolitary = false;
-            isTouchingYourCell = false;
-            isTouchingCurrentJobZone = false;
-            foreach(GameObject zone in specialZones)
-            {
-                if (player.GetComponent<CapsuleCollider2D>().IsTouching(zone.GetComponent<BoxCollider2D>()))
-                {
-                    switch (zone.name)
-                    {
-                        case "Cells":
-                            isTouchingCells = true;
-                            break;
-                        case "Escape":
-                            isTouchingEscape = true;
-                            break;
-                        case "Safe":
-                            isTouchingSafe = true;
-                            break;
-                        case "Unsafe":
-                            isTouchingUnsafe = true;
-                            break;
-                        case "Solitary":
-                            isTouchingSolitary = true;
-                            break;
-                        case "YourCell":
-                            isTouchingYourCell = true;
-                            break;
-                    }
-                    if(zone.name == player.GetComponent<PlayerCollectionData>().playerData.job)
-                    {
-                        isTouchingCurrentJobZone = true;
-                    }
-                }
-            }
             yield return new WaitForSeconds(.1f);
         }
     }

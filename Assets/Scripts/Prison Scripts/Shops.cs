@@ -103,6 +103,7 @@ public class Shops : MonoBehaviour
                 if (npc.GetComponent<NPCCollectionData>().npcData.hasFavor)
                 {
                     npc.GetComponent<NPCCollectionData>().npcData.hasFavor = false;
+                    npc.GetComponent<NPCCollectionData>().npcData.mission = new Mission("", -1, "", "", "", "", -1);
                 }
             }
         }
@@ -148,6 +149,7 @@ public class Shops : MonoBehaviour
             if(npcs.Count != 0)
             {
                 npcs[0].GetComponent<NPCCollectionData>().npcData.hasFavor = false;
+                npcs[0].GetComponent<NPCCollectionData>().npcData.mission = new Mission("", -1, "", "", "", "", -1);
                 availableNPCs.Add(npcs[0]);
             }
             else

@@ -1673,10 +1673,10 @@ public class LoadPrison : MonoBehaviour
                         continue;
                     }
                     if (tileObj.GetTileType() == "inFloor" &&
-                        (tile2.position == tile1.position + new Vector3(1.6f, 0) ||
-                        tile2.position == tile1.position + new Vector3(-1.6f, 0) ||
-                        tile2.position == tile1.position + new Vector3(0, 1.6f) ||
-                        tile2.position == tile1.position + new Vector3(0, -1.6f)))
+                        (Vector2.Distance(tile2.position, tile1.position + new Vector3(1.6f, 0)) <= .01f ||
+                        Vector2.Distance(tile2.position, tile1.position + new Vector3(-1.6f, 0)) <= .01f ||
+                        Vector2.Distance(tile2.position, tile1.position + new Vector3(0, 1.6f)) <= .01f ||
+                        Vector2.Distance(tile2.position, tile1.position + new Vector3(0, -1.6f)) <= .01f))
                     {
                         tile1.GetComponent<TileCollectionData>().tileData.isOutside = false;
                         break;
@@ -2361,19 +2361,19 @@ public class LoadPrison : MonoBehaviour
             {
                 foreach(Transform tile2 in tiles.Find("Underground"))
                 {
-                    if (tile2.position == tile1.position + northOffset)
+                    if (Vector2.Distance(tile2.position, tile1.position + northOffset) <= .01f)
                     {
                         northOpen = true;
                     }
-                    if (tile2.position == tile1.position + southOffset)
+                    if (Vector2.Distance(tile2.position, tile1.position + southOffset) <= .01f)
                     {
                         southOpen = true;
                     }
-                    if (tile2.position == tile1.position + eastOffset)
+                    if (Vector2.Distance(tile2.position, tile1.position + eastOffset) <= .01f)
                     {
                         eastOpen = true;
                     }
-                    if (tile2.position == tile1.position + westOffset)
+                    if (Vector2.Distance(tile2.position, tile1.position + westOffset) <= .01f)
                     {
                         westOpen = true;
                     }
@@ -2382,19 +2382,19 @@ public class LoadPrison : MonoBehaviour
                 {
                     if(obj.name == "Dirt(Clone)")
                     {
-                        if (obj.position == tile1.position + northOffset)
+                        if (Vector2.Distance(obj.position, tile1.position + northOffset) <= .01f)
                         {
                             northOpen = true;
                         }
-                        if (obj.position == tile1.position + southOffset)
+                        if (Vector2.Distance(obj.position, tile1.position + southOffset) <= .01f)
                         {
                             southOpen = true;
                         }
-                        if (obj.position == tile1.position + eastOffset)
+                        if (Vector2.Distance(obj.position, tile1.position + eastOffset) <= .01f)
                         {
                             eastOpen = true;
                         }
-                        if (obj.position == tile1.position + westOffset)
+                        if (Vector2.Distance(obj.position, tile1.position + westOffset) <= .01f)
                         {
                             westOpen = true;
                         }
