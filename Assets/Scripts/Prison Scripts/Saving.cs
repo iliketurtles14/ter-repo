@@ -288,8 +288,22 @@ public class Saving : MonoBehaviour
 		{
 			save += mission.type + ",";
 			save += mission.item + ",";
-			save += mission.giver.Replace("\n", "") + ",";
-			save += mission.target.Replace("\n", "") + ",";
+			if(mission.giver != null)
+			{
+				save += mission.giver.Replace("\n", "") + ",";
+			}
+			else
+			{
+				save += ",";
+			}
+			if(mission.target != null)
+			{
+				save += mission.target.Replace("\n", "") + ",";
+			}
+			else
+			{
+				save += ",";
+			}
 			save += mission.period + ",";
 			save += mission.pay + ";";
 		}
@@ -357,9 +371,23 @@ public class Saving : MonoBehaviour
                     Mission mission = npcData.mission;
                     save += mission.type + ",";
                     save += mission.item + ",";
-                    save += mission.giver.Replace("\n", "") + ",";
-                    save += mission.target.Replace("\n", "") + ",";
-					save += Regex.Escape(mission.message);
+                    if (mission.giver != null)
+                    {
+                        save += mission.giver.Replace("\n", "") + ",";
+                    }
+                    else
+                    {
+                        save += ",";
+                    }
+                    if (mission.target != null)
+                    {
+                        save += mission.target.Replace("\n", "") + ",";
+                    }
+                    else
+                    {
+                        save += ",";
+                    }
+                    save += Regex.Escape(mission.message);
                     save += mission.period + ",";
                     save += mission.pay + "\n";
                 }

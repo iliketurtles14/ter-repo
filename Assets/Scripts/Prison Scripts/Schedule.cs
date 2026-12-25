@@ -21,7 +21,7 @@ public class Schedule : MonoBehaviour
     private List<string> validJobs = new List<string>()
     {
         "Janitor", "Gardening", "Kitchen", "Woodshop", "Metalshop", "Mailman", "Deliveries",
-        "Tailor", "Laundry", "Library"
+        "Tailor", "Laundry", "Library", "Letter Organization", "Taskmaster", "Toymaker", "Manure Control"
     };
     private Dictionary<string, string> periodMusicDict = new Dictionary<string, string>
     {

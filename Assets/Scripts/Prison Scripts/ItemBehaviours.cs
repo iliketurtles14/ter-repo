@@ -1717,8 +1717,28 @@ public class ItemBehaviours : MonoBehaviour
                 weedScript.poopAmount--;
                 break;
         }
+        switch (player.GetComponent<PlayerCollectionData>().playerData.job)
+        {
+            case "Gardening":
+                if(obj.name == "Weed")
+                {
+                    jobsScript.AddToQuota(1, 5);
+                }
+                break;
+            case "Janitor":
+                if(obj.name == "Spill")
+                {
+                    jobsScript.AddToQuota(1, 5);
+                }
+                break;
+            case "Manure Control":
+                if(obj.name == "Spill")
+                {
+                    jobsScript.AddToQuota(1, 5);
+                }
+                break;
+        }
         Destroy(obj);
-        jobsScript.AddToQuota(1, 5);
     }
     private IEnumerator ParticleLoop()
     {

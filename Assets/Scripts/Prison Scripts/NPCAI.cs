@@ -1413,7 +1413,7 @@ public class NPCAI : MonoBehaviour
                         GetComponent<SpriteRenderer>().sprite = bc.characterDict[bc.character][3][0];
                         if (transform.Find("Outfit").GetComponent<SpriteRenderer>().enabled)
                         {
-                            transform.Find("Outfit").GetComponent<SpriteRenderer>().sprite = oc.outfitDict[oc.outfit][2][1];
+                            transform.Find("Outfit").GetComponent<SpriteRenderer>().sprite = oc.outfitDict[oc.outfit][3][0];
                         }
                         currentEquipment.transform.Find("Bag").GetComponent<SpriteRenderer>().sprite = applyPrisonDataScript.PrisonObjectSprites[240];
                         timer = 0f;
@@ -1543,7 +1543,7 @@ public class NPCAI : MonoBehaviour
                         GetComponent<SpriteRenderer>().sprite = bc.characterDict[bc.character][3][0];
                         if (transform.Find("Outfit").GetComponent<SpriteRenderer>().enabled)
                         {
-                            transform.Find("Outfit").GetComponent<SpriteRenderer>().sprite = oc.outfitDict[oc.outfit][2][1];
+                            transform.Find("Outfit").GetComponent<SpriteRenderer>().sprite = oc.outfitDict[oc.outfit][3][0];
                         }
                         currentEquipment.transform.Find("Bag").GetComponent<SpriteRenderer>().sprite = applyPrisonDataScript.PrisonObjectSprites[235];
                         timer = 0f;
@@ -1620,7 +1620,7 @@ public class NPCAI : MonoBehaviour
                         GetComponent<SpriteRenderer>().sprite = bc.characterDict[bc.character][9][i];
                         if (transform.Find("Outfit").GetComponent<SpriteRenderer>().enabled)
                         {
-                            transform.Find("Outfit").GetComponent<SpriteRenderer>().sprite = oc.outfitDict[oc.outfit][2][i];
+                            transform.Find("Outfit").GetComponent<SpriteRenderer>().sprite = oc.outfitDict[oc.outfit][9][i];
                         }
                         float timer = 0f;
                         while (timer < .266f)
@@ -1792,8 +1792,13 @@ public class NPCAI : MonoBehaviour
                 Transform currentObj = positions[i];
                 if(currentObj != null)
                 {
+                    Vector3 offset = Vector3.zero;
+                    if(currentObj.name == "LicensePress" || currentObj.name == "MailBox" || currentObj.name == "SSMailBox" || currentObj.name == "Washer" || currentObj.name == "Oven")
+                    {
+                        offset = new Vector3(0, -.8f, 0);
+                    }
                     BoxCollider2D currentObjCollider = currentObj.GetComponent<BoxCollider2D>();
-                    seeker.StartPath(transform.position, currentObj.position);
+                    seeker.StartPath(transform.position, currentObj.position + offset);
                     while (true)
                     {
                         if (outBoxCollider.IsTouching(currentObjCollider))
@@ -2078,7 +2083,7 @@ public class NPCAI : MonoBehaviour
                         BoxCollider2D currentDeskCollider = currentDesk.GetComponent<BoxCollider2D>();
 
                         //go to the mailbox
-                        seeker.StartPath(transform.position, mailBoxPos.position);
+                        seeker.StartPath(transform.position, mailBoxPos.position + new Vector3(0, -.8f, 0));
                         while (true)
                         {
                             if (outBoxCollider.IsTouching(mailBoxCollider))

@@ -260,6 +260,7 @@ public class ExtraItemBehaviors : MonoBehaviour
         GameObject braceObj = Instantiate(bracePrefab, dirt.transform.position, Quaternion.identity, tiles.Find("UndergroundObjects"));
         dirt.GetComponent<BoxCollider2D>().enabled = false;
         braceObj.GetComponent<SpriteRenderer>().sortingLayerName = "UndergroundVisible";
+        braceObj.GetComponent<SpriteRenderer>().sprite = DataSender.instance.PrisonObjectImages[96];
         PSoundController.PlaySound("hit");
         inventoryScript.inventory[slot].itemData = null;
         invSlots[slot].GetComponent<Image>().sprite = clear;

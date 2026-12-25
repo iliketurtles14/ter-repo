@@ -530,7 +530,7 @@ public class BodyController : MonoBehaviour
         SeanLists.Add(new List<Sprite>());
         SeanLists.Add(new List<Sprite>());
         SeanLists.Add(new List<Sprite>());
-        SeanLists.Add(new List<Sprite>());
+        SeanLists.Add(prisonDataScript.SeanBenchingSprites);
         SeanLists.Add(new List<Sprite>());
         SeanLists.Add(new List<Sprite>());
         SeanLists.Add(new List<Sprite>());
@@ -670,10 +670,10 @@ public class BodyController : MonoBehaviour
         {
             currentActionNum = 12;
         }
-        else if((name.StartsWith("Guard") || name.StartsWith("Inmate")) && GetComponent<NPCCollectionData>().npcData.isSleeping)
-        {
-            currentActionNum = 0;
-        }
+        //else if((name.StartsWith("Guard") || name.StartsWith("Inmate")) && GetComponent<NPCCollectionData>().npcData.isSleeping)
+        //{
+        //    currentActionNum = 0;
+        //}
         else if (itemBehavioursScript.isCutting && name == "Player")
         {
             currentActionNum = 4;

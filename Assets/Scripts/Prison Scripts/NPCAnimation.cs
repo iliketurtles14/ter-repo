@@ -45,7 +45,7 @@ public class NPCAnimation : MonoBehaviour
 
     public void Update()
     {
-        shouldUseHalfLooks = npcColData.npcData.isSleeping;
+        //shouldUseHalfLooks = npcColData.npcData.isSleeping;
         
         transform.Find("Outfit").position = transform.position;
         

@@ -237,7 +237,7 @@ public class Solitary : MonoBehaviour
             player.GetComponent<PlayerAnimation>().enabled = false;
             player.GetComponent<SpriteRenderer>().sprite = bc.characterDict[bc.character][0][1];
             player.transform.Find("Outfit").GetComponent<SpriteRenderer>().sprite = oc.outfitDict[oc.outfit][0][1];
-            if(oc.outfit == "Inmate")
+            if(oc.outfit == "Inmate" || oc.outfit == "Prisoner")
             {
                 if(NPCSave.instance.playerCharacter != 1)
                 {

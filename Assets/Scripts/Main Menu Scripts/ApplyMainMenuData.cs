@@ -426,7 +426,7 @@ public class ApplyMainMenuData : MonoBehaviour
         ClintWalkingSprites.Add(NPCSprites[1492]);
         ClintWalkingSprites.Add(NPCSprites[1493]);
         ClintWalkingSprites.Add(NPCSprites[1495]);
-        ClintWalkingSprites.Add(NPCSprites[1496]);
+        ClintWalkingSprites.Add(NPCSprites[1494]);
         ConnellyWalkingSprites.Add(NPCSprites[2002]);
         ConnellyWalkingSprites.Add(NPCSprites[2003]);
         ConnellyWalkingSprites.Add(NPCSprites[2007]);
@@ -474,7 +474,7 @@ public class ApplyMainMenuData : MonoBehaviour
         CageWalkingSprites.Add(NPCSprites[1500]);
         CageWalkingSprites.Add(NPCSprites[1501]);
         CageWalkingSprites.Add(NPCSprites[1503]);
-        CageWalkingSprites.Add(NPCSprites[1504]);
+        CageWalkingSprites.Add(NPCSprites[1502]);
         ChenWalkingSprites.Add(NPCSprites[1821]);
         ChenWalkingSprites.Add(NPCSprites[1822]);
         ChenWalkingSprites.Add(NPCSprites[1826]);

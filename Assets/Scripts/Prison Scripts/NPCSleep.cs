@@ -54,7 +54,7 @@ public class NPCSleep : MonoBehaviour
             if (npc.transform.Find("Outfit").GetComponent<SpriteRenderer>().enabled)
             {
                 npc.transform.Find("Outfit").GetComponent<SpriteRenderer>().sprite = oc.outfitDict[oc.outfit][0][1];
-                if (oc.outfit == "Inmate")
+                if (oc.outfit == "Inmate" || oc.outfit == "Prisoner")
                 {
                     if (npc.GetComponent<NPCCollectionData>().npcData.charNum != 1)
                     {

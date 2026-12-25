@@ -16329,6 +16329,7 @@ GameObject:
   - component: {fileID: 567059255}
   - component: {fileID: 567059256}
   - component: {fileID: 567059257}
+  - component: {fileID: 567059258}
   m_Layer: 0
   m_Name: ScriptObject
   m_TagString: Untagged
@@ -16822,6 +16823,7 @@ MonoBehaviour:
   SeanPunchingSprites: []
   SeanBoundSprites: []
   SeanTraySprites: []
+  SeanBenchingSprites: []
   SoldierSleepDeadSprites: []
   SoldierPunchingSprites: []
   SoldierBoundSprites: []
@@ -18092,6 +18094,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84c72565fb093704c936dbf2f62d2278, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SetWardenName
+--- !u!114 &567059258
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 567059157}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6657225decefdf44abbd9d34d9890625, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShowerEnergySet
 --- !u!1 &573411685
 GameObject:
   m_ObjectHideFlags: 0
@@ -44765,7 +44779,7 @@ MonoBehaviour:
   m_Padding:
     m_Left: 5
     m_Right: 0
-    m_Top: 0
+    m_Top: 75
     m_Bottom: 75
   m_ChildAlignment: 7
   m_StartCorner: 2
@@ -63477,8 +63491,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 2.0825, y: -507.46542}
-  m_SizeDelta: {x: 834.16, y: 65.07}
+  m_AnchoredPosition: {x: 2.5, y: -507.5}
+  m_SizeDelta: {x: 835, y: 65}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!4 &2601958736277733153
 Transform:
@@ -65327,6 +65341,7 @@ MonoBehaviour:
   maxX: Infinity
   minY: -Infinity
   maxY: Infinity
+  canFlip: 0
 --- !u!114 &6638058987820032253
 MonoBehaviour:
   m_ObjectHideFlags: 0

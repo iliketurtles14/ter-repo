@@ -66,12 +66,14 @@ public class CameraBarrier : MonoBehaviour
             float centerY = (southBound + northBound) / 2f;
             followScript.minY = centerY;
             followScript.maxY = centerY;
+            followScript.canFlip = false;
         }
         else
         {
             // Normal clamping for Y
             followScript.minY = southBound + cameraYOffset;
             followScript.maxY = northBound - cameraYOffset;
+            followScript.canFlip = true;
         }
     }
 }

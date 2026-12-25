@@ -68,25 +68,6 @@ public class Showers : MonoBehaviour
                 }
             }
         }
-
-        if (playerIsInShower)
-        {
-            player.Find("Outfit").GetComponent<SpriteRenderer>().enabled = false;
-            vitalScript.energyRate = 1;
-            vitalScript.energyRateAmount = 5;
-        }
-        else
-        {
-            if(player.GetComponent<OutfitController>().currentOutfitID != -1)
-            {
-                player.Find("Outfit").GetComponent<SpriteRenderer>().enabled = true;
-            }
-            if(vitalScript.energyRateAmount == 5)
-            {
-                vitalScript.energyRate = 5;
-                vitalScript.energyRateAmount = 1;
-            }
-        }
     }
     private IEnumerator ShowerAnim()
     {

@@ -728,7 +728,13 @@ PlayerSettings:
   XboxOneOverrideIdentityName: 
   XboxOneOverrideIdentityPublisher: 
   vrEditorSettings: {}
-  cloudServicesEnabled: {}
+  cloudServicesEnabled:
+    Build: 0
+    Game Performance: 0
+    Legacy Analytics: 0
+    Purchasing: 0
+    UDP: 0
+    Unity Ads: 0
   luminIcon:
     m_Name: 
     m_ModelFolderPath: 
@@ -750,10 +756,10 @@ PlayerSettings:
   captureStartupLogs: {}
   activeInputHandler: 0
   windowsGamepadBackendHint: 0
-  cloudProjectId: 9ea8ce19-ae16-4f67-a5dc-0331e35bdfc3
+  cloudProjectId: 5b03354c-b65a-45da-b8e3-b2f291224458
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: The Escapists Reincarcerated 2024-04-16_16-38-38
+  projectName: The Escapists Reincarcerated
   organizationId: iliketurtles14
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0

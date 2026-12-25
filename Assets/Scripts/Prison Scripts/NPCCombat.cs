@@ -20,6 +20,8 @@ public class NPCCombat : MonoBehaviour
     private Transform aStar;
     private Electrocution electrocutionScript;
     private HPAChecker hpa;
+    private NPCSleep sleepScript;
+    public bool isDoingPunchAnim;
     private void Start()
     {
         mc = RootObjectCache.GetRoot("MenuCanvas").transform;
@@ -33,11 +35,11 @@ public class NPCCombat : MonoBehaviour
         aStar = RootObjectCache.GetRoot("A*").transform;
         electrocutionScript = RootObjectCache.GetRoot("ScriptObject").GetComponent<Electrocution>();
         hpa = RootObjectCache.GetRoot("Player").GetComponent<HPAChecker>();
+        sleepScript = RootObjectCache.GetRoot("ScriptObject").GetComponent<NPCSleep>();
     }
 
     private void Update()
     {
-
         if (!isPunching && isAggro &&
             Vector2.Distance(transform.position, target.transform.position) <= 1.2f &&(
             (target.GetComponent<NPCCollectionData>() != null && !target.GetComponent<NPCCollectionData>().npcData.isDead) || 
@@ -87,11 +89,12 @@ public class NPCCombat : MonoBehaviour
             GetComponent<NPCCollectionData>().npcData.hasFood = false;
         }
 
-        if (isAggro)
+        if (isAggro && !isDoingPunchAnim)
         {
             SetTarget(target);
         }
-        else if (!npcColData.npcData.isRecruited)
+        
+        if (!npcColData.npcData.isRecruited && !isAggro)
         {
             DeAggro();
         }
@@ -127,6 +130,7 @@ public class NPCCombat : MonoBehaviour
         GetComponent<NavMeshAgent>().enabled = true;
         GetComponent<NavMeshAgent>().destination = aTarget.transform.position;
         GetComponent<NavMeshAgent>().stoppingDistance = 1.1f;
+        npcColData.npcData.isSleeping = false;
     }
     public IEnumerator Punch(GameObject aTarget)
     {
@@ -272,6 +276,7 @@ public class NPCCombat : MonoBehaviour
         GetComponent<NavMeshAgent>().speed = 0;
         BodyController bc = GetComponent<BodyController>();
         OutfitController oc = GetComponent<OutfitController>();
+        isDoingPunchAnim = true;
         GetComponent<NPCAnimation>().enabled = false;
         GetComponent<SpriteRenderer>().sprite = bc.characterDict[bc.character][3][lookNum];
         if (transform.Find("Outfit").GetComponent<SpriteRenderer>().enabled)
@@ -306,6 +311,7 @@ public class NPCCombat : MonoBehaviour
             time += Time.deltaTime;
             yield return null;
         }
+        isDoingPunchAnim = false;
         if (name.Contains("Inmate"))
         {
             foreach (Transform bo in badObjects)
@@ -344,6 +350,7 @@ public class NPCCombat : MonoBehaviour
     {
         isAggro = false;
         isPunching = false;
+        isDoingPunchAnim = false;
         GetComponent<NavMeshAgent>().enabled = false;
         GetComponent<AILerp>().enabled = true;
         GetComponent<NPCAI>().enabled = true;

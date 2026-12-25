@@ -265,7 +265,8 @@ public class Sittables : MonoBehaviour
             {
                 player.transform.Find("Outfit").GetComponent<SpriteRenderer>().sprite = oc.outfitDict[oc.outfit][0][1];
                 int outfitItemID = mc.Find("PlayerMenuPanel").GetComponent<PlayerIDInv>().idInv[0].itemData.id;
-                if (outfitItemID == 29 || outfitItemID == 30 || outfitItemID == 31 || outfitItemID == 32) //check if its an inmate outfit (this is because the inmate sleeping outfit sprite is not 16x16 like every other sprite for some reason)
+                if (outfitItemID == 29 || outfitItemID == 30 || outfitItemID == 31 || outfitItemID == 32 ||
+                    outfitItemID == 50 || outfitItemID == 51 || outfitItemID == 52 || outfitItemID == 53) //check if its an inmate outfit (this is because the inmate sleeping outfit sprite is not 16x16 like every other sprite for some reason)
                 {
                     if (NPCSave.instance.playerCharacter != 1)
                     {
@@ -329,7 +330,8 @@ public class Sittables : MonoBehaviour
             {
                 player.transform.Find("Outfit").GetComponent<SpriteRenderer>().sprite = oc.outfitDict[oc.outfit][0][1];
                 int outfitItemID = mc.Find("PlayerMenuPanel").GetComponent<PlayerIDInv>().idInv[0].itemData.id;
-                if (outfitItemID == 29 || outfitItemID == 30 || outfitItemID == 31 || outfitItemID == 32) //check if its an inmate outfit (this is because the inmate sleeping outfit sprite is not 16x16 like every other sprite for some reason)
+                if (outfitItemID == 29 || outfitItemID == 30 || outfitItemID == 31 || outfitItemID == 32 ||
+                    outfitItemID == 50 || outfitItemID == 51 || outfitItemID == 52 || outfitItemID == 53) //check if its an inmate outfit (this is because the inmate sleeping outfit sprite is not 16x16 like every other sprite for some reason)
                 {
                     if (NPCSave.instance.playerCharacter != 1)
                     {
@@ -362,7 +364,7 @@ public class Sittables : MonoBehaviour
             if (player.transform.Find("Outfit").GetComponent<SpriteRenderer>().enabled)
             {
                 player.transform.Find("Outfit").GetComponent<SpriteRenderer>().sprite = oc.outfitDict[oc.outfit][0][1];
-                if (oc.outfit == "Inmate") //check if its an inmate outfit (this is because the inmate sleeping outfit sprite is not 16x16 like every other sprite for some reason)
+                if (oc.outfit == "Inmate" || oc.outfit == "Prisoner") //check if its an inmate outfit (this is because the inmate sleeping outfit sprite is not 16x16 like every other sprite for some reason)
                 {
                     if (NPCSave.instance.playerCharacter != 1)
                     {

@@ -99,6 +99,7 @@ public class SetInmateCorrelations : MonoBehaviour //this is for correlations wi
     }
     private void SetInmateDesk()
     {
+        List<GameObject> usedDesks = new List<GameObject>();
         foreach(Transform obj in tiles.Find("GroundObjects"))
         {
             if(obj.name == "NPCDesk" || obj.name == "ETNPCDesk")
@@ -110,8 +111,19 @@ public class SetInmateCorrelations : MonoBehaviour //this is for correlations wi
                     if(npc.GetComponent<NPCCollectionData>().npcData.order == deskNum)
                     {
                         npc.GetComponent<NPCCollectionData>().npcData.desk = obj.gameObject;
+                        usedDesks.Add(obj.gameObject);
                         break;
                     }
+                }
+            }
+        }
+        foreach(Transform obj in tiles.Find("GroundObjects"))
+        {
+            if(obj.name == "NPCDesk" || obj.name == "ETNPCDesk")
+            {
+                if (!usedDesks.Contains(obj.gameObject))
+                {
+                    obj.GetComponent<DeskData>().inmateCorrelationNumber = -1;
                 }
             }
         }

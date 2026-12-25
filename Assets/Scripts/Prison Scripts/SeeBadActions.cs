@@ -353,7 +353,7 @@ public class SeeBadActions : MonoBehaviour
                 StartCoroutine(statEffectsScript.MakeEffect(transform, "heat", GetComponent<SpriteRenderer>().sortingLayerName));
                 if (isGuard)
                 {
-                    PSoundController.PlaySound("lose");
+                    playSound = true;
                 }
             }
         }
@@ -365,7 +365,7 @@ public class SeeBadActions : MonoBehaviour
             StartCoroutine(statEffectsScript.MakeEffect(transform, "heat", GetComponent<SpriteRenderer>().sortingLayerName));
             if (isGuard)
             {
-                PSoundController.PlaySound("lose");
+                playSound = true;
             }
         }
 
@@ -381,6 +381,7 @@ public class SeeBadActions : MonoBehaviour
             {
                 GetComponent<NPCCombat>().isAggro = true;
                 GetComponent<NPCCombat>().target = data.attachedObject;
+                playSound = true;
                 DistractionFavor();
             }
         }
@@ -396,6 +397,7 @@ public class SeeBadActions : MonoBehaviour
             {
                 StartCoroutine(solitaryScript.GoToSolitary("CaughtTakeover"));//not sure what you were tthinking... (its a decent one for general solitary)
             }
+            playSound = true;
         }
 
         //item
@@ -407,7 +409,7 @@ public class SeeBadActions : MonoBehaviour
         //toilet
         if (data.toilet)
         {
-            PSoundController.PlaySound("lose");
+            playSound = true;
             StartCoroutine(ToiletUnclog(data.attachedObject.transform));
         }
 
@@ -478,7 +480,6 @@ public class SeeBadActions : MonoBehaviour
                     availableGuards[rand].GetComponent<NPCAI>().SendToPos(transform.position);
                 }
             }
-            player.GetComponent<PlayerCollectionData>().playerData.heat += 30;
         }
 
         //do timers
@@ -489,6 +490,11 @@ public class SeeBadActions : MonoBehaviour
         else if (badObject.name == "guardNonInmateOutfit" || badObject.name == "inmateNonInmateOutfit")
         {
             StartCoroutine(SeeBadCooldown(2, badObject.name));
+        }
+
+        if (playSound && data.attachedObject.name == "Player")
+        {
+            PSoundController.PlaySound("lose");
         }
     }
     private IEnumerator TakeStepladder(Transform stepladder)

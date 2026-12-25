@@ -63,8 +63,8 @@ public class LoadMap : MonoBehaviour
     {
         { "", 0 }, { "Janitor", 1 }, { "Woodshop", 2 }, { "Gardening", 3 }, { "Metalshop", 4 },
         { "Laundry", 5 }, { "Deliveries", 6 }, { "Kitchen", 7 }, { "Mailman", 8 }, { "Tailor", 9 },
-        { "Library", 10 }, { "ManureControl", 11 }, { "Taskmaster", 12 }, { "Toymaker", 13 },
-        { "LetterOrganization", 14 } 
+        { "Library", 10 }, { "Manure Control", 11 }, { "Taskmaster", 12 }, { "Toymaker", 13 },
+        { "Letter Organization", 14 } 
     };
     public Sprite checkedBox;
     public Sprite uncheckedBox;
@@ -248,8 +248,9 @@ public class LoadMap : MonoBehaviour
         {
             jobPanel.Find("StartingJobPicker").GetComponent<Picker>().currentIndex = jobDict[GetINIVar("Jobs", "StartingJob", data)];
         }
-        catch 
+        catch(Exception e)
         {
+            Debug.LogError(e.Message);
             jobPanel.Find("StartingJobPicker").GetComponent<Picker>().currentIndex = 0;
         }
 

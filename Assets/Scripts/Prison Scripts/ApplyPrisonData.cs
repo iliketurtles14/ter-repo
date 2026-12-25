@@ -296,6 +296,7 @@ public class ApplyPrisonData : MonoBehaviour
     public List<Sprite> SeanPunchingSprites = new List<Sprite>();
     public List<Sprite> SeanBoundSprites = new List<Sprite>();
     public List<Sprite> SeanTraySprites = new List<Sprite>();
+    public List<Sprite> SeanBenchingSprites = new List<Sprite>();
     public List<Sprite> SoldierSleepDeadSprites = new List<Sprite>();
     public List<Sprite> SoldierPunchingSprites = new List<Sprite>();
     public List<Sprite> SoldierBoundSprites = new List<Sprite>();
@@ -2215,6 +2216,9 @@ public class ApplyPrisonData : MonoBehaviour
         SeanTraySprites.Add(NPCSprites[1677]);
         SeanTraySprites.Add(NPCSprites[1679]);
         SeanTraySprites.Add(NPCSprites[1678]);
+        SeanBenchingSprites.Add(NPCSprites[1687]);
+        SeanBenchingSprites.Add(NPCSprites[1688]);
+        SeanBenchingSprites.Add(NPCSprites[1686]);
         SoldierSleepDeadSprites.Add(NPCSprites[1789]);
         SoldierSleepDeadSprites.Add(NPCSprites[1790]);
         SoldierSleepDeadSprites.Add(NPCSprites[1790]);
@@ -2335,6 +2339,7 @@ public class ApplyPrisonData : MonoBehaviour
         InmateOutfitJumpRopeSprites.Add(NPCSprites[1414]);
         InmateOutfitJumpRopeSprites.Add(NPCSprites[1416]);
         InmateOutfitJumpRopeSprites.Add(NPCSprites[1417]);
+        InmateOutfitJumpRopeSprites.Add(NPCSprites[1418]);
         InmateOutfitJumpRopeSprites.Add(NPCSprites[1419]);
         InmateOutfitJumpRopeSprites.Add(NPCSprites[1420]);
         InmateOutfitJumpRopeSprites.Add(NPCSprites[1421]);

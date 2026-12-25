@@ -34,7 +34,7 @@ public class Routine : MonoBehaviour
     private List<string> validJobs = new List<string>()
     {
         "Janitor", "Gardening", "Kitchen", "Woodshop", "Metalshop", "Mailman", "Deliveries",
-        "Tailor", "Laundry", "Library"
+        "Tailor", "Laundry", "Library", "Letter Organization", "Taskmaster", "Toymaker", "Manure Control"
     };
     public void Start()
     {

@@ -102,8 +102,6 @@ public class Jobs : MonoBehaviour
         {
             return;
         }
-
-        PSoundController.PlaySound("buy");
         
         //stretch bar to size
         //divide the size by 2 and make that its pos

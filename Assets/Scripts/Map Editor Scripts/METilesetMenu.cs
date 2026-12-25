@@ -85,6 +85,13 @@ public class METilesetMenu : MonoBehaviour
         tilesetPanel.Find("ShadCheckbox").GetComponent<Image>().sprite = checkboxDict[tile.belowShads];
         tilesetPanel.Find("SeeThroughCheckbox").GetComponent<Image>().sprite = checkboxDict[tile.seeThrough];
         tilesetPanel.Find("BrokenCheckbox").GetComponent<Image>().sprite = checkboxDict[tile.isBroken];
+
+        string tileID = currentTileIndex.ToString();
+        if(tileID.Length == 1)
+        {
+            tileID = "0" + tileID;
+        }
+        tilesetPanel.Find("SelectedText").GetComponent<TextMeshProUGUI>().text = "Tile " + tileID;
     }
     public void SaveTileInfo(int index)
     {

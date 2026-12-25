@@ -126,10 +126,11 @@ public class Recruits : MonoBehaviour
 
         NPCCollectionData npcColData = npc.GetComponent<NPCCollectionData>();
         npcColData.npcData.hasFood = false;
-        if (npcColData.npcData.isSleeping)
-        {
-            sleepScript.Wake(npc.gameObject);
-        }
+        //if (npcColData.npcData.isSleeping)
+        //{
+        //    sleepScript.Wake(npc.gameObject);
+        //}
+        npcColData.npcData.isSleeping = false;
         npcColData.npcData.isSitting = false;
         npcColData.npcData.isExercising = false;
 

@@ -157,6 +157,12 @@ public class Combat : MonoBehaviour
             StartCoroutine(npc.GetComponent<NPCSpeech>().MakeTextBox(npc.GetComponent<NPCSpeech>().GetMessage("Attacked"), npc.transform, false));
         }
 
+        npc.GetComponent<NPCCollectionData>().npcData.opinion -= 15;
+        if(npc.GetComponent<NPCCollectionData>().npcData.opinion < 0)
+        {
+            npc.GetComponent<NPCCollectionData>().npcData.opinion = 0;
+        }
+
         //aggro npc
         npc.GetComponent<NPCCombat>().isAggro = true;
         npc.GetComponent<NPCCombat>().target = gameObject;
