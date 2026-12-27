@@ -1,20 +1,12 @@
 using SFB;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices.WindowsRuntime;
 using System.Text.RegularExpressions;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.Networking;
 using UnityEngine.UI;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.Tab;
 
 public class LoadMap : MonoBehaviour
 {
@@ -26,14 +18,10 @@ public class LoadMap : MonoBehaviour
 
     private GetGivenData givenDataScript;
 
-    public List<AudioClip> music = null;
     public Dictionary<int, Sprite> customItemSprites = null;
     public Sprite tiles = null;
     public Sprite ground = null;
-    public Sprite icon = null;
     public string[] data = null;
-    public string[] speech = null;
-    public string[] items = null;
 
     private List<string> musicNames = new List<string>
     {
@@ -74,6 +62,62 @@ public class LoadMap : MonoBehaviour
     }
     public void StartLoad(bool isNewMap)
     {
+        string path = Path.Combine(Application.streamingAssetsPath, "Prisons", "CustomPrisons") + Path.DirectorySeparatorChar;
+        string tempPath = Path.Combine(Application.streamingAssetsPath, "temp") + Path.DirectorySeparatorChar;
+        if (File.Exists(path + "Tiles.png"))
+        {
+            File.Delete(path + "Tiles.png");
+        }
+        if (File.Exists(path + "Ground.png"))
+        {
+            File.Delete(path + "Ground.png");
+        }
+        if (File.Exists(path + "Icon.png"))
+        {
+            File.Delete(path + "Icon.png");
+        }
+        if (File.Exists(path + "Music.zip"))
+        {
+            File.Delete(path + "Music.zip");
+        }
+        if (File.Exists(path + "Items.ini"))
+        {
+            File.Delete(path + "Items.ini");
+        }
+        if (File.Exists(path + "Speech.ini"))
+        {
+            File.Delete(path + "Speech.ini");
+        }
+        if (File.Exists(tempPath + "Tiles.png"))
+        {
+            File.Delete(tempPath + "Tiles.png");
+        }
+        if (File.Exists(tempPath + "Ground.png"))
+        {
+            File.Delete(tempPath + "Ground.png");
+        }
+        if (File.Exists(tempPath + "Icon.png"))
+        {
+            File.Delete(tempPath + "Icon.png");
+        }
+        if (File.Exists(tempPath + "Music.zip"))
+        {
+            File.Delete(tempPath + "Music.zip");
+        }
+        if (File.Exists(tempPath + "Items.ini"))
+        {
+            File.Delete(tempPath + "Items.ini");
+        }
+        if (File.Exists(tempPath + "Speech.ini"))
+        {
+            File.Delete(tempPath + "Speech.ini");
+        }
+        if (Directory.Exists(tempPath + "Items"))
+        {
+            Directory.Delete(tempPath + "Items");
+        }
+        File.Delete(path + "Data.ini");
+
         if (isNewMap)
         {
             TextAsset iniFile = Resources.Load<TextAsset>("Data");
@@ -104,45 +148,10 @@ public class LoadMap : MonoBehaviour
             if (File.Exists(Path.Combine(extractPath, "Tiles.png")))
             {
                 tiles = ConvertPNGToSprite(Path.Combine(extractPath, "Tiles.png"));
-                File.Delete(Path.Combine(extractPath, "Tiles.png"));
             }
             if (File.Exists(Path.Combine(extractPath, "Ground.png")))
             {
                 ground = ConvertPNGToSprite(Path.Combine(extractPath, "Ground.png"));
-                File.Delete(Path.Combine(extractPath, "Ground.png"));
-            }
-            if (File.Exists(Path.Combine(extractPath, "Icon.png")))
-            {
-                icon = ConvertPNGToSprite(Path.Combine(extractPath, "Icon.png"));
-                File.Delete(Path.Combine(extractPath, "Icon.png"));
-            }
-            if (File.Exists(Path.Combine(extractPath, "Speech.ini")))
-            {
-                speech = File.ReadAllLines(Path.Combine(extractPath, "Speech.ini"));
-                File.Delete(Path.Combine(extractPath, "Speech.ini"));
-            }
-            if (File.Exists(Path.Combine(extractPath, "Items.ini")))
-            {
-                items = File.ReadAllLines(Path.Combine(extractPath, "Items.ini"));
-                File.Delete(Path.Combine(extractPath, "Items.ini"));
-            }
-            if (File.Exists(Path.Combine(extractPath, "Music.zip")))
-            {
-                ZipFile.ExtractToDirectory(Path.Combine(extractPath, "Music.zip"), extractPath);
-                StartCoroutine(ConvertMP3ToAudioClip("file://" + extractPath));
-                File.Delete(Path.Combine(extractPath, "Music.zip"));
-                //it deletes the files in the coroutine
-            }
-            if(Directory.Exists(Path.Combine(extractPath, "Items")))
-            {
-                foreach(string file in Directory.GetFiles(Path.Combine(extractPath, "Items")))
-                {
-                    int id = Convert.ToInt32(Path.GetFileName(file).Split('.')[0]);
-                    Sprite sprite = ConvertPNGToSprite(file);
-                    customItemSprites.Add(id, sprite);
-                }
-
-                Directory.Delete(Path.Combine(extractPath, "Items"));
             }
         }
 
@@ -183,26 +192,26 @@ public class LoadMap : MonoBehaviour
 
         return Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(.5f, .5f), 100.0f);
     }
-    private IEnumerator ConvertMP3ToAudioClip(string path)
-    {
-        foreach(string name in musicNames)
-        {
-            using (UnityWebRequest www = UnityWebRequestMultimedia.GetAudioClip(Path.Combine(path, name), AudioType.MPEG))
-            {
-                yield return www.SendWebRequest();
+    //private IEnumerator ConvertMP3ToAudioClip(string path)
+    //{
+    //    foreach(string name in musicNames)
+    //    {
+    //        using (UnityWebRequest www = UnityWebRequestMultimedia.GetAudioClip(Path.Combine(path, name), AudioType.MPEG))
+    //        {
+    //            yield return www.SendWebRequest();
 
-                if (www.result != UnityWebRequest.Result.Success)
-                {
-                    Debug.LogError("Error loading audio: " + www.error);
-                }
-                else
-                {
-                    music.Add(DownloadHandlerAudioClip.GetContent(www));
-                }
-            }
-            File.Delete(Path.Combine(path, name));
-        }
-    }
+    //            if (www.result != UnityWebRequest.Result.Success)
+    //            {
+    //                Debug.LogError("Error loading audio: " + www.error);
+    //            }
+    //            else
+    //            {
+    //                music.Add(DownloadHandlerAudioClip.GetContent(www));
+    //            }
+    //        }
+    //        File.Delete(Path.Combine(path, name));
+    //    }
+    //}
     private void LoadProperties()
     {
         Transform properties = uic.Find("PropertiesPanel");

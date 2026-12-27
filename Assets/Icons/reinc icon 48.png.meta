@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 7031d54ca8687be479754b0c5d9e0eaf
+guid: 46674263dcf27cf4da8ba6b4bc47851a
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3001891381458750532
-    second: reinc itcon 48_0
+      213: -1821886589730708149
+    second: reinc icon 48_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -96,30 +96,17 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: WindowsStoreApps
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: reinc itcon 48_0
+      name: ZoneObjectsButton_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 48
-        height: 48
+        width: 71
+        height: 13
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: cb338d971b32756d0800000000000000
-      internalID: -3001891381458750532
+      spriteID: e447f870e653c6de0800000000000000
+      internalID: -1338636242546363314
       vertices: []
       indices: 
       edges: []
@@ -148,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      reinc itcon 48_0: -3001891381458750532
+      ZoneObjectsButton_0: -1338636242546363314
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

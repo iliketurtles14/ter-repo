@@ -1732,7 +1732,7 @@ public class ItemBehaviours : MonoBehaviour
                 }
                 break;
             case "Manure Control":
-                if(obj.name == "Spill")
+                if(obj.name == "Poop")
                 {
                     jobsScript.AddToQuota(1, 5);
                 }

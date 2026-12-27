@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -136,7 +137,7 @@ public class CreateNote : MonoBehaviour
         {
             string crime = msg;
             msg = GetNoteText("CaughtMessage", -1);
-            msg = msg.Replace("$crime", crime);
+            msg = msg.Replace("$crime", GetNoteText(crime, -1));
             msg = msg.Replace("$name", playerName);
             msg = msg.Replace("#", "\n");
         }
@@ -159,17 +160,25 @@ public class CreateNote : MonoBehaviour
     }
     public string GetNoteText(string messageType, int intellect)//pretty much js for solitary and job baord stuff
     {
-        string message = GetINIVar("Notes", messageType, currentMap.speech);
-        if (message.Contains("$intellect"))
+        try
         {
-            message = message.Replace("$intellect", intellect.ToString());
-        }
-        if (message.Contains("#"))
-        {
-            message = message.Replace("#", "\n");
-        }
+            string message = GetINIVar("Notes", messageType, currentMap.speech);
+            if (message.Contains("$intellect"))
+            {
+                message = message.Replace("$intellect", intellect.ToString());
+            }
+            if (message.Contains("#"))
+            {
+                message = message.Replace("#", "\n");
+            }
 
-        return message;
+            return message;
+        }
+        catch(Exception e)
+        {
+            Debug.LogError(e);
+        }
+        return messageType; //just as a last resort ig
     }
     public string GetINIVar(string header, string varName, string[] file)
     {

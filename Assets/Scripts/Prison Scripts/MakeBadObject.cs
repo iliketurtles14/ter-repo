@@ -160,6 +160,11 @@ public class MakeBadObject : MonoBehaviour
             hasInmateOutfit = false;
         }
 
+        if (hasInmateOutfit)
+        {
+            hasBadOutfit = false;
+        }
+
 
         //outside
         if (!Physics2D.GetIgnoreLayerCollision(playerLayer, groundLayer) &&
@@ -418,7 +423,7 @@ public class MakeBadObject : MonoBehaviour
             };
             CreateBadObject(data, "outLate");
         }
-        else if(!outLate && (!(!player.transform.Find("Outfit").GetComponent<SpriteRenderer>().enabled || hasInmateOutfit) || !unlockDoorsScript.hasLockedCells || zonesScript.isTouchingYourCell))
+        else if(outLate && (!(!player.transform.Find("Outfit").GetComponent<SpriteRenderer>().enabled || hasInmateOutfit) || !unlockDoorsScript.hasLockedCells || zonesScript.isTouchingYourCell))
         {
             outLate = false;
             DestroyBadObject("outLate");
@@ -601,7 +606,7 @@ public class MakeBadObject : MonoBehaviour
         }
 
         //unsafe outfit
-        if ((isOutside || !Physics2D.GetIgnoreLayerCollision(LayerMask.NameToLayer("Player"), LayerMask.NameToLayer("Roof"))) && hasBadOutfit && !isGivingOutfitHeat && routineScript.periodCode != "LO")
+        if ((isOutside || !Physics2D.GetIgnoreLayerCollision(LayerMask.NameToLayer("Player"), LayerMask.NameToLayer("Roof"))) && hasBadOutfit && !isGivingOutfitHeat && routineScript.periodCode != "LO" && sniperLeaveScript.snipersAreHere)
         {
             isGivingOutfitHeat = true;
             if(!Physics2D.GetIgnoreLayerCollision(LayerMask.NameToLayer("Player"), LayerMask.NameToLayer("Roof")))

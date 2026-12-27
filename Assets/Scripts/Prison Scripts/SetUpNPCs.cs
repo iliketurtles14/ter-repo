@@ -407,10 +407,12 @@ public class SetUpNPCs : MonoBehaviour
             foreach(Transform npc in aStar)
             {
                 string posStr = GetINIVar(npc.name, "Position", saveFile);
+                Debug.Log(npc.name + ", " + posStr);
                 float x = Convert.ToSingle(posStr.Split(",")[0]);
                 float y = Convert.ToSingle(posStr.Split(",")[1]);
                 Vector2 pos = new Vector2(x, y);
                 npc.position = pos;
+                Debug.Log(npc.position);
             }
         }
 

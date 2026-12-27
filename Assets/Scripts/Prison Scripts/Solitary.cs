@@ -32,6 +32,7 @@ public class Solitary : MonoBehaviour
     private NPCInvRNG npcInvRNGScript;
     private Escaping escapingScript;
     private JobMenu jobMenuScript;
+    private UnlockDoors unlockDoorsScript;
     private void Start()
     {
         solitaryCanvas = RootObjectCache.GetRoot("SolitaryBlockerCanvas").transform;
@@ -56,6 +57,7 @@ public class Solitary : MonoBehaviour
         npcInvRNGScript = GetComponent<NPCInvRNG>();
         escapingScript = GetComponent<Escaping>();
         jobMenuScript = mc.Find("JobMenuPanel").GetComponent<JobMenu>();
+        unlockDoorsScript = GetComponent<UnlockDoors>();
 
         StartCoroutine(StartWait());
     }
@@ -110,8 +112,7 @@ public class Solitary : MonoBehaviour
         startingSolitary = true;
         solitaryCanvas.gameObject.SetActive(true);
         noteScript.CreateWardenNote("solitary", noteMsg, currentMap.warden);
-        yield return new WaitForEndOfFrame();
-        yield return new WaitForSeconds(1);
+        yield return new WaitForSeconds(1.5f);
         solitaryCanvas.GetComponent<Animator>().speed = 0; //pause anim
 
         while (noteScript.inNote) //wait until note is cleared
@@ -125,6 +126,7 @@ public class Solitary : MonoBehaviour
         routineScript.sec = 40;
         routineScript.min = routineScript.startingMin;
         routineScript.day += 3;
+        scheduleScript.periodCode = "LO";
 
         //reset extra npcs
         foreach(Transform npc in aStar)
@@ -151,21 +153,14 @@ public class Solitary : MonoBehaviour
         }
         foreach(Transform npc in aStar)
         {
-            if(npc.name.Contains("Inmate") || npc.name.Contains("Guard"))
+            if (npc.name.StartsWith("Inmate") && !npc.GetComponent<NPCAI>().hasSetPath)
             {
-                npc.GetComponent<NPCAI>().enabled = false;
-                npc.GetComponent<AILerp>().enabled = false;
+                if (npc.GetComponent<NPCCollectionData>().npcData.bed != null)
+                {
+                    npcSleepScript.Sleep(npc.gameObject, npc.GetComponent<NPCCollectionData>().npcData.bed);
+                }
             }
-            
-            if (npc.name.Contains("Inmate") && npc.GetComponent<NPCCollectionData>().npcData.bed != null)
-            {
-                npcSleepScript.Sleep(npc.gameObject, npc.GetComponent<NPCCollectionData>().npcData.bed);
-            }
-            else if (npc.name.Contains("Inmate")) //default if no bed
-            {
-                npc.transform.position = new Vector2(0, 0);
-            }
-            else if (npc.name.Contains("Guard"))
+            else if (npc.name.Contains("Guard") && !npc.GetComponent<NPCAI>().hasSetPath)
             {
                 if(wps.Count > 0)
                 {
@@ -174,15 +169,9 @@ public class Solitary : MonoBehaviour
                 }
             }
         }
-        yield return new WaitForEndOfFrame();
-        foreach(Transform npc in aStar)
-        {
-            if (npc.name.Contains("Inmate") || npc.name.Contains("Guard"))
-            {
-                npc.GetComponent<NPCAI>().enabled = true;
-                npc.GetComponent<AILerp>().enabled = true;
-            }
-        }
+
+        //lock doors (gotta do this since youre in the solitary cell and not your cell
+        unlockDoorsScript.LockDoors(new List<string> { "yellow" });
 
         //remove job
         player.GetComponent<PlayerCollectionData>().playerData.job = "";
@@ -427,31 +416,13 @@ public class Solitary : MonoBehaviour
         }
 
         //rng desks and npc invs
-        foreach(Transform npc in aStar)
-        {
-            if (npc.name.Contains("Inmate"))
-            {
-                npcInvRNGScript.RandomizeNPCInv(npc.gameObject);
-            }
-            else if (npc.name.Contains("Guard"))
-            {
-                npcInvRNGScript.SetGuardInv(npc.gameObject);
-            }
-        }
-        for(int i = 0; i < 4; i++)
-        {
-            foreach(Transform obj in tiles.Find(layers[i]))
-            {
-                if (obj.GetComponent<DeskRNG>() != null)
-                {
-                    obj.GetComponent<DeskRNG>().RandomizeDesk();
-                }
-            }
-        }
+        routineScript.canResetDesks = true;
+
+        yield return new WaitForSeconds(2);
 
         //resume solitary anim
         solitaryCanvas.GetComponent<Animator>().speed = 1;
-        yield return new WaitForSeconds(1);
+        yield return new WaitForSeconds(1.5f);
         solitaryCanvas.gameObject.SetActive(false);
         startingSolitary = false;
     }

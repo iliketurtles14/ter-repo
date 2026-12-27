@@ -177,7 +177,7 @@ public class Tooltips : MonoBehaviour
 				toPrint = inventoryList[invSlotNumber].itemData.displayName;
 				printDurability = "";
 			}
-			if (inventoryList[invSlotNumber].itemData.inmateGiveName != null)
+			if (!string.IsNullOrEmpty(inventoryList[invSlotNumber].itemData.inmateGiveName))
 			{
 				printInmateName = inventoryList[invSlotNumber].itemData.inmateGiveName + "'s ";
 				tooltipType = "invItem";
@@ -239,7 +239,7 @@ public class Tooltips : MonoBehaviour
 				toPrint = deskInvList[deskSlotNumber].itemData.displayName;
 				printDurability = "";
 			}
-			if (deskInvList[deskSlotNumber].itemData.inmateGiveName != null)
+			if (!string.IsNullOrEmpty(deskInvList[deskSlotNumber].itemData.inmateGiveName))
 			{
 				printInmateName = deskInvList[deskSlotNumber].itemData.inmateGiveName + "'s ";
 				tooltipType = "deskItem";
@@ -378,7 +378,7 @@ public class Tooltips : MonoBehaviour
 				toPrint = npcInvList[npcInvSlotNumber].itemData.displayName;
 				printDurability = "";
 			}
-			if (npcInvList[npcInvSlotNumber].itemData.inmateGiveName != null)
+			if (!string.IsNullOrEmpty(npcInvList[npcInvSlotNumber].itemData.inmateGiveName))
 			{
 				printInmateName = npcInvList[npcInvSlotNumber].itemData.inmateGiveName + "'s ";
 				tooltipType = "npcItem";
@@ -477,7 +477,7 @@ public class Tooltips : MonoBehaviour
 				toPrint = givingScript.item.itemData.displayName;
 				printDurability = "";
 			}
-			if (givingScript.item.itemData.inmateGiveName != null)
+			if (!string.IsNullOrEmpty(givingScript.item.itemData.inmateGiveName))
 			{
 				printInmateName = givingScript.item.itemData.inmateGiveName + "'s ";
 				tooltipType = "giveItem";
@@ -613,7 +613,7 @@ public class Tooltips : MonoBehaviour
 		{
 			currentTouchedItem = mcs.touchedItem;
 			toPrint = touchedItem.GetComponent<ItemCollectionData>().itemData.displayName;
-			if (touchedItem.GetComponent<ItemCollectionData>().itemData.inmateGiveName != null)
+			if (!string.IsNullOrEmpty(touchedItem.GetComponent<ItemCollectionData>().itemData.inmateGiveName))
 			{
 				toPrint = touchedItem.GetComponent<ItemCollectionData>().itemData.inmateGiveName + "'s " + toPrint;
 			}

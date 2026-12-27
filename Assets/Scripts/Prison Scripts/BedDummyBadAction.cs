@@ -10,6 +10,7 @@ public class BedDummyBadAction : MonoBehaviour
     private Zones zonesScript;
     private UnlockDoors unlockDoorsScript;
     private Transform badObjects;
+    private Solitary solitaryScript;
     private void Start()
     {
         tiles = RootObjectCache.GetRoot("Tiles").transform;
@@ -17,6 +18,7 @@ public class BedDummyBadAction : MonoBehaviour
         unlockDoorsScript = RootObjectCache.GetRoot("ScriptObject").GetComponent<UnlockDoors>();
         zonesScript = RootObjectCache.GetRoot("ScriptObject").GetComponent<Zones>();
         badObjects = RootObjectCache.GetRoot("BadObjects").transform;
+        solitaryScript = RootObjectCache.GetRoot("ScriptObject").GetComponent<Solitary>();
     }
     private void Update()
     {
@@ -33,12 +35,12 @@ public class BedDummyBadAction : MonoBehaviour
             }
         }
 
-        if(!hasDummy && !madeBadAction && unlockDoorsScript.hasLockedCells && !zonesScript.isTouchingYourCell)
+        if(!hasDummy && !madeBadAction && unlockDoorsScript.hasLockedCells && !zonesScript.isTouchingYourCell && !solitaryScript.inSolitary)
         {
             madeBadAction = true;
             MakeBadAction();
         }
-        else if(madeBadAction && (hasDummy || !unlockDoorsScript.hasLockedCells || zonesScript.isTouchingYourCell))
+        else if(madeBadAction && (hasDummy || !unlockDoorsScript.hasLockedCells || zonesScript.isTouchingYourCell || solitaryScript.inSolitary))
         {
             madeBadAction = false;
             DestroyBadAction();

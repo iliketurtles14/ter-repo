@@ -17,10 +17,10 @@ public class SubMenuController : MonoBehaviour
     public GroundSizeSet groundSizeSetScript;
     public Transform canvases;
 
-    public string[] tilesPath = null;
-    public string[] groundPath = null;
-    public string[] musicPath = null;
-    public string[] iconPath = null;
+    //if ur looking for the paths to the other custom assets, go to MEButtonController.cs
+    public string tilesPath = null;
+    public string groundPath = null;
+    public string iconPath = null;
 
     public bool janitor;
     public bool gardening;

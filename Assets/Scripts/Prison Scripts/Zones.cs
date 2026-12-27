@@ -328,10 +328,13 @@ public class Zones : MonoBehaviour
                 List<GameObject> currentZones = new List<GameObject>();
                 foreach (Transform zone in tiles.Find("Zones"))
                 {
-                    if(solitaryScript.inSolitary && zone.name == "Solitary")
+                    if(solitaryScript.inSolitary)
                     {
-                        currentZones.Add(zone.gameObject);
-                        zoneExists = true;
+                        if(zone.name == "Solitary")
+                        {
+                            currentZones.Add(zone.gameObject);
+                            zoneExists = true;
+                        }
                     }
                     else if(zone.name == zoneDict[periodCode])
                     {

@@ -286,25 +286,25 @@ public class Saving : MonoBehaviour
 		save += "Missions=";
 		foreach(Mission mission in missionAskScript.savedMissions) // in the order of the MissionData class
 		{
-			save += mission.type + ",";
-			save += mission.item + ",";
+			save += mission.type + "`";
+			save += mission.item + "`";
 			if(mission.giver != null)
 			{
-				save += mission.giver.Replace("\n", "") + ",";
+				save += mission.giver.Replace("\n", "") + "`";
 			}
 			else
 			{
-				save += ",";
+				save += "`";
 			}
 			if(mission.target != null)
 			{
-				save += mission.target.Replace("\n", "") + ",";
+				save += mission.target.Replace("\n", "") + "`";
 			}
 			else
 			{
-				save += ",";
+				save += "`";
 			}
-			save += mission.period + ",";
+			save += mission.period + "`";
 			save += mission.pay + ";";
 		}
 		save += "\n";
@@ -323,6 +323,7 @@ public class Saving : MonoBehaviour
 		}
 		save += "\n";
 		save += "HasFood=" + playerData.hasFood + "\n";
+		save += "CanResetDesks=" + routineScript.canResetDesks + "\n";
 		save += "\n";
 		foreach(Transform npc in aStar)
 		{
@@ -369,26 +370,26 @@ public class Saving : MonoBehaviour
 				if (npcData.hasFavor)
 				{
                     Mission mission = npcData.mission;
-                    save += mission.type + ",";
-                    save += mission.item + ",";
+                    save += mission.type + "`";
+                    save += mission.item + "`";
                     if (mission.giver != null)
                     {
-                        save += mission.giver.Replace("\n", "") + ",";
+                        save += mission.giver.Replace("\n", "") + "`";
                     }
                     else
                     {
-                        save += ",";
+                        save += "`";
                     }
                     if (mission.target != null)
                     {
-                        save += mission.target.Replace("\n", "") + ",";
+                        save += mission.target.Replace("\n", "") + "`";
                     }
                     else
                     {
-                        save += ",";
+                        save += "`";
                     }
-                    save += Regex.Escape(mission.message);
-                    save += mission.period + ",";
+					save += Regex.Escape(mission.message) + "`";
+                    save += mission.period + "`";
                     save += mission.pay + "\n";
                 }
 				else
@@ -832,21 +833,26 @@ public class Saving : MonoBehaviour
 	public IEnumerator Load()
 	{
 		Debug.Log("Loading");
-		for(int i = 0; i < 15; i++)
+
+		//gotta do this stuff first so npcs go to the right waypoints
+        DataSender ds = DataSender.instance;
+        string[] saveFile = File.ReadAllLines(System.IO.Path.Combine(Application.streamingAssetsPath, "Saves", "Save" + ds.currentSave + ".ini"));
+        string time = GetINIVar("Map", "Time", saveFile);
+        string[] timeVars = time.Split(",");
+        routineScript.min = Convert.ToInt32(timeVars[0]);
+        routineScript.sec = Convert.ToInt32(timeVars[1]);
+        routineScript.day = Convert.ToInt32(timeVars[2]);
+        routineScript.canResetDesks = GetINIVar("Map", "CanResetDesks", saveFile) == "True";
+        scheduleScript.periodCode = GetINIVar("Map", "Period", saveFile);
+		StartCoroutine(routineScript.TimerCoroutine());
+
+        for (int i = 0; i < 15; i++)
 		{
 			yield return new WaitForEndOfFrame();
 		}
 
 		PlayerCollectionData playerColData = player.GetComponent<PlayerCollectionData>();
-		DataSender ds = DataSender.instance;
-		string[] saveFile = File.ReadAllLines(System.IO.Path.Combine(Application.streamingAssetsPath, "Saves", "Save" + ds.currentSave + ".ini"));
 
-		string time = GetINIVar("Map", "Time", saveFile);
-		string[] timeVars = time.Split(",");
-		routineScript.min = Convert.ToInt32(timeVars[0]);
-		routineScript.sec = Convert.ToInt32(timeVars[1]);
-		routineScript.day = Convert.ToInt32(timeVars[2]);
-		scheduleScript.periodCode = GetINIVar("Map", "Period", saveFile);
 		foreach(Transform npc in aStar)
 		{
 			if(npc.name == "Warden")
@@ -917,13 +923,13 @@ public class Saving : MonoBehaviour
 			{
 				continue;
 			}
-			string[] missionVars = mission.Split(",");
+			string[] missionVars = mission.Split("`");
 			int item = -1;
 			if (!String.IsNullOrEmpty(missionVars[1]))
 			{
 				item = Convert.ToInt32(missionVars[1]);
 			}
-			Mission miss = new Mission(missionVars[0], item, missionVars[2], missionVars[3], "", missionVars[4], Convert.ToInt32(missionVars[5]));
+			Mission miss = new Mission(missionVars[0], item, missionVars[2], missionVars[3], "", missionVars[5], Convert.ToInt32(missionVars[6]));
 			missionAskScript.savedMissions.Add(miss);
 		}
 
@@ -1021,9 +1027,9 @@ public class Saving : MonoBehaviour
 				}
 
 				npcColData.npcData.job = GetINIVar(npc.name, "Job", saveFile);
-				if(GetINIVar(npc.name, "Mission", saveFile) != "null")
+				if(GetINIVar(npc.name, "Mission", saveFile) != "null" && GetINIVar(npc.name, "Mission", saveFile) != "`-1`````-1")
 				{
-					string[] missionVars = GetINIVar(npc.name, "Mission", saveFile).Split(",");
+					string[] missionVars = GetINIVar(npc.name, "Mission", saveFile).Split("`");
 					int item = -1;
 					if (!String.IsNullOrEmpty(missionVars[1]))
 					{

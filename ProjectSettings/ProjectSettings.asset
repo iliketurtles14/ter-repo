@@ -143,7 +143,7 @@ PlayerSettings:
   loadStoreDebugModeEnabled: 0
   visionOSBundleVersion: 1.0
   tvOSBundleVersion: 1.0
-  bundleVersion: PLAY-TEST 3
+  bundleVersion: 1.0.0
   preloadedAssets: []
   metroInputSource: 0
   wsaTransparentSwapchain: 0
@@ -323,7 +323,7 @@ PlayerSettings:
       m_Height: 64
       m_Kind: 0
     - serializedVersion: 2
-      m_Icon: {fileID: 2800000, guid: 7031d54ca8687be479754b0c5d9e0eaf, type: 3}
+      m_Icon: {fileID: 0}
       m_Width: 48
       m_Height: 48
       m_Kind: 0
@@ -340,7 +340,7 @@ PlayerSettings:
   - m_BuildTarget: 
     m_Icons:
     - serializedVersion: 2
-      m_Icon: {fileID: 2800000, guid: 7031d54ca8687be479754b0c5d9e0eaf, type: 3}
+      m_Icon: {fileID: 2800000, guid: 251a9cc3ee715e848835b4fb68cabbd9, type: 3}
       m_Width: 128
       m_Height: 128
       m_Kind: 0

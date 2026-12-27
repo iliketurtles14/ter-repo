@@ -161,7 +161,7 @@ public class Schedule : MonoBehaviour
         }
 
     }
-    public void ChangePeriod()//only for Lockdown.cs
+    public void ChangePeriod()//only for Lockdown.cs and Solitary.cs
     {
         periodCode = map.routineDict[min];
         if (!allowedPeriods.Contains(periodCode))

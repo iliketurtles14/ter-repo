@@ -58,7 +58,7 @@ public class PMusicController : MonoBehaviour
         }
         else
         {
-            if (currentMap.tutorial)
+            if (currentMap != null && currentMap.tutorial)
             {
                 return;
             }

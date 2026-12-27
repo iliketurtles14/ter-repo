@@ -394,6 +394,65 @@ public class PrisonSelect : MonoBehaviour
     }
     public void ReloadPrisons(bool onlyCustom)
     {
+        string aPath = Path.Combine(Application.streamingAssetsPath, "Prisons", "CustomPrisons") + Path.DirectorySeparatorChar;
+        string tempPath = Path.Combine(Application.streamingAssetsPath, "temp") + Path.DirectorySeparatorChar;
+        if (File.Exists(aPath + "Tiles.png"))
+        {
+            File.Delete(aPath + "Tiles.png");
+        }
+        if (File.Exists(aPath + "Ground.png"))
+        {
+            File.Delete(aPath + "Ground.png");
+        }
+        if (File.Exists(aPath + "Icon.png"))
+        {
+            File.Delete(aPath + "Icon.png");
+        }
+        if (File.Exists(aPath + "Music.zip"))
+        {
+            File.Delete(aPath + "Music.zip");
+        }
+        if (File.Exists(aPath + "Items.ini"))
+        {
+            File.Delete(aPath + "Items.ini");
+        }
+        if (File.Exists(aPath + "Speech.ini"))
+        {
+            File.Delete(aPath + "Speech.ini");
+        }
+        if (File.Exists(tempPath + "Tiles.png"))
+        {
+            File.Delete(tempPath + "Tiles.png");
+        }
+        if (File.Exists(tempPath + "Ground.png"))
+        {
+            File.Delete(tempPath + "Ground.png");
+        }
+        if (File.Exists(tempPath + "Icon.png"))
+        {
+            File.Delete(tempPath + "Icon.png");
+        }
+        if (File.Exists(tempPath + "Music.zip"))
+        {
+            File.Delete(tempPath + "Music.zip");
+        }
+        if (File.Exists(tempPath + "Items.ini"))
+        {
+            File.Delete(tempPath + "Items.ini");
+        }
+        if (File.Exists(tempPath + "Speech.ini"))
+        {
+            File.Delete(tempPath + "Speech.ini");
+        }
+        if (Directory.Exists(tempPath + "Items"))
+        {
+            Directory.Delete(tempPath + "Items");
+        }
+        if(File.Exists(aPath + "Data.ini"))
+        {
+            File.Delete(aPath + "Data.ini");
+        }
+
         whichPrison = 0;
         ResetLists(onlyCustom);
 

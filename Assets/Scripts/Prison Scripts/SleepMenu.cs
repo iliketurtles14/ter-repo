@@ -111,6 +111,7 @@ public class SleepMenu : MonoBehaviour
         yield return new WaitForSeconds(1);
 
         routineScript.AdvanceDay();
+        routineScript.canResetDesks = true;
 
         foreach (Transform npc in aStar)
         {

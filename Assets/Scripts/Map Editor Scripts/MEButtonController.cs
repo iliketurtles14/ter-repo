@@ -25,8 +25,8 @@ public class MEButtonController : MonoBehaviour
     private PanelSelect panelSelectScript;
     private LayerController layerControllerScript;
     public RuntimeGrid gridScript;
-    public string speechPath;
-    public string tooltipsPath;
+    public string speechPath; //for the other paths to the other custom assets, see SubMenuController.cs
+    public string tooltipsPath; //unused
     public string musicPath;
     public string itemsPath;
     public Transform canvases;
@@ -202,9 +202,20 @@ public class MEButtonController : MonoBehaviour
         {
             new ExtensionFilter("Image Files", "png")
         };
-        smc.iconPath = StandaloneFileBrowser.OpenFilePanel("Select a custom icon.", "", extensions, false);
+        try
+        {
+            smc.iconPath = StandaloneFileBrowser.OpenFilePanel("Select a custom icon.", "", extensions, false)[0];
+        }
+        catch
+        {
+            smc.iconPath = null;
+        }
 
         uic.Find("PropertiesPanel").Find("IconResultText").GetComponent<TextMeshProUGUI>().text = "Custom";
+        if(smc.iconPath == null)
+        {
+            uic.Find("PropertiesPanel").Find("IconResultText").GetComponent<TextMeshProUGUI>().text = "None";
+        }
         sc.PlaySound("plip");
     }
     public void PropertiesIconCancel()
@@ -526,6 +537,8 @@ public class MEButtonController : MonoBehaviour
             string title = "";
             string resultTextField = "";
 
+            bool choseValid = true;
+
             switch (GetComponent<PropertiesController>().buttonType) //open file dialog to select the custom file
             {
                 case "tileset":
@@ -536,9 +549,18 @@ public class MEButtonController : MonoBehaviour
                     title = "Select a custom tileset.";
                     resultTextField = "TilesetResultText";
 
-                    smc.tilesPath = StandaloneFileBrowser.OpenFilePanel(title, "", extensions, false);
+                    try
+                    {
+                        smc.tilesPath = StandaloneFileBrowser.OpenFilePanel(title, "", extensions, false)[0];
+                    }
+                    catch
+                    {
+                        smc.tilesPath = null;
+                        choseValid = false;
+                        break;
+                    }
 
-                    Texture2D tileset = ConvertPNGToSprite(smc.tilesPath[0]).texture;
+                    Texture2D tileset = ConvertPNGToSprite(smc.tilesPath).texture;
                     GetComponent<TileSpriteSetter>().SetSprites(tileset);
                     break;
                 case "ground":
@@ -549,16 +571,28 @@ public class MEButtonController : MonoBehaviour
                     title = "Select a custom ground.";
                     resultTextField = "GroundResultText";
 
-                    smc.groundPath = StandaloneFileBrowser.OpenFilePanel(title, "", extensions, false);
+                    try
+                    {
+                        smc.groundPath = StandaloneFileBrowser.OpenFilePanel(title, "", extensions, false)[0];
+                    }
+                    catch
+                    {
+                        smc.groundPath = null;
+                        choseValid = false;
+                        break;
+                    }
 
-                    Sprite ground = ConvertPNGToSprite(smc.groundPath[0]);
+                    Sprite ground = ConvertPNGToSprite(smc.groundPath);
                     GetComponent<GroundSpriteSetter>().SetGround(ground, false);
                     break;
             }
-            uic.Find("PropertiesPanel").Find(resultTextField).GetComponent<TextMeshProUGUI>().text = "Custom";
-            uic.Find("PrisonSelectMenu").gameObject.SetActive(false);
-            uic.Find("Black").gameObject.SetActive(false);
-            smc.ReactivateButtons();
+            if (choseValid)
+            {
+                uic.Find("PropertiesPanel").Find(resultTextField).GetComponent<TextMeshProUGUI>().text = "Custom";
+                uic.Find("PrisonSelectMenu").gameObject.SetActive(false);
+                uic.Find("Black").gameObject.SetActive(false);
+                smc.ReactivateButtons();
+            }
         }
         sc.PlaySound("plip");
     }
@@ -813,7 +847,7 @@ public class MEButtonController : MonoBehaviour
                     uic.Find("AdvancedPanel").Find("SpeechResultText").GetComponent<TextMeshProUGUI>().text = "Normal";
                 }
                 break;
-            case "TooltipsButton":
+            case "TooltipsButton": //unused
                 try
                 {
                     tooltipsPath = StandaloneFileBrowser.OpenFilePanel(msg, "", extensions, false)[0];
@@ -910,7 +944,7 @@ public class MEButtonController : MonoBehaviour
                     File.WriteAllText(path, content, Encoding.UTF8);
                 }
                 break;
-            case "TooltipsAdd":
+            case "TooltipsAdd": //unused
                 string content1 = Resources.Load<TextAsset>("Tooltips").text;
 
                 var extensions1 = new ExtensionFilter[]
@@ -969,6 +1003,7 @@ public class MEButtonController : MonoBehaviour
             return;
         }
 
+        bool choseValid = true;
         var clicked = pd.pointerPress ?? pd.pointerCurrentRaycast.gameObject ?? gameObject;
 
         sc.PlaySound("plip");
@@ -995,7 +1030,8 @@ public class MEButtonController : MonoBehaviour
                 musicPath = StandaloneFileBrowser.OpenFilePanel("Select a music pack.", "", extensions, false)[0];
             }
             catch 
-            { 
+            {
+                choseValid = false;
                 musicPath = null; 
             }
 
@@ -1005,9 +1041,12 @@ public class MEButtonController : MonoBehaviour
             }
         }
 
-        uic.Find("Black").gameObject.SetActive(false);
-        uic.Find("MusicSelectMenu").gameObject.SetActive(false);
-        ReactivateAdvancedButtons();
+        if (choseValid)
+        {
+            uic.Find("Black").gameObject.SetActive(false);
+            uic.Find("MusicSelectMenu").gameObject.SetActive(false);
+            ReactivateAdvancedButtons();
+        }
     }
     public void HelpClose()
     {

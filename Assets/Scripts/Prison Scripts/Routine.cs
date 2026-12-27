@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using Unity.VisualScripting;
+using System.IO;
 
 public class Routine : MonoBehaviour
 {
@@ -31,6 +32,12 @@ public class Routine : MonoBehaviour
     private Transform aStar;
     private Transform player;
     private Transform mc;
+    private List<string> layers = new List<string>
+    {
+        "UndergroundObjects", "GroundObjects", "VentObjects", "RoofObjects"
+    };
+    public bool canResetDesks = true;
+    private NPCInvRNG npcInvRNGScript;
     private List<string> validJobs = new List<string>()
     {
         "Janitor", "Gardening", "Kitchen", "Woodshop", "Metalshop", "Mailman", "Deliveries",
@@ -47,8 +54,20 @@ public class Routine : MonoBehaviour
         aStar = RootObjectCache.GetRoot("A*").transform;
         player = RootObjectCache.GetRoot("Player").transform;
         mc = RootObjectCache.GetRoot("MenuCanvas").transform;
+        npcInvRNGScript = RootObjectCache.GetRoot("ScriptObject").GetComponent<NPCInvRNG>();
 
         timeText = GetComponent<TMP_Text>();
+
+        bool isLoading = false;
+        if (DataSender.instance.currentSave != -1 && File.Exists(System.IO.Path.Combine(Application.streamingAssetsPath, "Saves", "Save" + DataSender.instance.currentSave.ToString() + ".ini")))
+        {
+            isLoading = true;
+        }
+
+        if (isLoading)
+        {
+            canResetDesks = false;
+        }
 
         StartCoroutine(StartWait());
     }
@@ -76,14 +95,24 @@ public class Routine : MonoBehaviour
                 doorsOpenMin = startingMin + 3;
             }
         }
-        day = 1;
-        sec = 50;
-        min = startingMin;
-        if (!currentMap.tutorial)
+
+        bool isLoading = false;
+        if (DataSender.instance.currentSave != -1 && File.Exists(System.IO.Path.Combine(Application.streamingAssetsPath, "Saves", "Save" + DataSender.instance.currentSave.ToString() + ".ini")))
         {
-            StartCoroutine(TimerCoroutine());
+            isLoading = true;
         }
-        else
+
+        if (!isLoading)
+        {
+            day = 1;
+            sec = 50;
+            min = startingMin;
+        }
+        if (!currentMap.tutorial && !isLoading)
+        {
+            StartCoroutine(TimerCoroutine()); //this coroutine is called in Saving.cs when loading so that the frames line up properly
+        }
+        else if(currentMap.tutorial)
         {
             timeText.text = "The Escapists - Tutorial Mode";
             min = 12; //setting the time to this so that the lighting is daytime
@@ -160,6 +189,17 @@ public class Routine : MonoBehaviour
                 AdvanceDay();
             }
 
+            if(min == startingMin && canResetDesks) //save ts bool ||| done and doner
+            {
+                RNGContainers();
+                canResetDesks = false;
+            }
+
+            if(min != startingMin)
+            {
+                canResetDesks = true;
+            }
+
             if(min < 10)
             {
                 withMinZero = true;
@@ -198,6 +238,34 @@ public class Routine : MonoBehaviour
 
             timeText.text = time + " - " + period + " (" + "Day " + day + ")";
         }
+    }
+    public void RNGContainers()
+    {
+        try
+        {
+            foreach (Transform npc in aStar)
+            {
+                if (npc.name.Contains("Inmate"))
+                {
+                    npcInvRNGScript.RandomizeNPCInv(npc.gameObject);
+                }
+                else if (npc.name.Contains("Guard"))
+                {
+                    npcInvRNGScript.SetGuardInv(npc.gameObject);
+                }
+            }
+            for (int i = 0; i < 4; i++)
+            {
+                foreach (Transform obj in tiles.Find(layers[i]))
+                {
+                    if (obj.GetComponent<DeskRNG>() != null && obj.name != "PlayerDesk" && obj.name != "ETPlayerDesk")
+                    {
+                        obj.GetComponent<DeskRNG>().RandomizeDesk();
+                    }
+                }
+            }
+        }
+        catch { }
     }
     public void AdvanceDay()
     {

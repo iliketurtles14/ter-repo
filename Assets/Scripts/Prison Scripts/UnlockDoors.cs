@@ -193,7 +193,10 @@ public class UnlockDoors : MonoBehaviour
                 }
             }
         }
-        LockDoors(new List<string> { "yellow" }); //lock doors
+        if(scheduleScript.periodCode == "LO")
+        {
+            LockDoors(new List<string> { "yellow" }); //lock doors
+        }
         doingCellLockWait = false;
     }
     public void LockDoors(List<string> types) //yellow, orange, red, green, purple, white, guard
@@ -219,6 +222,10 @@ public class UnlockDoors : MonoBehaviour
     {
         for(int i = 0; i < types.Count; i++)
         {
+            if (unlockedTypes.Contains(types[i]))
+            {
+                continue;
+            }
             unlockedTypes.Add(types[i]);
             foreach(GameObject door in typeDict[types[i]])
             {

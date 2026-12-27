@@ -23,7 +23,12 @@ public class ExportMap : MonoBehaviour
         { 10, "Library" }, { 11, "Manure Control" }, { 12, "Taskmaster" }, { 13, "Toymaker" },
         { 14, "Letter Organization" }
     };
-
+    private bool hasCustomTiles;
+    private bool hasCustomGround;
+    private bool hasCustomMusic;
+    private bool hasCustomIcon;
+    private bool hasCustomItems;
+    private bool hasCustomSpeech;
     public void Export()
     {
         SubMenuController smc = GetComponent<SubMenuController>();
@@ -48,6 +53,7 @@ public class ExportMap : MonoBehaviour
         SubMenuController subMenuControllerScript = GetComponent<SubMenuController>();
 
         text += "[Properties]\n";
+        text += "Version=" + Application.version + "\n";
         text += "MapName=" + properties.Find("NameInputField").Find("Text Area").Find("Text").GetComponent<TextMeshProUGUI>().text + "\n";
         List<Transform> notePanels = new List<Transform>
         {
@@ -101,6 +107,14 @@ public class ExportMap : MonoBehaviour
         int sizeX = Convert.ToInt32(sizeParts[0]);
         int sizeY = Convert.ToInt32(sizeParts[1]);
         mapSize = new Vector2(sizeX, sizeY);
+
+        //for zipping files later
+        hasCustomTiles = properties.Find("TilesetResultText").GetComponent<TextMeshProUGUI>().text == "Custom";
+        hasCustomGround = properties.Find("GroundResultText").GetComponent<TextMeshProUGUI>().text == "Custom";
+        hasCustomMusic = advanced.Find("MusicResultText").GetComponent<TextMeshProUGUI>().text == "Custom";
+        hasCustomSpeech = advanced.Find("SpeechResultText").GetComponent<TextMeshProUGUI>().text == "Custom";
+        hasCustomItems = advanced.Find("ItemsResultText").GetComponent<TextMeshProUGUI>().text == "Custom";
+        hasCustomIcon = properties.Find("IconResultText").GetComponent<TextMeshProUGUI>().text == "Custom";
     }
     private void SetCustomTileAttributes()
     {
@@ -487,13 +501,24 @@ public class ExportMap : MonoBehaviour
     private void ZipFiles()
     {
         string path = Path.Combine(Application.streamingAssetsPath, "Prisons", "CustomPrisons") + Path.DirectorySeparatorChar;
+        string tempPath = Path.Combine(Application.streamingAssetsPath, "temp") + Path.DirectorySeparatorChar;
 
-        SubMenuController subMenuControllerScript = GetComponent<SubMenuController>();
+        bool addedNewTiles = false;
+        bool addedNewGround = false;
+        bool addedNewItems = false;
+        bool addedNewMusic = false;
+        bool addedNewSpeech = false;
+        bool addedNewIcon = false;
 
-        string[] tilesPath = subMenuControllerScript.tilesPath;
-        string[] groundPath = subMenuControllerScript.groundPath;
-        string[] musicPath = subMenuControllerScript.musicPath;
-        string[] iconPath = subMenuControllerScript.iconPath;
+        SubMenuController smc = GetComponent<SubMenuController>();
+        MEButtonController bc = GetComponent<MEButtonController>();
+
+        string tilesPath = smc.tilesPath;
+        string groundPath = smc.groundPath;
+        string iconPath = smc.iconPath;
+        string itemsPath = bc.itemsPath;
+        string speechPath = bc.speechPath;
+        string musicPath = bc.musicPath;
 
         List<string> filesToZip = new List<string>();
 
@@ -503,28 +528,90 @@ public class ExportMap : MonoBehaviour
         //copy files to location temporarily
         try
         {
-            File.Copy(tilesPath[0], path + "Tiles.png", true);
+            File.Copy(tilesPath, path + "Tiles.png", true);
             filesToZip.Add(path + "Tiles.png");
+            addedNewTiles = true;
         }
         catch { }
         try
         {
-            File.Copy(groundPath[0], path + "Ground.png", true);
+            File.Copy(groundPath, path + "Ground.png", true);
             filesToZip.Add(path + "Ground.png");
+            addedNewGround = true;
         }
         catch { }
         try
         {
-            File.Copy(musicPath[0], path + "Music.mp3", true);
-            filesToZip.Add(path + "Music.mp3");
-        }
-        catch { }
-        try
-        {
-            File.Copy(iconPath[0], path + "Icon.png", true);
+            File.Copy(iconPath, path + "Icon.png", true);
             filesToZip.Add(path + "Icon.png");
+            addedNewIcon = true;
         }
         catch { }
+        try
+        {
+            File.Copy(itemsPath, path + "Items.ini", true);
+            filesToZip.Add(path + "Items.ini");
+            addedNewItems = true;
+        }
+        catch { }
+        try
+        {
+            File.Copy(speechPath, path + "Speech.ini", true);
+            filesToZip.Add(path + "Speech.ini");
+            addedNewSpeech = true;
+        }
+        catch { }
+        try
+        {
+            File.Copy(musicPath, path + "Music.zip", true);
+            filesToZip.Add(path + "Music.zip");
+            addedNewMusic = true;
+        }
+        catch { }
+
+        //see if the custom map loaded had any preexisting custom stuffs (this checks if there isnt a "new" custom asset added and that that asset is set to custom)
+        if (hasCustomTiles && !addedNewTiles)
+        {
+            if (File.Exists(tempPath + "Tiles.png"))
+            {
+                filesToZip.Add(tempPath + "Tiles.png");
+            }
+        }
+        if (hasCustomGround && !addedNewGround)
+        {
+            if (File.Exists(tempPath + "Ground.png"))
+            {
+                filesToZip.Add(tempPath + "Ground.png");
+            }
+        }
+        if (hasCustomItems && !addedNewItems)
+        {
+            if (File.Exists(tempPath + "Items.ini"))
+            {
+                filesToZip.Add(tempPath + "Items.ini");
+            }
+        }
+        if (hasCustomSpeech && !addedNewSpeech)
+        {
+            if (File.Exists(tempPath + "Speech.ini"))
+            {
+                filesToZip.Add(tempPath + "Speech.ini");
+            }
+        }
+        if (hasCustomMusic && !addedNewMusic)
+        {
+            if (File.Exists(tempPath + "Music.zip"))
+            {
+                filesToZip.Add(tempPath + "Music.zip");
+            }
+        }
+        if (hasCustomIcon && !addedNewIcon)
+        {
+            if (File.Exists(tempPath + "Icon.png"))
+            {
+                filesToZip.Add(tempPath + "Icon.png");
+            }
+        }
 
         //zip files
         string mapName = uic.Find("PropertiesPanel").Find("NameInputField").Find("Text Area").Find("Text").GetComponent<TextMeshProUGUI>().text;
@@ -537,27 +624,17 @@ public class ExportMap : MonoBehaviour
                 {
                     archive.CreateEntryFromFile(filePath, Path.GetFileName(filePath));
                 }
+                if(Directory.Exists(tempPath + "Items"))
+                {
+                    foreach(string aPath in Directory.GetFiles(tempPath + "Items"))
+                    {
+                        archive.CreateEntryFromFile(aPath, Path.Combine("Items", Path.GetFileName(aPath)));
+                    }
+                }
             }
         }
 
-        //delete others
-        if(File.Exists(path + "Tiles.png"))
-        {
-            File.Delete(path + "Tiles.png");
-        }
-        if (File.Exists(path + "Ground.png"))
-        {
-            File.Delete(path + "Ground.png");
-        }
-        if (File.Exists(path + "Music.mp3"))
-        {
-            File.Delete(path + "Music.mp3");
-        }
-        if (File.Exists(path + "Icon.png"))
-        {
-            File.Delete(path + "Icon.png");
-        }
-        File.Delete(path + "Data.ini");
+        //delete others (done in LoadMap.cs now to fix ts)
 
         //rename zip to zmap (ensure unique name if file exists)
         string originalZip = Path.Combine(path, mapName + ".zip");
