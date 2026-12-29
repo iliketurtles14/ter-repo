@@ -221,6 +221,7 @@ public class ApplyPrisonData : MonoBehaviour
     public List<Sprite> AndyPunchingSprites = new List<Sprite>();
     public List<Sprite> AndyBoundSprites = new List<Sprite>();
     public List<Sprite> AndyBenchingSprites = new List<Sprite>();
+    public List<Sprite> AndyTraySprites = new List<Sprite>();
     public List<Sprite> BlackElfSleepDeadSprites = new List<Sprite>();
     public List<Sprite> BlackElfPunchingSprites = new List<Sprite>();
     public List<Sprite> BlackElfBenchingSprites = new List<Sprite>();
@@ -1909,6 +1910,14 @@ public class ApplyPrisonData : MonoBehaviour
         AndyBenchingSprites.Add(NPCSprites[1710]);
         AndyBenchingSprites.Add(NPCSprites[1709]);
         AndyBenchingSprites.Add(NPCSprites[1711]);
+        AndyTraySprites.Add(NPCSprites[1701]);
+        AndyTraySprites.Add(NPCSprites[1702]);
+        AndyTraySprites.Add(NPCSprites[1708]);
+        AndyTraySprites.Add(NPCSprites[1707]);
+        AndyTraySprites.Add(NPCSprites[1703]);
+        AndyTraySprites.Add(NPCSprites[1704]);
+        AndyTraySprites.Add(NPCSprites[1706]);
+        AndyTraySprites.Add(NPCSprites[1705]);
         BlackElfSleepDeadSprites.Add(NPCSprites[2395]);
         BlackElfSleepDeadSprites.Add(NPCSprites[2395]);
         BlackElfSleepDeadSprites.Add(NPCSprites[2395]);

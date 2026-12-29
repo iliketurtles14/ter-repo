@@ -163,7 +163,7 @@ public class Sittables : MonoBehaviour
     }
     private bool IsBeingUsed(GameObject obj)
     {
-        if(obj.name == "ETSeat" || obj.name == "Seat")
+        if(obj.name == "ETChair" || obj.name == "Seat")
         {
             return obj.GetComponent<SeatNumber>().isBeingUsed;
         }

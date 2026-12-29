@@ -56,7 +56,7 @@ public class RecipeMenu : MonoBehaviour
             return;
         }
 
-        if(mcs.isTouchingInvSlot && Input.GetMouseButtonDown(0))
+        if(mcs.isTouchingInvSlot && Input.GetMouseButtonDown(0) && !pc.isPaused)
         {
             int slotNum = Convert.ToInt32(mcs.touchedInvSlot.name.Replace("Slot", "")) - 1;
             if (invScript.inventory[slotNum].itemData != null)

@@ -263,7 +263,7 @@ public class BodyController : MonoBehaviour
         AndyLists.Add(new List<Sprite>());
         AndyLists.Add(new List<Sprite>());
         AndyLists.Add(prisonDataScript.AndyBoundSprites);
-        AndyLists.Add(new List<Sprite>());
+        AndyLists.Add(prisonDataScript.AndyTraySprites);
         AndyLists.Add(new List<Sprite>());
         AndyLists.Add(new List<Sprite>());
         BlackElfLists.Add(prisonDataScript.BlackElfSleepDeadSprites);

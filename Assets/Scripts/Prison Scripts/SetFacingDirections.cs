@@ -199,7 +199,7 @@ public class SetFacingDirections : MonoBehaviour //this is for what direction np
         }
         foreach(Transform obj in tiles.Find("GroundObjects"))
         {
-            if(obj.name == "Table")
+            if(obj.name == "Table" || obj.name == "ETTable")
             {
                 tables.Add(obj);
             }

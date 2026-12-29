@@ -939,7 +939,7 @@ public class NPCAI : MonoBehaviour
         Transform newSeat = null;
         foreach (Transform seat in tiles.Find("GroundObjects"))
         {
-            if (seat.name == "Seat" || seat.name == "ETSeat")
+            if (seat.name == "Seat" || seat.name == "ETChair")
             {
                 SeatNumber data = seat.GetComponent<SeatNumber>();
                 if (data.isValidSeat && !data.isBeingUsed)

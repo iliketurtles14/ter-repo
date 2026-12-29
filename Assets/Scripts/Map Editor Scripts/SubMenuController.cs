@@ -39,7 +39,7 @@ public class SubMenuController : MonoBehaviour
     public bool snowing;
     public bool ssVisitors;
     public bool stunRods;
-    public bool perksMsgs;
+    public bool etSpeech;
     public bool tutorial;
     public bool customTileAttributes;
     public bool diffWardenName;
@@ -83,7 +83,7 @@ public class SubMenuController : MonoBehaviour
         extrasPanel.Find("SSVisitorsCheckbox").GetComponent<Image>().sprite = checkDict[ssVisitors];
         extrasPanel.Find("SnowingCheckbox").GetComponent<Image>().sprite = checkDict[snowing];
         extrasPanel.Find("StunRodCheckbox").GetComponent<Image>().sprite = checkDict[stunRods];
-        extrasPanel.Find("PerksMessagesCheckbox").GetComponent<Image>().sprite = checkDict[perksMsgs];
+        extrasPanel.Find("ETSpeechCheckbox").GetComponent<Image>().sprite = checkDict[etSpeech];
         extrasPanel.Find("TutorialCheckbox").GetComponent<Image>().sprite = checkDict[tutorial];
 
         Transform tilesPanel = uic.Find("TilesPanel");

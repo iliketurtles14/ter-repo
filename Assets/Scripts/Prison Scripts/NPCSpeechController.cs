@@ -36,6 +36,21 @@ public class NPCSpeechController : MonoBehaviour
         { "S", "Shower" }, { "E", "Gym" }, { "B", "Canteen" }, { "L", "Canteen" }, { "D", "Canteen" },
         { "FT", "Banter" }, { "LD", "Lockdown" }, { "W", "Banter" }
     };
+    private Dictionary<string, string> cagePeriodSpeechDict = new Dictionary<string, string>
+    {
+        { "S", "ET_Shower_Cage" }, { "E", "ET_Gym_Cage" }, { "B", "ET_Food_Cage" }, { "L", "ET_Food_Cage" }, { "D", "ET_Food_Cage" },
+        { "FT", "ET_Banter_Cage" }, { "LD", "Lockdown" }, { "W", "ET_Banter_Cage" }
+    };
+    private Dictionary<string, string> seanPeriodSpeechDict = new Dictionary<string, string>
+    {
+        { "S", "ET_Shower_Sean" }, { "E", "ET_Gym_Sean" }, { "B", "ET_Food_Sean" }, { "L", "ET_Food_Sean" }, { "D", "ET_Food_Sean" },
+        { "FT", "ET_Banter_Sean" }, { "LD", "Lockdown" }, { "W", "ET_Banter_Sean" }
+    };
+    private Dictionary<string, string> andyPeriodSpeechDict = new Dictionary<string, string>
+    {
+        { "S", "ET_Shower_Andy" }, { "E", "ET_Gym_Andy" }, { "B", "ET_Food_Andy" }, { "L", "ET_Food_Andy" }, { "D", "ET_Food_Andy" },
+        { "FT", "ET_Banter_Andy" }, { "LD", "Lockdown" }, { "W", "ET_Banter_Andy" }
+    };
     private List<string> inmateNames = new List<string>();
     private Transform aStar;
     private Map currentMap;
@@ -206,7 +221,28 @@ public class NPCSpeechController : MonoBehaviour
                     continue;
                 }
                 NPCSpeech speech = randInmate.GetComponent<NPCSpeech>();
-                StartCoroutine(speech.MakeTextBox(speech.GetMessage(periodSpeechDict[scheduleScript.periodCode]), randInmate, false));
+                if (currentMap.etSpeech)
+                {
+                    switch (randInmate.name)
+                    {
+                        case "Inmate1":
+                            StartCoroutine(speech.MakeTextBox(speech.GetMessage(cagePeriodSpeechDict[scheduleScript.periodCode]), randInmate, false));
+                            break;
+                        case "Inmate2":
+                            StartCoroutine(speech.MakeTextBox(speech.GetMessage(seanPeriodSpeechDict[scheduleScript.periodCode]), randInmate, false));
+                            break;
+                        case "Inmate3":
+                            StartCoroutine(speech.MakeTextBox(speech.GetMessage(andyPeriodSpeechDict[scheduleScript.periodCode]), randInmate, false));
+                            break;
+                        default:
+                            StartCoroutine(speech.MakeTextBox(speech.GetMessage(periodSpeechDict[scheduleScript.periodCode]), randInmate, false));
+                            break;
+                    }
+                }
+                else
+                {
+                    StartCoroutine(speech.MakeTextBox(speech.GetMessage(periodSpeechDict[scheduleScript.periodCode]), randInmate, false));
+                }
             }
             else if((scheduleScript.periodCode == "FT" || scheduleScript.periodCode == "W") && randInmate != null)
             {
@@ -236,7 +272,28 @@ public class NPCSpeechController : MonoBehaviour
                     continue;
                 }
                 NPCSpeech speech = randInmate.GetComponent<NPCSpeech>();
-                StartCoroutine(speech.MakeTextBox(speech.GetMessage("Banter"), randInmate, false));
+                if (currentMap.etSpeech)
+                {
+                    switch (randInmate.name)
+                    {
+                        case "Inmate1":
+                            StartCoroutine(speech.MakeTextBox(speech.GetMessage(cagePeriodSpeechDict[scheduleScript.periodCode]), randInmate, false));
+                            break;
+                        case "Inmate2":
+                            StartCoroutine(speech.MakeTextBox(speech.GetMessage(seanPeriodSpeechDict[scheduleScript.periodCode]), randInmate, false));
+                            break;
+                        case "Inmate3":
+                            StartCoroutine(speech.MakeTextBox(speech.GetMessage(andyPeriodSpeechDict[scheduleScript.periodCode]), randInmate, false));
+                            break;
+                        default:
+                            StartCoroutine(speech.MakeTextBox(speech.GetMessage(periodSpeechDict[scheduleScript.periodCode]), randInmate, false));
+                            break;
+                    }
+                }
+                else
+                {
+                    StartCoroutine(speech.MakeTextBox(speech.GetMessage(periodSpeechDict[scheduleScript.periodCode]), randInmate, false));
+                }
             }
             else if(scheduleScript.periodCode == "R" && mainGuard != null)
             {
@@ -298,11 +355,11 @@ public class NPCSpeechController : MonoBehaviour
                         if(UnityEngine.Random.Range(0, 10) == 0)//random easter egg ig
                         {
                             rcPhaseStr = inmateNames[0] + "... (aren't there supposed to be two?)";
-                            StartCoroutine(Shakedown(0, -1));
                         }
+                        StartCoroutine(Shakedown(0, -1));
                     }
 
-                    if(rcPhase != 2)
+                    if (rcPhase != 2)
                     {
                         StartCoroutine(speech.MakeTextBox(speech.GetMessage(rcPhaseStr), mainGuard, false));
                     }

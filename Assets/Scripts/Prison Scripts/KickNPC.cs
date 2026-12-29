@@ -36,7 +36,7 @@ public class KickNPC : MonoBehaviour //I HATE THIS I HATE THIS I HATE THIS I HAT
         yield return new WaitForEndOfFrame(); //wait extra long for SeatNumberSet.cs
         foreach (Transform obj in tiles.Find("GroundObjects"))
         {
-            if((obj.name == "Seat" || obj.name == "ETSeat") && obj.GetComponent<SeatNumber>().isValidSeat)
+            if((obj.name == "Seat" || obj.name == "ETChair") && obj.GetComponent<SeatNumber>().isValidSeat)
             {
                 seats.Add(obj);
             }
@@ -91,7 +91,7 @@ public class KickNPC : MonoBehaviour //I HATE THIS I HATE THIS I HATE THIS I HAT
                 return;
             }
         }
-        else if (Input.GetMouseButtonDown(0) && mcs.isTouchingSittable && (mcs.touchedSittable.name == "Seat" || mcs.touchedSittable.name == "ETSeat") && mcs.touchedSittable.GetComponent<SeatNumber>().isBeingUsed)
+        else if (Input.GetMouseButtonDown(0) && mcs.isTouchingSittable && (mcs.touchedSittable.name == "Seat" || mcs.touchedSittable.name == "ETChair") && mcs.touchedSittable.GetComponent<SeatNumber>().isBeingUsed)
         {
             currentObj = mcs.touchedSittable;
             bool weGood = false;

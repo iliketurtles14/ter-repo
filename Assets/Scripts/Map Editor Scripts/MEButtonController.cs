@@ -334,8 +334,8 @@ public class MEButtonController : MonoBehaviour
                 case "StunRodCheckbox":
                     smc.stunRods = false;
                     break;
-                case "PerksMessagesCheckbox":
-                    smc.perksMsgs = false;
+                case "ETSpeechCheckbox":
+                    smc.etSpeech = false;
                     break;
                 case "TutorialCheckbox":
                     smc.tutorial = false;
@@ -408,8 +408,8 @@ public class MEButtonController : MonoBehaviour
                 case "StunRodCheckbox":
                     smc.stunRods = true;
                     break;
-                case "PerksMessagesCheckbox":
-                    smc.perksMsgs = true;
+                case "ETSpeechCheckbox":
+                    smc.etSpeech = true;
                     break;
                 case "TutorialCheckbox":
                     smc.tutorial = true;

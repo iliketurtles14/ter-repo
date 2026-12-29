@@ -1528,7 +1528,7 @@ Letter Organization=Never have you had so much power at your fingertips in a job
 19=Escaping
 
 [Help_Me_Please]
-0=- Use the W, A, S, and D keys to move.#- Space to toggle combat mode.#- Left Mouse to interact, target, use, and move items.#- Right Mouse to pick up & drop, view profiles.#- Variations of Q and E to exercise.#- Use Q to recruit & dismiss buddies.
+0=- Use the W, A, S, and D keys to move.#- Space to toggle combat mode.#- Left Mouse to interact, target, use, and move items.#- Right Mouse to pick up & drop, view profiles.#- Variations of Q and E to exercise.#- Use Q to recruit & dismiss buddies.#- Use F to stand on desks and tables.
 1=RIGHT CLICK is used for picking up & dropping things. For items, RIGHT CLICK an item on the floor to pick it up, or RIGHT CLICK an item in your inventory to drop it. You can't drop items on top of one another.##You can also pick up and drop desks, knocked out characters, bed sheets, pillows, removable vents and wall blocks, and a list of otther things.
 2=To use an item, LEFT CLICK on it in your inventory to select it. The mouse cursor will change purple to indicate you're in USE mode.##Then just LEFT CLICK again on where you want to use that particular item. You can also use the 1-6 number keys as shortcuts for selecting items.
 3=The Space key is used to toggle attack mode on and off. With attack mode on, left click on someone to target them. Once in range of a target, you'll attack them automatically. To stop attacking either move away, turn off attack mode, or untarget them by clicking elsewhere.##You can increase the damage you do in combat by equipping weapons and increasing your strength stat.
@@ -1833,7 +1833,7 @@ Count=9
 8=I just popped in for a quick bite
 9=An outstanding spread!
 
-[DTAF_Villain]
+[Villain]
 Count=13
 1=You lot are more useless than I ever imagined!
 2=The most successful criminal brain is always the most superior!
@@ -1870,7 +1870,7 @@ Count=18
 17=Take me with you
 18=Don't leave without me
 
-[SS_Santa]
+[Santa]
 Count=12
 1=Ho, Ho, *cough, cough*. Ho
 2=No decorations!

@@ -360,6 +360,7 @@ public class CraftMenu : MonoBehaviour
         string cnFile = File.ReadAllText(cnPath);
 
         string cnToAdd = "";
+        ingredients.Sort();
         foreach(int ingredient in ingredients)
         {
             cnToAdd += ingredient.ToString() + "+";
@@ -368,6 +369,7 @@ public class CraftMenu : MonoBehaviour
         cnToAdd += "=";
         string recipe = cnToAdd;
         cnToAdd = "";
+        results.Sort();
         foreach(int result in results)
         {
             cnToAdd += recipe + result.ToString() + "_" + intellect.ToString() + "\n";

@@ -24,6 +24,7 @@ public class NPCSpeech : MonoBehaviour
     private string playerName;
     private bool ready = false;
     private OutfitController playerOC;
+    private Map currentMap;
     private List<string> guardOutfits = new List<string>
     {
         "Medic", "Guard", "GuardElf", "Henchman", "Soldier"
@@ -50,6 +51,7 @@ public class NPCSpeech : MonoBehaviour
         yield return new WaitForEndOfFrame();
         yield return new WaitForEndOfFrame();
         yield return new WaitForEndOfFrame();
+        currentMap = RootObjectCache.GetRoot("ScriptObject").GetComponent<LoadPrison>().currentMap;
         if (name != "CheckpointCharlie")
         {
             foreach (Transform npc in transform.parent)
@@ -173,7 +175,21 @@ public class NPCSpeech : MonoBehaviour
                     messageType = "MedStaff";
                     break;
                 case "Warden":
-                    messageType = "Warden";
+                    switch (currentMap.wardenCharacter)
+                    {
+                        case "Ringmaster":
+                            messageType = "Ringmaster";
+                            break;
+                        case "Santa":
+                            messageType = "Santa";
+                            break;
+                        case "Villain":
+                            messageType = "Villain";
+                            break;
+                        default:
+                            messageType = "Warden";
+                            break;
+                    }
                     break;
             }
 

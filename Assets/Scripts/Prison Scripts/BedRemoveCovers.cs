@@ -122,7 +122,6 @@ public class BedRemoveCovers : MonoBehaviour //also puts them on
             return;
         }
 
-        PSoundController.PlaySound("step");
         DataSender ds = DataSender.instance;
         SpriteRenderer sr = bed.GetComponent<SpriteRenderer>();
         if (bed.name.Contains("BedVertical"))
@@ -131,11 +130,13 @@ public class BedRemoveCovers : MonoBehaviour //also puts them on
             {
                 AddItem(76);
                 sr.sprite = ds.PrisonObjectImages[261];
+                PSoundController.PlaySound("step");
             }
             else if(sr.sprite == ds.PrisonObjectImages[261]) //pillow only
             {
                 AddItem(65);
                 sr.sprite = ds.PrisonObjectImages[262];
+                PSoundController.PlaySound("step");
             }
         }
         else if (bed.name.Contains("BedHorizontal"))
@@ -144,11 +145,13 @@ public class BedRemoveCovers : MonoBehaviour //also puts them on
             {
                 AddItem(76);
                 sr.sprite = ds.PrisonObjectImages[266];
+                PSoundController.PlaySound("step");
             }
             else if (sr.sprite == ds.PrisonObjectImages[266]) //pillow only
             {
                 AddItem(65);
                 sr.sprite = ds.PrisonObjectImages[267];
+                PSoundController.PlaySound("step");
             }
         }
     }

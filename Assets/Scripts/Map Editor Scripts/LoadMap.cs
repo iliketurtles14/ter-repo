@@ -62,6 +62,83 @@ public class LoadMap : MonoBehaviour
     }
     public void StartLoad(bool isNewMap)
     {
+        if (isNewMap)
+        {
+            TextAsset iniFile = Resources.Load<TextAsset>("Data");
+            data = iniFile.text.Split(new[] { "\r\n", "\n" }, StringSplitOptions.None);
+        }
+        else
+        {
+            ExtensionFilter[] extensions = new ExtensionFilter[]
+            {
+                new ExtensionFilter("Map Files", "zmap")
+            };
+            string[] paths = StandaloneFileBrowser.OpenFilePanel("Select a map file.", "", extensions, false);
+            if (paths.Length < 0) //if nothign was selected
+            {
+                return;
+            }
+
+            try
+            {
+                string a = paths[0];
+            }
+            catch
+            {
+                return;
+            }
+
+            //unzip files
+            string extractPath = Path.Combine(Application.streamingAssetsPath, "temp") + Path.DirectorySeparatorChar;
+
+            ZipFile.ExtractToDirectory(paths[0], extractPath);
+
+            //load Data.ini to a string[]
+            data = File.ReadAllLines(Path.Combine(extractPath, "Data.ini"));
+            File.Delete(Path.Combine(extractPath, "Data.ini"));
+
+            //load other files to memory
+            if (File.Exists(Path.Combine(extractPath, "Tiles.png")))
+            {
+                tiles = ConvertPNGToSprite(Path.Combine(extractPath, "Tiles.png"));
+            }
+            if (File.Exists(Path.Combine(extractPath, "Ground.png")))
+            {
+                ground = ConvertPNGToSprite(Path.Combine(extractPath, "Ground.png"));
+            }
+        }
+
+        for (int i = 0; i < data.Length; i++)
+        {
+            data[i] = data[i].Replace("\n", "").Replace("\r", "");
+        }
+
+        DeleteTempFiles();
+
+        LoadProperties();
+        DeleteTiles();
+        LoadTiles();
+        LoadObjects();
+        LoadObjectProperties();
+        LoadGround();
+
+        //set sizes of ground and grid
+        string rawSizeStr = GetINIVar("Properties", "Size", data);
+        string[] parts = rawSizeStr.Split('x');
+        int gridX = Convert.ToInt32(parts[0]);
+        int gridY = Convert.ToInt32(parts[1]);
+
+        gridLines.GetComponent<RuntimeGrid>().DrawGrid(gridX, gridY);
+        groundsParent.GetComponent<GroundSizeSet>().SetSize();
+
+        LoadZones();
+
+        // vv keep at bottom vv
+        SubMenuController smc = GetComponent<SubMenuController>();
+        smc.RenewCheckboxes();
+    }
+    private void DeleteTempFiles()
+    {
         string path = Path.Combine(Application.streamingAssetsPath, "Prisons", "CustomPrisons") + Path.DirectorySeparatorChar;
         string tempPath = Path.Combine(Application.streamingAssetsPath, "temp") + Path.DirectorySeparatorChar;
         if (File.Exists(path + "Tiles.png"))
@@ -117,70 +194,6 @@ public class LoadMap : MonoBehaviour
             Directory.Delete(tempPath + "Items");
         }
         File.Delete(path + "Data.ini");
-
-        if (isNewMap)
-        {
-            TextAsset iniFile = Resources.Load<TextAsset>("Data");
-            data = iniFile.text.Split(new[] { "\r\n", "\n" }, StringSplitOptions.None);
-        }
-        else
-        {
-            ExtensionFilter[] extensions = new ExtensionFilter[]
-            {
-                new ExtensionFilter("Map Files", "zmap")
-            };
-            string[] paths = StandaloneFileBrowser.OpenFilePanel("Select a map file.", "", extensions, false);
-            if (paths.Length < 0) //if nothign was selected
-            {
-                return;
-            }
-
-            //unzip files
-            string extractPath = Path.Combine(Application.streamingAssetsPath, "temp") + Path.DirectorySeparatorChar;
-
-            ZipFile.ExtractToDirectory(paths[0], extractPath);
-
-            //load Data.ini to a string[]
-            data = File.ReadAllLines(Path.Combine(extractPath, "Data.ini"));
-            File.Delete(Path.Combine(extractPath, "Data.ini"));
-
-            //load other files to memory
-            if (File.Exists(Path.Combine(extractPath, "Tiles.png")))
-            {
-                tiles = ConvertPNGToSprite(Path.Combine(extractPath, "Tiles.png"));
-            }
-            if (File.Exists(Path.Combine(extractPath, "Ground.png")))
-            {
-                ground = ConvertPNGToSprite(Path.Combine(extractPath, "Ground.png"));
-            }
-        }
-
-        for (int i = 0; i < data.Length; i++)
-        {
-            data[i] = data[i].Replace("\n", "").Replace("\r", "");
-        }
-
-        LoadProperties();
-        DeleteTiles();
-        LoadTiles();
-        LoadObjects();
-        LoadObjectProperties();
-        LoadGround();
-
-        //set sizes of ground and grid
-        string rawSizeStr = GetINIVar("Properties", "Size", data);
-        string[] parts = rawSizeStr.Split('x');
-        int gridX = Convert.ToInt32(parts[0]);
-        int gridY = Convert.ToInt32(parts[1]);
-
-        gridLines.GetComponent<RuntimeGrid>().DrawGrid(gridX, gridY);
-        groundsParent.GetComponent<GroundSizeSet>().SetSize();
-
-        LoadZones();
-
-        // vv keep at bottom vv
-        SubMenuController smc = GetComponent<SubMenuController>();
-        smc.RenewCheckboxes();
     }
     private Sprite ConvertPNGToSprite(string path)
     {
@@ -293,7 +306,7 @@ public class LoadMap : MonoBehaviour
         smc.snowing = GetINIVar("Properties", "Snowing", data) == "True";
         smc.stunRods = GetINIVar("Properties", "StunRods", data) == "True";
         smc.ssVisitors = GetINIVar("Properties", "SSVisitors", data) == "True";
-        smc.perksMsgs = GetINIVar("Properties", "PerksMsgs", data) == "True";
+        smc.etSpeech = GetINIVar("Properties", "ETSpeech", data) == "True";
         smc.tutorial = GetINIVar("Properties", "Tutorial", data) == "True";
         smc.diffWardenName = GetINIVar("Properties", "UseDiffWardenName", data) == "True";
         smc.alcaNote = GetINIVar("Properties", "UseAlcaNote", data) == "True";

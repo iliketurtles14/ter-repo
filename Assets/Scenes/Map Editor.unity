@@ -14742,10 +14742,9 @@ MonoBehaviour:
   gridScript: {fileID: 2084084936}
   groundSizeSetScript: {fileID: 1999153955}
   canvases: {fileID: 1843937361}
-  tilesPath: []
-  groundPath: []
-  musicPath: []
-  iconPath: []
+  tilesPath: 
+  groundPath: 
+  iconPath: 
   janitor: 0
   gardening: 0
   laundry: 0
@@ -14763,7 +14762,7 @@ MonoBehaviour:
   snowing: 0
   ssVisitors: 0
   stunRods: 0
-  perksMsgs: 0
+  etSpeech: 0
   tutorial: 0
   customTileAttributes: 0
   diffWardenName: 0
@@ -14828,13 +14827,9 @@ MonoBehaviour:
   groundsParent: {fileID: 1999153954}
   gridLines: {fileID: 2084084937}
   canvases: {fileID: 1843937361}
-  music: []
   tiles: {fileID: 0}
   ground: {fileID: 0}
-  icon: {fileID: 0}
   data: []
-  speech: []
-  items: []
   checkedBox: {fileID: 0}
   uncheckedBox: {fileID: 0}
 --- !u!114 &328373086
@@ -75404,7 +75399,7 @@ GameObject:
   - component: {fileID: 1478451318}
   - component: {fileID: 1478451317}
   m_Layer: 5
-  m_Name: PerksMessagesCheckbox
+  m_Name: ETSpeechCheckbox
   m_TagString: Button
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -101371,7 +101366,7 @@ GameObject:
   - component: {fileID: 2051823195}
   - component: {fileID: 2051823194}
   m_Layer: 5
-  m_Name: PerksMessagesText
+  m_Name: ETSpeechText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -101416,7 +101411,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Perks Msgs
+  m_text: ET Speech
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 24847eac70a39104f96250ba2489cfc7, type: 2}
   m_sharedMaterial: {fileID: 3945515202519179421, guid: 24847eac70a39104f96250ba2489cfc7, type: 2}
@@ -101443,8 +101438,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 35
-  m_fontSizeBase: 35
+  m_fontSize: 40
+  m_fontSizeBase: 40
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18

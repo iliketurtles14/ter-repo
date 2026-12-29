@@ -2673,7 +2673,7 @@ public class LoadPrison : MonoBehaviour
             stunRods = true;
         }
         bool ssVisitors = ssVisitorsStr == "True";
-        bool perksMsgs = GetINIVar("Properties", "PerksMsgs", data) == "True";
+        bool etSpeech = GetINIVar("Properties", "ETSpeech", data) == "True";
         bool tutorial = GetINIVar("Properties", "Tutorial", data) == "True";
         bool customTileAttributes = GetINIVar("Properties", "CustomTileAttributes", data) == "True";
         List<Tile> tileList = new List<Tile>();
@@ -2958,7 +2958,7 @@ public class LoadPrison : MonoBehaviour
                 break;
         }
 
-        Map map = new Map(fileName, type, mapName, note, noteType, wardenName, warden, useAlcaNote, alcaNote, guardCount, inmateCount, tilesetStr, groundStr, musicStr, speechStr, itemsStr, tileset, ground, icon, speech, items, music, customItemSprites, groundObjectProperties, undergroundObjectProperties, ventObjectProperties, roofObjectProperties, amountOfItems, npcLevel, grounds, sizeX, sizeY, hint1, hint2, hint3, snowing, stunRods, ssVisitors, perksMsgs, tutorial, playerBody, playerOutfit, npcBody, npcOutfit, wardenCharacter, routineDict, startingJob, janitor, gardening, laundry, kitchen, tailor, woodshop, metalshop, deliveries, mailman, library, letter, toymaker, taskmaster, manure, tilesList, objNames, objVars, zoneNames, zoneVars, tileList, brokenTile);
+        Map map = new Map(fileName, type, mapName, note, noteType, wardenName, warden, useAlcaNote, alcaNote, guardCount, inmateCount, tilesetStr, groundStr, musicStr, speechStr, itemsStr, tileset, ground, icon, speech, items, music, customItemSprites, groundObjectProperties, undergroundObjectProperties, ventObjectProperties, roofObjectProperties, amountOfItems, npcLevel, grounds, sizeX, sizeY, hint1, hint2, hint3, snowing, stunRods, ssVisitors, etSpeech, tutorial, playerBody, playerOutfit, npcBody, npcOutfit, wardenCharacter, routineDict, startingJob, janitor, gardening, laundry, kitchen, tailor, woodshop, metalshop, deliveries, mailman, library, letter, toymaker, taskmaster, manure, tilesList, objNames, objVars, zoneNames, zoneVars, tileList, brokenTile);
         return map;
     }
     private Sprite ConvertPNGToSprite(string path)

@@ -92,7 +92,7 @@ public class ExportMap : MonoBehaviour
         text += "Snowing=" + subMenuControllerScript.snowing + "\n";
         text += "StunRods=" + subMenuControllerScript.stunRods + "\n";
         text += "SSVisitors=" + subMenuControllerScript.ssVisitors + "\n";
-        text += "PerksMsgs=" + subMenuControllerScript.perksMsgs + "\n";
+        text += "ETSpeech=" + subMenuControllerScript.etSpeech + "\n";
         text += "Tutorial=" + subMenuControllerScript.tutorial + "\n";
         text += "WardenCharacter=" + npc.Find("WardenPicker").GetComponent<Picker>().currentIndex.ToString() + "\n";
         text += "NPCCharacter=" + npc.Find("NPCBodyPicker").GetComponent<Picker>().currentIndex.ToString() + "\n";

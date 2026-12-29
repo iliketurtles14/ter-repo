@@ -44,7 +44,7 @@ public class Map
     public bool snowing;
     public bool stunRods;
     public bool ssVisitors;
-    public bool perksMsgs;
+    public bool etSpeech;
     public bool tutorial;
     public string playerBody;
     public string playerOutfit;
@@ -114,7 +114,7 @@ public class Map
         bool snowing,
         bool stunRods,
         bool ssVisitors,
-        bool perksMsgs,
+        bool etSpeech,
         bool tutorial,
         string playerBody,
         string playerOutfit,
@@ -183,7 +183,7 @@ public class Map
         this.snowing = snowing;
         this.stunRods = stunRods;
         this.ssVisitors = ssVisitors;
-        this.perksMsgs = perksMsgs;
+        this.etSpeech = etSpeech;
         this.tutorial = tutorial;
         this.playerBody = playerBody;
         this.playerOutfit = playerOutfit;
