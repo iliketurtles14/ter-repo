@@ -118,6 +118,7 @@ public class NPCAI : MonoBehaviour
     }
     private void LoadGuardBedPositions()
     {
+        guardBeds.Clear();
         foreach(Transform obj in tiles.Find("GroundObjects"))
         {
             if(obj.name == "GuardBed")
@@ -346,6 +347,7 @@ public class NPCAI : MonoBehaviour
     }
     private void LoadDeskPositions()
     {
+        deskPositions.Clear();
         foreach(Transform obj in tiles.Find("GroundObjects"))
         {
             if(obj.name == "NPCDesk" || obj.name == "PlayerDesk")
@@ -356,6 +358,7 @@ public class NPCAI : MonoBehaviour
     }
     private void LoadSetWaypoints()
     {
+        setWPs.Clear();
         string wpName = "";
         if (name.StartsWith("Inmate"))
         {
@@ -2198,5 +2201,6 @@ public class NPCAI : MonoBehaviour
         }
         StartCoroutine(FinishMovement(false));
         followSchedule = true;
+        GetComponent<NPCAI>().enabled = false; //this resets it
     }
 }

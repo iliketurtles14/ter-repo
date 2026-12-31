@@ -608,7 +608,7 @@ public class Saving : MonoBehaviour
 		save += "[Vents]\n";
 		foreach(Transform obj in tiles.Find("VentObjects"))
 		{
-			if(obj.name != "Vent" && obj.name != "EmptyVentCover" && obj.name != "FakeVent" && !obj.name.Contains("Slats"))
+			if(obj.name != "Vent" && obj.name != "EmptyVentCover(Clone)" && obj.name != "FakeVent" && !obj.name.Contains("Slats"))
 			{
 				continue;
 			}
@@ -1349,7 +1349,13 @@ public class Saving : MonoBehaviour
 				continue; //only applies to slats
 			}
 
-			GameObject obj = Instantiate(Resources.Load<GameObject>("PrisonPrefabs/Objects/" + objName));
+			string resName = objName;
+			if(resName == "EmptyVentCover(Clone)")
+			{
+				resName = "EmptyVentCover";
+			}
+
+			GameObject obj = Instantiate(Resources.Load<GameObject>("PrisonPrefabs/Objects/" + resName));
 			if(obj.GetComponent<TileCollectionData>() != null)
 			{
 				obj.GetComponent<TileCollectionData>().tileData = new TileData();
@@ -1378,7 +1384,7 @@ public class Saving : MonoBehaviour
 				obj.GetComponent<PatchUpHandler>().durability = durab;
 				obj.GetComponent<SpriteRenderer>().sprite = DataSender.instance.PrisonObjectImages[150];
 			}
-			else if(obj.name == "EmptyVentCover")
+			else if(obj.name == "EmptyVentCover(Clone)")
 			{
 				BadObjectData data = new BadObjectData
 				{

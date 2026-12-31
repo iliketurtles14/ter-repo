@@ -51,7 +51,7 @@ public class LadderClimb : MonoBehaviour
     }
     public void Update()
     {
-        if (!HPAScript.isBusy && mcs.isTouchingGroundLadder || mcs.isTouchingVentLadder || mcs.isTouchingRoofLadder)
+        if (!HPAScript.isBusy && !deskStandScript.hasClimbed && (mcs.isTouchingGroundLadder || mcs.isTouchingVentLadder || mcs.isTouchingRoofLadder))
         {
             ic.transform.Find("MouseOverlay").GetComponent<RectTransform>().sizeDelta = new Vector2(45, 50);
             if (mcs.isTouchingGroundLadder)

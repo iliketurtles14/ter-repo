@@ -195,6 +195,11 @@ public class CameraController : MonoBehaviour
                     badHits = Physics2D.RaycastAll(transform.position, vector, rangeOfSight);
                 }
 
+                if(badHits == null)
+                {
+                    continue;
+                }
+
                 RaycastHit2D? badHit = null;
                 foreach (RaycastHit2D aHit in badHits)
                 {

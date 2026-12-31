@@ -24,6 +24,8 @@ public class DeskStand : MonoBehaviour
     public HPAChecker HPAScript;
     private bool desksAreLoaded;
     private List<GameObject> tables = new List<GameObject>();
+    private PauseController pc;
+    public List<GameObject> climbables = new List<GameObject>(); //for VentClimb.cs
     private void Start()
     {
         StartCoroutine(StartWait());
@@ -32,6 +34,7 @@ public class DeskStand : MonoBehaviour
         inventoryCanvas = RootObjectCache.GetRoot("InventoryCanvas");
         tiles = RootObjectCache.GetRoot("Tiles").transform;
         HPAScript = player.GetComponent<HPAChecker>();
+        pc = RootObjectCache.GetRoot("ScriptObject").GetComponent<PauseController>();
 
         colliderOffset.y = -.05f;
         colliderOffset.x = 0;
@@ -68,13 +71,27 @@ public class DeskStand : MonoBehaviour
             return;
         }
 
-        stepladders = new List<GameObject>();
+        stepladders.Clear();
         foreach(Transform obj in tiles.Find("GroundObjects"))
         {
             if(obj.name == "Stepladder")
             {
                 stepladders.Add(obj.gameObject);
             }
+        }
+
+        climbables.Clear();
+        foreach(GameObject desk in desks)
+        {
+            climbables.Add(desk);
+        }
+        foreach(GameObject sl in stepladders)
+        {
+            climbables.Add(sl);
+        }
+        foreach(GameObject table in tables)
+        {
+            climbables.Add(table);
         }
 
         if (hasClimbed)
@@ -85,7 +102,7 @@ public class DeskStand : MonoBehaviour
             }
         }
         
-        if (!HPAScript.isBusy && !hasClimbed && !isClimbing && !isPickedUp)
+        if (!HPAScript.isBusy && !hasClimbed && !isClimbing && !isPickedUp && !pc.isPaused)
         {
             foreach (GameObject desk in desks)
             {

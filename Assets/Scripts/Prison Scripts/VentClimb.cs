@@ -21,7 +21,6 @@ public class VentClimb : MonoBehaviour
     private bool deskIsUnder;
     private GameObject deskUnder;
     private HPAChecker HPAScript;
-    private GameObject[] desks;
     private int groundLayer;
     private int undergroundLayer;
     private int ventLayer;
@@ -64,9 +63,8 @@ public class VentClimb : MonoBehaviour
             if (mcs.isTouchingOpenVent && !selectionScript.aSlotSelected)
             {
                 float distance = Vector2.Distance(player.transform.position, mcs.touchedOpenVent.transform.position);
-                desks = deskStandScript.desks;
                 bool deskIsUnderVent = false;
-                foreach (GameObject desk in desks)
+                foreach (GameObject desk in deskStandScript.climbables)
                 {
                     if (Vector2.Distance(desk.transform.position + offsetVector, mcs.touchedOpenVent.transform.position) <= .01f)
                     {
@@ -125,24 +123,24 @@ public class VentClimb : MonoBehaviour
         player.GetComponent<SpriteRenderer>().sortingLayerName = "Vents";
         player.transform.Find("Outfit").GetComponent<SpriteRenderer>().sortingLayerName = "Vents";
         player.GetComponent<Rigidbody2D>().constraints = RigidbodyConstraints2D.FreezeRotation;
+
+        foreach(GameObject thing in deskStandScript.climbables)
+        {
+            thing.GetComponent<BoxCollider2D>().isTrigger = false;
+        }
     }
     public IEnumerator ClimbVentDown()
     {
         yield return new WaitForEndOfFrame();
 
         PSoundController.PlaySound("door");
-        foreach(Transform desk in tiles.Find("GroundObjects"))
+        foreach(GameObject desk in deskStandScript.climbables)
         {
-            if (!desk.CompareTag("Desk"))
-            {
-                continue;
-            }
-
-            float distance = Vector2.Distance(desk.position + offsetVector, currentOpenVent.transform.position);
+            float distance = Vector2.Distance(desk.transform.position + offsetVector, currentOpenVent.transform.position);
             if(distance < .01f)
             {
                 deskIsUnder = true;
-                deskUnder = desk.gameObject;
+                deskUnder = desk;
                 break;
             }
             else
@@ -155,7 +153,11 @@ public class VentClimb : MonoBehaviour
         Physics2D.IgnoreLayerCollision(playerLayer, groundLayer, false);
 
         if (deskIsUnder)//pulled from the deskstand script
-        {            
+        {
+            foreach(GameObject thing in deskStandScript.climbables)
+            {
+                thing.GetComponent<BoxCollider2D>().isTrigger = true;
+            }
             deskStandScript.shouldStepOff = false;
             yield return new WaitForFixedUpdate();
             player.GetComponent<PlayerCtrl>().enabled = false;
@@ -192,12 +194,6 @@ public class VentClimb : MonoBehaviour
 
             player.GetComponent<SpriteRenderer>().sortingLayerName = "Ground";
             player.transform.Find("Outfit").GetComponent<SpriteRenderer>().sortingLayerName = "Ground";
-
-            desks = deskStandScript.desks;
-            foreach(GameObject desk in desks)
-            {
-                desk.GetComponent<DeskPickUp>().enabled = true;
-            }
         }
     }
     private void DisableAllLayerCollisions()

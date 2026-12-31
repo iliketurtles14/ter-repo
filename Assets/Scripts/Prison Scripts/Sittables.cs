@@ -22,6 +22,7 @@ public class Sittables : MonoBehaviour
     public bool canLeaveSittable;
     public Vector3 verticalVect;
     public Vector3 horizontalVect;
+    private PauseController pc;
     private void Start()
     {
         mcs = RootObjectCache.GetRoot("InventoryCanvas").transform.Find("MouseOverlay").GetComponent<MouseCollisionOnItems>();
@@ -31,6 +32,7 @@ public class Sittables : MonoBehaviour
         HPAScript = player.GetComponent<HPAChecker>();
         mc = RootObjectCache.GetRoot("MenuCanvas").transform;
         selectionScript = GetComponent<InventorySelection>();
+        pc = GetComponent<PauseController>();
     }
     public void Update()
     {
@@ -56,7 +58,7 @@ public class Sittables : MonoBehaviour
             }
         }
 
-        if(canLeaveSittable && onSittable && (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.D)))
+        if(canLeaveSittable && onSittable && !pc.isPaused && (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.D)))
         {
             clearTile = false;
             Vector3 bedOffset;
