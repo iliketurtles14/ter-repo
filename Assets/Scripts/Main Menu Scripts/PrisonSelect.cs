@@ -660,6 +660,10 @@ public class PrisonSelect : MonoBehaviour
             amountOfBonusPrisons = bonusPrisonPaths.Count;
         }
         amountOfCustomPrisons = customPrisonPaths.Count;
+        if(File.Exists(Path.Combine(Application.streamingAssetsPath, "Prisons", "CustomPrisons", "README.txt")))
+        {
+            amountOfCustomPrisons--;
+        }
 
         if (!doneWithInitialLoad)
         {

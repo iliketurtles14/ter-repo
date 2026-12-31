@@ -46,7 +46,10 @@ public class NPCGetOutfit : MonoBehaviour
         tiles = RootObjectCache.GetRoot("Tiles").transform;
         foreach(Transform obj in tiles.Find("GroundObjects"))
         {
-            guardBeds.Add(obj);
+            if(obj.name == "GuardBed")
+            {
+                guardBeds.Add(obj);
+            }
         }
         if((isInmate && npcColData.npcData.desk == null) || (isGuard && guardBeds.Count == 0))
         {

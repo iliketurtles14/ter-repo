@@ -50,6 +50,37 @@ public class ExtraItemBehaviors : MonoBehaviour
     }
     private void Update()
     {
+        //keep non selected stuff up here
+        bool hasFlashlight = false;
+        foreach (InventoryItem item in inventoryScript.inventory)
+        {
+            if (item.itemData != null)
+            {
+                if (item.itemData.id == 174)
+                {
+                    hasFlashlight = true;
+                    break;
+                }
+                else
+                {
+                    hasFlashlight = false;
+                }
+            }
+            else
+            {
+                hasFlashlight = false;
+            }
+        }
+        if (hasFlashlight)
+        {
+            undergroundLight.pointLightOuterRadius = 8.8f;
+        }
+        else
+        {
+            undergroundLight.pointLightOuterRadius = 3.2f;
+        }
+        //end of non selected stuff
+
         if (!selectionScript.aSlotSelected)
         {
             return;
@@ -224,34 +255,6 @@ public class ExtraItemBehaviors : MonoBehaviour
             {
                 PlaceBrace(selectionScript.selectedSlotNum, mcs.touchedEmptyDirt);
             }
-        }
-        bool hasFlashlight = false;
-        foreach(InventoryItem item in inventoryScript.inventory)
-        {
-            if(item.itemData != null)
-            {
-                if(item.itemData.id == 174)
-                {
-                    hasFlashlight = true;
-                    break;
-                }
-                else
-                {
-                    hasFlashlight = false;
-                }
-            }
-            else
-            {
-                hasFlashlight = false;
-            }
-        }
-        if (hasFlashlight)
-        {
-            undergroundLight.pointLightOuterRadius = 8.8f;
-        }
-        else
-        {
-            undergroundLight.pointLightOuterRadius = 3.2f;
         }
     }
     private void PlaceBrace(int slot, GameObject dirt)

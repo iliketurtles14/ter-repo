@@ -178,19 +178,19 @@ public class Ziplines : MonoBehaviour
         OutfitController oc = player.GetComponent<OutfitController>();
 
         int dir = 0;
-        switch (zip.name)
+        switch (zip.name) //these direction numbers are like this because i also put the unused rope sprites with the zip sprites list
         {
             case "ZipRight":
-                dir = 0;
-                break;
-            case "ZipUp":
                 dir = 1;
                 break;
+            case "ZipUp":
+                dir = 3;
+                break;
             case "ZipLeft":
-                dir = 2;
+                dir = 5;
                 break;
             case "ZipDown":
-                dir = 3;
+                dir = 7;
                 break;
         }
         player.GetComponent<SpriteRenderer>().sprite = bc.characterDict[bc.character][14][dir];

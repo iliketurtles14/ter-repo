@@ -16330,6 +16330,7 @@ GameObject:
   - component: {fileID: 567059256}
   - component: {fileID: 567059257}
   - component: {fileID: 567059258}
+  - component: {fileID: 567059259}
   m_Layer: 0
   m_Name: ScriptObject
   m_TagString: Untagged
@@ -16748,6 +16749,7 @@ MonoBehaviour:
   AndyPunchingSprites: []
   AndyBoundSprites: []
   AndyBenchingSprites: []
+  AndyTraySprites: []
   BlackElfSleepDeadSprites: []
   BlackElfPunchingSprites: []
   BlackElfBenchingSprites: []
@@ -18106,6 +18108,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6657225decefdf44abbd9d34d9890625, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShowerEnergySet
+--- !u!114 &567059259
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 567059157}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42975b70c9f17d74b9cf86ae113432ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MineSpawn
 --- !u!1 &573411685
 GameObject:
   m_ObjectHideFlags: 0
@@ -60343,7 +60357,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 1972456887
-  m_SortingOrder: 2
+  m_SortingOrder: 0
   m_TargetDisplay: 0
 --- !u!224 &2079940871
 RectTransform:

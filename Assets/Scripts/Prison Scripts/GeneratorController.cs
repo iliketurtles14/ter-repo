@@ -36,8 +36,7 @@ public class GeneratorController : MonoBehaviour
     {
         if(mcs.isTouchingGenerator && Input.GetMouseButtonDown(0))
         {
-            float distance = Vector2.Distance(player.position, mcs.touchedGenerator.transform.position);
-            if(distance <= 2.4f)
+            if (player.Find("OutBox").GetComponent<BoxCollider2D>().IsTouching(mcs.touchedGenerator.GetComponent<BoxCollider2D>()))
             {
                 FlipGenerator();
             }

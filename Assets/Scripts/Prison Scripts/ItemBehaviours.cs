@@ -845,6 +845,7 @@ public class ItemBehaviours : MonoBehaviour
             }
             Destroy(ropeObject);
             PlayerTransform.position = ropeTilePos;
+            playerColData.playerData.energy += 5;
             isRoping = false;
             RemoveItemDurability(usedItemData.currentDurability, usedItemData.durability);
             PlayerTransform.GetComponent<Rigidbody2D>().constraints = RigidbodyConstraints2D.FreezeRotation;
@@ -914,6 +915,7 @@ public class ItemBehaviours : MonoBehaviour
             }
             Destroy(ropeObject);
             PlayerTransform.position = ropeTilePos;
+            playerColData.playerData.energy += 5;
             isRoping = false;
             RemoveItemDurability(usedItemData.currentDurability, usedItemData.durability);
             PlayerTransform.GetComponent<Rigidbody2D>().constraints = RigidbodyConstraints2D.FreezeRotation;
@@ -1000,6 +1002,7 @@ public class ItemBehaviours : MonoBehaviour
             }
             Destroy(ropeObject);
             PlayerTransform.position = ropeTile.transform.position;
+            playerColData.playerData.energy += 5;
             isRoping = false;
             RemoveItemDurability(usedItemData.currentDurability, usedItemData.durability);
             PlayerTransform.GetComponent<Rigidbody2D>().constraints = RigidbodyConstraints2D.FreezeRotation;
@@ -1013,7 +1016,7 @@ public class ItemBehaviours : MonoBehaviour
             Vector3 direction = (ropeTile.transform.position - PlayerTransform.position).normalized;
             isRoping = true;
             GameObject ropePrefab;
-            ropePrefab = Resources.Load<GameObject>("PrisonPrefabs/Objects/Grapple");
+            ropePrefab = Resources.Load<GameObject>("PrisonPrefabs/Objects/Rope");
             GameObject ropeObject = Instantiate(ropePrefab, PlayerTransform.position, Quaternion.identity, tiles.Find("RoofObjects"));
             Vector2 ropeSize = new Vector2(.1f, .5f);
             ropeObject.GetComponent<SpriteRenderer>().size = ropeSize;
@@ -1035,6 +1038,7 @@ public class ItemBehaviours : MonoBehaviour
             }
             Destroy(ropeObject);
             PlayerTransform.position = ropeTile.transform.position;
+            playerColData.playerData.energy += 5;
             isRoping = false;
             RemoveItemDurability(usedItemData.currentDurability, usedItemData.durability);
             PlayerTransform.GetComponent<Rigidbody2D>().constraints = RigidbodyConstraints2D.FreezeRotation;
@@ -1399,6 +1403,7 @@ public class ItemBehaviours : MonoBehaviour
                 if (tile.position == touchedTileObject.transform.position && tile.name == "Dirt(Clone)")
                 {
                     Destroy(tile.gameObject);
+                    AddBrokenTileItem();
                 }
             }
             if (!northEmpty)
@@ -1854,7 +1859,7 @@ public class ItemBehaviours : MonoBehaviour
         {
             Destroy(touchedTileObject);
         }
-        else if(whatAction == "digging down" || whatAction == "digging up")
+        else if (whatAction == "digging down" || whatAction == "digging up")
         {
             touchedTileObject.GetComponent<Collider2D>().enabled = false;
 
@@ -1868,7 +1873,7 @@ public class ItemBehaviours : MonoBehaviour
             obj.GetComponent<Light2D>().lightCookieSprite = holeUp100;
             obj.GetComponent<Light2D>().intensity = 15;
         }
-        else if(whatAction == "chipping rock")
+        else if (whatAction == "chipping rock")
         {
             Destroy(touchedTileObject);
         }

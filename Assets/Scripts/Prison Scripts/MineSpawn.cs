@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,17 +7,39 @@ public class MineSpawn : MonoBehaviour
 {
     private Transform tiles;
     private Transform player;
+    private List<string> layers = new List<string>
+    {
+        "UndergroundObjects", "GroundObjects", "VentObjects", "RoofObjects"
+    };
     private void Start()
     {
+        StartCoroutine(StartWait());
+    }
+    private IEnumerator StartWait()
+    {
+        yield return new WaitForEndOfFrame();
+        yield return new WaitForEndOfFrame();
+        yield return new WaitForEndOfFrame();
+        yield return new WaitForEndOfFrame();
+        yield return new WaitForEndOfFrame();
         player = RootObjectCache.GetRoot("Player").transform;
         tiles = RootObjectCache.GetRoot("Tiles").transform;
-        SpawnMines();
+        for(int i = 0; i < 4; i++)
+        {
+            foreach(Transform obj in tiles.Find(layers[i]))
+            {
+                if(obj.name == "Mines")
+                {
+                    SpawnMines(obj.gameObject);
+                }
+            }
+        }
     }
-    private void SpawnMines()
+    private void SpawnMines(GameObject mines)
     {
-        string renderLayer = GetComponent<SpriteRenderer>().sortingLayerName;
-        int layer = gameObject.layer;
-        string parent = transform.parent.name;
+        string renderLayer = mines.GetComponent<SpriteRenderer>().sortingLayerName;
+        int layer = mines.layer;
+        string parent = mines.transform.parent.name;
 
         List<Vector3> mineOffsets = new List<Vector3>
         {
@@ -40,12 +63,12 @@ public class MineSpawn : MonoBehaviour
             mine.GetComponent<SpriteRenderer>().sortingLayerName = renderLayer;
             mine.layer = layer;
             mine.transform.parent = tiles.Find(parent);
-            mine.transform.position = transform.position + mineOffsets[randInts[i]];
-            mine.transform.position -= new Vector3(.1f, .1f, 0); //its offset for some reason
+            mine.transform.position = mines.transform.position + mineOffsets[randInts[i]];
+            //mine.transform.position -= new Vector3(.1f, .1f, 0); //its offset for some reason
         }
 
         string parentUp = "lmao";
-        switch (transform.parent.name)
+        switch (mines.transform.parent.name)
         {
             case "UndergroundObjects":
                 parentUp = "GroundObjects";
@@ -60,16 +83,33 @@ public class MineSpawn : MonoBehaviour
                 parentUp = "lmao";
                 break;
         }
+        string sortLayer = "";
+        switch (parentUp)
+        {
+            case "GroundObjects":
+                sortLayer = "Ground";
+                break;
+            case "VentObjects":
+                sortLayer = "Vents";
+                break;
+            case "RoofObjects":
+                sortLayer = "Roof";
+                break;
+        }
 
-        if(parentUp == "lmao")
+        if(parentUp == "lmao" || sortLayer == "")
         {
             return;
         }
         GameObject bigMineObj = new GameObject("BigMine");
         bigMineObj.AddComponent<BoxCollider2D>().isTrigger = true;
         bigMineObj.GetComponent<BoxCollider2D>().size = new Vector2(4.8f, 4.8f);
+        bigMineObj.AddComponent<SpriteRenderer>().sprite = Resources.Load<Sprite>("PrisonResources/UI Stuff/clear");
+        bigMineObj.GetComponent<SpriteRenderer>().sortingOrder = 2;
+        bigMineObj.GetComponent<SpriteRenderer>().sortingLayerName = sortLayer;
+        bigMineObj.layer = LayerMask.NameToLayer(sortLayer);
         bigMineObj.AddComponent<MineBigExplode>();
         bigMineObj.transform.parent = tiles.Find(parentUp);
-        bigMineObj.transform.position = transform.position;
+        bigMineObj.transform.position = mines.transform.position;
     }
 }

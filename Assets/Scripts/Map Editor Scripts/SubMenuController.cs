@@ -100,7 +100,7 @@ public class SubMenuController : MonoBehaviour
 
         Transform notePanel = uic.Find("NotePanel").Find("OptionsPanel");
         notePanel.Find("SeparateNamesCheckbox").GetComponent<Image>().sprite = checkDict[diffWardenName];
-        notePanel.Find("AlcaCheckbox").GetComponent<Image>().sprite = checkDict[diffWardenName];
+        notePanel.Find("AlcaCheckbox").GetComponent<Image>().sprite = checkDict[alcaNote];
         if (diffWardenName)
         {
             notePanel.Find("WardenInputField").gameObject.SetActive(true);

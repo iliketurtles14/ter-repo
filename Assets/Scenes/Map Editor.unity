@@ -49434,7 +49434,7 @@ GameObject:
   - component: {fileID: 1012193181}
   - component: {fileID: 1012193180}
   m_Layer: 5
-  m_Name: Soliatry
+  m_Name: Solitary
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

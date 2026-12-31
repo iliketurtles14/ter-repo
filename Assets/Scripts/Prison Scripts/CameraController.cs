@@ -153,7 +153,8 @@ public class CameraController : MonoBehaviour
                 RaycastHit2D? wallHit = null;
                 foreach (RaycastHit2D aHit in wallHits)
                 {
-                    if (aHit.collider.CompareTag("Wall"))
+                    Tile tile = TileTools.GetTileObj(aHit.collider.gameObject, currentMap);
+                    if (tile != null && !tile.seeThrough)
                     {
                         wallHit = aHit;
                         break;
@@ -169,13 +170,27 @@ public class CameraController : MonoBehaviour
                     Debug.DrawLine(transform.position, new Vector2(transform.position.x, transform.position.y) + vector * rangeOfSight, Color.green);
                 }
 
-                RaycastHit2D[] badHits;
-                try
-                {
-                    badHits = Physics2D.RaycastAll(transform.position, wallHit.Value.point, wallHit.Value.distance);
+                RaycastHit2D[] badHits = null;
 
+                if (wallHit.HasValue)
+                {
+                    if (wallHit.Value.distance < .8f)
+                    {
+                        if (currentVectors != vectors0 && currentVectors != vectors4)
+                        {
+                            badHits = Physics2D.RaycastAll(transform.position, vector, rangeOfSight);
+                        }
+                    }
+                    else
+                    {
+                        badHits = Physics2D.RaycastAll(
+                            transform.position,
+                            vector,
+                            wallHit.Value.distance
+                        );
+                    }
                 }
-                catch
+                else
                 {
                     badHits = Physics2D.RaycastAll(transform.position, vector, rangeOfSight);
                 }

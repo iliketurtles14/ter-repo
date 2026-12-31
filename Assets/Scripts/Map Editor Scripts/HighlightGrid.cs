@@ -61,6 +61,11 @@ public class HighlightGrid : MonoBehaviour
                 bottomLeft += new Vector3(.5f, .3f, 0f);
             }
 
+            if (objectSelectScript.hasSelectedVertToilet)
+            {
+                bottomLeft += new Vector3(0, .4f, 0);
+            }
+
             HighlightSquare(bottomLeft);
         }
 

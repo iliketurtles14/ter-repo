@@ -509,8 +509,8 @@ public class ApplyMainMenuData : MonoBehaviour
         GenieWalkingSprites.Add(NPCSprites[2320]);
         HenchmanWalkingSprites.Add(NPCSprites[2122]);
         HenchmanWalkingSprites.Add(NPCSprites[2123]);
-        HenchmanWalkingSprites.Add(NPCSprites[2127]);
         HenchmanWalkingSprites.Add(NPCSprites[2126]);
+        HenchmanWalkingSprites.Add(NPCSprites[2127]);
         HenchmanWalkingSprites.Add(NPCSprites[2124]);
         HenchmanWalkingSprites.Add(NPCSprites[2125]);
         HenchmanWalkingSprites.Add(NPCSprites[2128]);

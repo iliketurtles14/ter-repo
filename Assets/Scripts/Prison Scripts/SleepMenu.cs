@@ -148,7 +148,7 @@ public class SleepMenu : MonoBehaviour
         yield return new WaitForSeconds(1);
         if (ds.currentSave != -1)
         {
-            saveScript.Save();
+            saveScript.Save(true);
         }
         yield return new WaitForSeconds(1);
         blocker.gameObject.SetActive(false);

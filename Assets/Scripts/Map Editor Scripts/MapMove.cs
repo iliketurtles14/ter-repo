@@ -14,6 +14,11 @@ public class MapMove : MonoBehaviour
     private int moveY;
     private void Update()
     {
+        if(!Input.GetKey(KeyCode.LeftControl) || !Input.GetKey(KeyCode.LeftShift))
+        {
+            return;
+        }
+
         if (Input.GetKeyDown(KeyCode.UpArrow))
         {
             moveY = 1;

@@ -21,6 +21,14 @@ public class SetWardenName : MonoBehaviour
         yield return new WaitForEndOfFrame();
         yield return new WaitForEndOfFrame();
         currentMap = GetComponent<LoadPrison>().currentMap;
+        if (string.IsNullOrEmpty(currentMap.warden) && !string.IsNullOrEmpty(currentMap.wardenName)) //this if and else if statement guarantees that currentMap.wardenName has the wardenName field filled out
+        {
+            currentMap.warden = currentMap.wardenName;
+        }
+        else if (string.IsNullOrEmpty(currentMap.wardenName) && !string.IsNullOrEmpty(currentMap.warden))
+        {
+            currentMap.wardenName = currentMap.warden;
+        }
         string randWardName = wardenNames[UnityEngine.Random.Range(0, wardenNames.Count)];
         if (currentMap.warden.Contains("$warden"))
         {

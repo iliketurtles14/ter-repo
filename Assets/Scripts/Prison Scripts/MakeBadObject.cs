@@ -376,7 +376,7 @@ public class MakeBadObject : MonoBehaviour
         }
 
         //not at the right routine(not work)
-        if (!wrongRoutine && !zonesScript.isTouchingCurrentZone && scheduleScript.periodCode != "W" && zonesScript.timeInPeriod / .75f >= 25f)
+        if (!wrongRoutine && !zonesScript.isTouchingCurrentZone && scheduleScript.periodCode != "W" && zonesScript.timeInPeriod / .75f >= 25f && !hasBadOutfit)
         {
             wrongRoutine = true;
 
@@ -388,14 +388,14 @@ public class MakeBadObject : MonoBehaviour
             };
             CreateBadObject(data, "wrongRoutine");
         }
-        else if (wrongRoutine && (zonesScript.isTouchingCurrentZone || scheduleScript.period == "W" || zonesScript.timeInPeriod / .75f < 25f))
+        else if (wrongRoutine && (zonesScript.isTouchingCurrentZone || scheduleScript.period == "W" || zonesScript.timeInPeriod / .75f < 25f || hasBadOutfit))
         {
             wrongRoutine = false;
             DestroyBadObject("wrongRoutine");
         }
 
         //not at work
-        if (!notAtWork && !zonesScript.isTouchingCurrentZone && scheduleScript.periodCode == "W" && zonesScript.timeInPeriod / .75f >= 25f && !jobsScript.doneWithJob && hasImportantJob)
+        if (!notAtWork && !zonesScript.isTouchingCurrentZone && scheduleScript.periodCode == "W" && zonesScript.timeInPeriod / .75f >= 25f && !jobsScript.doneWithJob && hasImportantJob && !hasBadOutfit)
         {
             notAtWork = true;
 
@@ -407,12 +407,13 @@ public class MakeBadObject : MonoBehaviour
             };
             CreateBadObject(data, "notAtWork");
         }
-        else if (notAtWork && (zonesScript.isTouchingCurrentZone || scheduleScript.periodCode != "W" || zonesScript.timeInPeriod / .75f < 25f || jobsScript.doneWithJob || !hasImportantJob))
+        else if (notAtWork && (zonesScript.isTouchingCurrentZone || scheduleScript.periodCode != "W" || zonesScript.timeInPeriod / .75f < 25f || jobsScript.doneWithJob || !hasImportantJob || hasBadOutfit))
         {
             notAtWork = false;
             DestroyBadObject("notAtWork");
         }
 
+        //out late
         if(!outLate && (!player.transform.Find("Outfit").GetComponent<SpriteRenderer>().enabled || hasInmateOutfit) && unlockDoorsScript.hasLockedCells && !zonesScript.isTouchingYourCell)
         {
             outLate = true;
@@ -528,7 +529,7 @@ public class MakeBadObject : MonoBehaviour
         }
 
         //outside at inside prison
-        if(isOutside && currentMap.grounds == "Inside" && !outsideOnInsideMap && !zonesScript.isTouchingSafe)
+        if(isOutside && currentMap.grounds == "Inside" && !outsideOnInsideMap && !zonesScript.isTouchingSafe && !hasBadOutfit)
         {
             outsideOnInsideMap = true;
             BadObjectData data = new BadObjectData
@@ -540,7 +541,7 @@ public class MakeBadObject : MonoBehaviour
             };
             CreateBadObject(data, "outsideOnInsideMap");
         }
-        else if(!isOutside && (currentMap.grounds != "Inside" || outsideOnInsideMap || zonesScript.isTouchingSafe))
+        else if(!isOutside && (currentMap.grounds != "Inside" || outsideOnInsideMap || zonesScript.isTouchingSafe || hasBadOutfit))
         {
             outsideOnInsideMap = false;
             DestroyBadObject("outsideOnInsideMap");

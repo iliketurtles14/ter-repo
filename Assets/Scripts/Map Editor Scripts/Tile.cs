@@ -92,6 +92,15 @@ public static class TileTools
 
         return map.tilesetData[tileNum];
     }
+    public static Tile GetTileObj(int id, Map map)
+    {
+        if (id >= 100 || id < 0)
+        {
+            return null;
+        }
+
+        return map.tilesetData[id];
+    }
     public static Sprite GetBrokenTileSprite(Map map)
     {
         bool useBasicBrokenTile = true;

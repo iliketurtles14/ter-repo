@@ -4,6 +4,7 @@ using UnityEngine;
 using TMPro;
 using Unity.VisualScripting;
 using System.IO;
+using System;
 
 public class Routine : MonoBehaviour
 {
@@ -254,6 +255,10 @@ public class Routine : MonoBehaviour
                     npcInvRNGScript.SetGuardInv(npc.gameObject);
                 }
             }
+        }
+        catch { }
+        try
+        {
             for (int i = 0; i < 4; i++)
             {
                 foreach (Transform obj in tiles.Find(layers[i]))
@@ -265,7 +270,9 @@ public class Routine : MonoBehaviour
                 }
             }
         }
-        catch { }
+        catch
+        {
+        }
     }
     public void AdvanceDay()
     {
@@ -297,8 +304,63 @@ public class Routine : MonoBehaviour
             }
         }
 
-        List<string> availableJobs = new List<string>(validJobs);
-
+        List<string> availableJobs = new List<string>();
+        if (currentMap.janitor)
+        {
+            availableJobs.Add("Janitor");
+        }
+        if (currentMap.gardening)
+        {
+            availableJobs.Add("Gardening");
+        }
+        if (currentMap.tailor)
+        {
+            availableJobs.Add("Tailor");
+        }
+        if (currentMap.laundry)
+        {
+            availableJobs.Add("Laundry");
+        }
+        if (currentMap.woodshop)
+        {
+            availableJobs.Add("Woodshop");
+        }
+        if (currentMap.library)
+        {
+            availableJobs.Add("Library");
+        }
+        if (currentMap.deliveries)
+        {
+            availableJobs.Add("Deliveries");
+        }
+        if (currentMap.mailman)
+        {
+            availableJobs.Add("Mailman");
+        }
+        if (currentMap.kitchen)
+        {
+            availableJobs.Add("Kitchen");
+        }
+        if (currentMap.metalshop)
+        {
+            availableJobs.Add("Metalshop");
+        }
+        if (currentMap.letter)
+        {
+            availableJobs.Add("Letter Organization");
+        }
+        if (currentMap.taskmaster)
+        {
+            availableJobs.Add("Taskmaster");
+        }
+        if (currentMap.toymaker)
+        {
+            availableJobs.Add("Toymaker");
+        }
+        if (currentMap.manure)
+        {
+            availableJobs.Add("Manure Control");
+        }
 
         foreach (Transform inmate in aStar)
         {

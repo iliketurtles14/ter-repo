@@ -109,7 +109,7 @@ public class Zones : MonoBehaviour
         foreach (Transform zone in tiles.Find("Zones"))
         {
             if (zone.name == "Unsafe" || zone.name == "Safe" || zone.name == "Escape" ||
-                zone.name == "Cells" || zone.name == "Solitary" || zone.name == "YourCell" ||
+                zone.name == "Cell" || zone.name == "Solitary" || zone.name == "YourCell" ||
                 zone.name == "Woodshop" || zone.name == "Metalshop" || zone.name == "Deliveries" ||
                 zone.name == "Kitchen" || zone.name == "Laundry" || zone.name == "Tailorshop" || 
                 zone.name == "Toymaker" || zone.name == "Letter Organization")
@@ -294,7 +294,7 @@ public class Zones : MonoBehaviour
                 {
                     switch (zone.name)
                     {
-                        case "Cells":
+                        case "Cell":
                             isTouchingCells = true;
                             break;
                         case "Escape":

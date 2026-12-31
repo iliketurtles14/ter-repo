@@ -82,7 +82,7 @@ public class SaveMenu : MonoBehaviour
     {
         if(currentType == "save")
         {
-            savingScript.Save();
+            savingScript.Save(false);
             No();
         }
         else if(currentType == "load" && !isQuitting)

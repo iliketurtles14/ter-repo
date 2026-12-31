@@ -26,7 +26,7 @@ public class DeskRNG : MonoBehaviour
     private LoadPrison loadPrisonScript;
     private SetDeskNum setDeskNumScript;
     private ItemDataCreator creator;
-    private List<DeskItem> deskInv;
+    private List<DeskItem> deskInv = null;
     private Dictionary<string, List<int>> percentageDict = new Dictionary<string, List<int>>()
     {
         { "Center Perks", new List<int>() { 0, 5, 5, 40, 30, 20 } },

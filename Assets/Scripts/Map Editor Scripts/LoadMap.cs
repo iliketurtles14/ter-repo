@@ -62,6 +62,8 @@ public class LoadMap : MonoBehaviour
     }
     public void StartLoad(bool isNewMap)
     {
+        DeleteTempFiles();
+
         if (isNewMap)
         {
             TextAsset iniFile = Resources.Load<TextAsset>("Data");
@@ -112,8 +114,6 @@ public class LoadMap : MonoBehaviour
         {
             data[i] = data[i].Replace("\n", "").Replace("\r", "");
         }
-
-        DeleteTempFiles();
 
         LoadProperties();
         DeleteTiles();
@@ -272,7 +272,6 @@ public class LoadMap : MonoBehaviour
         }
         catch(Exception e)
         {
-            Debug.LogError(e.Message);
             jobPanel.Find("StartingJobPicker").GetComponent<Picker>().currentIndex = 0;
         }
 
@@ -788,6 +787,7 @@ public class LoadMap : MonoBehaviour
             //set pos and size
             zoneObj.transform.position = zonePos;
             zoneObj.GetComponent<SpriteRenderer>().size = zoneSize;
+            zoneObj.GetComponent<BoxCollider2D>().size = zoneSize;
 
             //set pos of handles
             nw.localPosition = new Vector3(zoneSize.x / -2f, zoneSize.y / 2f);

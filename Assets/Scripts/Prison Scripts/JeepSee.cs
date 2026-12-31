@@ -115,16 +115,20 @@ public class JeepSee : MonoBehaviour
                 //    Debug.DrawLine(transform.position, new Vector2(transform.position.x, transform.position.y) + vector * rangeOfSight, Color.green);
                 //}
 
-                RaycastHit2D[] badHits;
-                try
-                {
-                    badHits = Physics2D.RaycastAll(transform.position, wallHit.Value.point, wallHit.Value.distance);
+                Vector2 direction = vector;
+                float distance = rangeOfSight;
 
-                }
-                catch
+                if (wallHit.HasValue)
                 {
-                    badHits = Physics2D.RaycastAll(transform.position, vector, rangeOfSight);
+                    distance = wallHit.Value.distance;
                 }
+
+                RaycastHit2D[] badHits = Physics2D.RaycastAll(
+                    transform.position,
+                    direction,
+                    distance,
+                    LayerMask.GetMask("Ground")
+                );
 
                 RaycastHit2D? badHit = null;
                 foreach (RaycastHit2D aHit in badHits)

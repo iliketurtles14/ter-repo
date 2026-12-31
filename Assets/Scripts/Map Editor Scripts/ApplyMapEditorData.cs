@@ -855,7 +855,7 @@ public class ApplyMapEditorData : MonoBehaviour
         uic.Find("ExtrasPanel").Find("SnowingCheckbox").GetComponent<Image>().sprite = UISprites[447];
         uic.Find("ExtrasPanel").Find("StunRodCheckbox").GetComponent<Image>().sprite = UISprites[447];
         uic.Find("ExtrasPanel").Find("SSVisitorsCheckbox").GetComponent<Image>().sprite = UISprites[447];
-        uic.Find("ExtrasPanel").Find("PerksMessagesCheckbox").GetComponent<Image>().sprite = UISprites[447];
+        uic.Find("ExtrasPanel").Find("ETSpeechCheckbox").GetComponent<Image>().sprite = UISprites[447];
         uic.Find("ExtrasPanel").Find("TutorialCheckbox").GetComponent<Image>().sprite = UISprites[447];
         //functionless checkbox
         uic.Find("FunctionlessCheckbox").GetComponent<Image>().sprite = MakeColorTransparent(UISprites[447], new Color(51f / 255f, 51f / 255f, 51f / 255f));

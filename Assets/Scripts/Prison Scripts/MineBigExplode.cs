@@ -14,12 +14,14 @@ public class MineBigExplode : MonoBehaviour
     private Sprite s4;
     private Sprite s5;
     private Sprite s6;
+    private FightEffects fightFX;
     private void Start()
     {
         player = RootObjectCache.GetRoot("Player").transform;
         pData = player.GetComponent<PlayerCollectionData>();
         deathScript = RootObjectCache.GetRoot("ScriptObject").GetComponent<Death>();
         particlesScript = RootObjectCache.GetRoot("ScriptObject").GetComponent<Particles>();
+        fightFX = RootObjectCache.GetRoot("ScriptObject").GetComponent<FightEffects>();
 
         s1 = PadSpriteToSizeBottom(DataSender.instance.UIImages[363], 49, 76); //.033, .167
         s2 = PadSpriteToSizeBottom(DataSender.instance.UIImages[364], 49, 76);
@@ -52,6 +54,7 @@ public class MineBigExplode : MonoBehaviour
         explosionObj.GetComponent<SpriteRenderer>().sortingLayerName = GetComponent<SpriteRenderer>().sortingLayerName;
 
         particlesScript.CreateDust(player.position, 2, player.GetComponent<SpriteRenderer>().sortingLayerName);
+        fightFX.MakeScreenShake();
 
         yield return new WaitForSeconds(.033f);
         explosionObj.GetComponent<SpriteRenderer>().sprite = s2;

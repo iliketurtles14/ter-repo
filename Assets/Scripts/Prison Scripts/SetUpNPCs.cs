@@ -54,9 +54,13 @@ public class SetUpNPCs : MonoBehaviour
         {                 //REMEMBER TO ALSO ADD THIS TO THE LOWER FOREACH LOOP IF ADDING NEW OBJECTS THAT SHOULDNT HAVE COLLISION WITH INMATES
                           //NOW YOU ALSO HAVE TO ADD IT TO THE ASTAR LOOP BELOW
                           //MAKE SURE TO NOT ADD ANY OBJECTS WITH A TRIGGER COLLIDER TO THE FOREACH BELOW
-            if (obj.name == "Seat" || obj.name == "ETChair" || obj.gameObject.CompareTag("Equipment") || obj.gameObject.CompareTag("Door") || obj.name.Contains("Bed") || obj.name.Contains("Desk") || obj.name.Contains("Detector") || obj.name == "InmateShower")
+            if (obj.name == "Seat" || obj.name == "ETChair" || obj.gameObject.CompareTag("Equipment") || obj.gameObject.CompareTag("Door") || obj.name.Contains("Bed") || obj.name.Contains("Desk") || obj.name.Contains("Detector") || obj.name == "InmateShower" || obj.name == "SSCandyCaneLeftTop" || obj.name == "SSCandyCaneRightTop")
             {
                 obj.GetComponent<BoxCollider2D>().isTrigger = true;
+            }
+            if(obj.name == "ETStatueWalkway")
+            {
+                obj.GetComponent<BoxCollider2D>().isTrigger = false;
             }
         }
 
@@ -90,7 +94,7 @@ public class SetUpNPCs : MonoBehaviour
         }
         foreach(Transform obj in tiles.Find("GroundObjects"))
         {
-            if(obj.name == "Seat" || obj.name == "ETChair" || obj.gameObject.CompareTag("Equipment") || obj.gameObject.CompareTag("Door") || obj.name.Contains("Bed") || obj.name.Contains("Desk") || obj.name.Contains("Detector") || obj.name == "InmateShower")
+            if(obj.name == "Seat" || obj.name == "ETChair" || obj.gameObject.CompareTag("Equipment") || obj.gameObject.CompareTag("Door") || obj.name.Contains("Bed") || obj.name.Contains("Desk") || obj.name.Contains("Detector") || obj.name == "InmateShower" || obj.name == "SSCandyCaneLeftTop" || obj.name == "SSCandyCaneRightTop")
             {
                 //do nothing
             }
@@ -120,6 +124,10 @@ public class SetUpNPCs : MonoBehaviour
             if (obj.name == "Seat" || obj.name == "ETChair" || obj.gameObject.CompareTag("Equipment") || obj.gameObject.CompareTag("Door") || obj.name.Contains("Bed") || obj.name.Contains("Desk"))
             {
                 obj.GetComponent<BoxCollider2D>().isTrigger = false;
+            }
+            if (obj.name == "ETStatueWalkway")
+            {
+                obj.GetComponent<BoxCollider2D>().isTrigger = true;
             }
         }
 

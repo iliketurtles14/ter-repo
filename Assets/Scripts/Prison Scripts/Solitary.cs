@@ -252,25 +252,25 @@ public class Solitary : MonoBehaviour
             ladderClimbScript.SendToGround();
         }
         //do stuff to stats
-        PlayerData data = player.GetComponent<PlayerCollectionData>().playerData;
-        data.energy = 0;
-        data.heat = 0;
-        data.strength -= 10;
-        data.speed -= 10;
-        data.intellect -= 10;
-        if(data.strength < 10)
+        PlayerCollectionData playerColData = player.GetComponent<PlayerCollectionData>();
+        playerColData.playerData.energy = 0;
+        playerColData.playerData.heat = 0;
+        playerColData.playerData.strength -= 10;
+        playerColData.playerData.speed -= 10;
+        playerColData.playerData.intellect -= 10;
+        if(playerColData.playerData.strength < 10)
         {
-            data.strength = 10;
+            playerColData.playerData.strength = 10;
         }
-        if(data.speed < 10)
+        if(playerColData.playerData.speed < 10)
         {
-            data.speed = 10;
+            playerColData.playerData.speed = 10;
         }
-        if(data.intellect < 10)
+        if(playerColData.playerData.intellect < 10)
         {
-            data.intellect = 10;
+            playerColData.playerData.intellect = 10;
         }
-        data.health = Mathf.FloorToInt((data.strength / 2) * .75f);
+        playerColData.playerData.health = Mathf.FloorToInt((playerColData.playerData.strength / 2) * .75f);
 
         //remove contra items from player desk
         List<DeskData> datas = new List<DeskData>(); //multiple datas cuz possibility of multiple player desks
@@ -417,6 +417,8 @@ public class Solitary : MonoBehaviour
 
         //rng desks and npc invs
         routineScript.canResetDesks = true;
+
+        playerColData.playerData.heat = 0; //doubel checking (checking it twice so that it's nice!)
 
         yield return new WaitForSeconds(2);
 

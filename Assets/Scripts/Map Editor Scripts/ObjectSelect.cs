@@ -12,6 +12,7 @@ public class ObjectSelect : MonoBehaviour
     public GameObject highlight;
     public bool hasSelectedSpecial;
     public bool hasSelectedETPlaque;
+    public bool hasSelectedVertToilet;
     public TextMeshProUGUI selectedTMP;
 
     private void Update()
@@ -65,14 +66,8 @@ public class ObjectSelect : MonoBehaviour
             hasSelectedSpecial = false;
         }
 
-        if(obj.name == "ETStatuePlaque")
-        {
-            hasSelectedETPlaque = true;
-        }
-        else
-        {
-            hasSelectedETPlaque = false;
-        }
+        hasSelectedETPlaque = obj.name == "ETStatuePlaque";
+        hasSelectedVertToilet = obj.name == "ToiletDown";
     }
     public void DeselectObject()
     {

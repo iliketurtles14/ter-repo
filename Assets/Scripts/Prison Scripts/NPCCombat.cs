@@ -274,6 +274,7 @@ public class NPCCombat : MonoBehaviour
 
         GetComponent<Rigidbody2D>().constraints = RigidbodyConstraints2D.FreezeAll;
         GetComponent<NavMeshAgent>().speed = 0;
+        GetComponent<AILerp>().enabled = false;
         BodyController bc = GetComponent<BodyController>();
         OutfitController oc = GetComponent<OutfitController>();
         isDoingPunchAnim = true;
@@ -326,6 +327,7 @@ public class NPCCombat : MonoBehaviour
         GetComponent<NPCAnimation>().enabled = true;
         GetComponent<Rigidbody2D>().constraints = RigidbodyConstraints2D.FreezeRotation;
         GetComponent<NavMeshAgent>().speed = 8;
+        GetComponent<AILerp>().enabled = true;
 
         float timeBetweenPunches;
         int speed = GetComponent<NPCCollectionData>().npcData.speed;

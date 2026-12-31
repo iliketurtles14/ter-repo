@@ -180,7 +180,7 @@ public class Saving : MonoBehaviour
             }
         }
     }
-    public void Save()
+    public void Save(bool sleepSave)
 	{
 		/*
 		 *  if the player is on a desk or table, dont let the user save
@@ -198,6 +198,7 @@ public class Saving : MonoBehaviour
 		string save = "";
 		save += "[Map]\n";
 		save += "FileName=" + currentMap.fileName + "\n";
+		save += "SleepSave=" + sleepSave + "\n";
 		save += "Type=" + currentMap.mapType.ToString() + "\n";
 		save += "Name=" + currentMap.mapName + "\n";
 		save += "Time=" + routineScript.min + "," + routineScript.sec + "," + routineScript.day + "\n";
@@ -323,7 +324,6 @@ public class Saving : MonoBehaviour
 		}
 		save += "\n";
 		save += "HasFood=" + playerData.hasFood + "\n";
-		save += "CanResetDesks=" + routineScript.canResetDesks + "\n";
 		save += "\n";
 		foreach(Transform npc in aStar)
 		{
@@ -842,7 +842,6 @@ public class Saving : MonoBehaviour
         routineScript.min = Convert.ToInt32(timeVars[0]);
         routineScript.sec = Convert.ToInt32(timeVars[1]);
         routineScript.day = Convert.ToInt32(timeVars[2]);
-        routineScript.canResetDesks = GetINIVar("Map", "CanResetDesks", saveFile) == "True";
         scheduleScript.periodCode = GetINIVar("Map", "Period", saveFile);
 		StartCoroutine(routineScript.TimerCoroutine());
 
@@ -1361,10 +1360,23 @@ public class Saving : MonoBehaviour
 			if(obj.name == "Vent" || obj.name.Contains("Slats"))
 			{
 				obj.GetComponent<TileCollectionData>().tileData.currentDurability = durab;
+				if(obj.name == "Vent")
+				{
+					obj.GetComponent<SpriteRenderer>().sprite = DataSender.instance.PrisonObjectImages[137];
+				}
+				else if(obj.name == "SlatsVertical")
+				{
+					obj.GetComponent<SpriteRenderer>().sprite = DataSender.instance.PrisonObjectImages[40];
+				}
+				else if(obj.name == "SlatsHorizontal")
+				{
+					obj.GetComponent<SpriteRenderer>().sprite = DataSender.instance.PrisonObjectImages[139];
+				}
 			}
 			else if(obj.name == "FakeVent")
 			{
 				obj.GetComponent<PatchUpHandler>().durability = durab;
+				obj.GetComponent<SpriteRenderer>().sprite = DataSender.instance.PrisonObjectImages[150];
 			}
 			else if(obj.name == "EmptyVentCover")
 			{
@@ -1374,6 +1386,8 @@ public class Saving : MonoBehaviour
 					attachedObject = obj
 				};
 				mbo.CreateBadObject(data, "openVent");
+				//138
+				obj.GetComponent<SpriteRenderer>().sprite = DataSender.instance.PrisonObjectImages[138];
 			}
 		}
 
@@ -1779,8 +1793,17 @@ public class Saving : MonoBehaviour
 
         //keep at bottom to avoid tile things getting weird
         SendToLayer(GetINIVar("Player", "Layer", saveFile));
+
+		for(int i = 0; i < 5; i++)
+		{
+			yield return new WaitForEndOfFrame(); //wait for RNGContainers() below
+		}
+        if (GetINIVar("Map", "SleepSave", saveFile) == "True")
+        {
+            routineScript.RNGContainers();
+        }
     }
-	private void SetEscapeObject(GameObject obj, int numCleared)
+    private void SetEscapeObject(GameObject obj, int numCleared)
 	{
 		DataSender ds = DataSender.instance;
 		obj.GetComponent<EscapeObjectHandler>().objectivesCleared = numCleared;

@@ -34,14 +34,7 @@ public class CreateNote : MonoBehaviour
         yield return new WaitForEndOfFrame(); //extra wait for SetWardenName.cs
         playerName = RootObjectCache.GetRoot("Player").GetComponent<PlayerCollectionData>().playerData.displayName.Replace("\n", "");
         currentMap = RootObjectCache.GetRoot("ScriptObject").GetComponent<LoadPrison>().currentMap;
-        if (string.IsNullOrEmpty(currentMap.warden))
-        {
-            wardenName = currentMap.wardenName;
-        }
-        else
-        {
-            wardenName = currentMap.warden;
-        }
+        wardenName = currentMap.wardenName;
     }
     private void Update()
     {

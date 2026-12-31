@@ -193,11 +193,61 @@ public class Death : MonoBehaviour
             mc.Find("PlayerMenuPanel").Find("Weapon").GetComponent<Image>().sprite = clearSprite;
         }
 
+        string outfitStr = "";
+        switch (setInitialOutfitsScript.outfitData.id)
+        {
+            case 29:
+                outfitStr = "Inmate";
+                break;
+            case 33:
+                outfitStr = "POW";
+                break;
+            case 40:
+                outfitStr = "Elf";
+                break;
+            case 50:
+                outfitStr = "Prisoner";
+                break;
+            case 45:
+                outfitStr = "Tux";
+                break;
+            default:
+                outfitStr = "Inmate";
+                break;
+        }
+
+        OutfitController oc = player.GetComponent<OutfitController>();
+        player.transform.Find("Outfit").GetComponent<SpriteRenderer>().sprite = oc.outfitDict[outfitStr][0][1];
+        int outfitItemID = mc.Find("PlayerMenuPanel").GetComponent<PlayerIDInv>().idInv[0].itemData.id;
+        if (outfitItemID == 29 || outfitItemID == 30 || outfitItemID == 31 || outfitItemID == 32 ||
+            outfitItemID == 50 || outfitItemID == 51 || outfitItemID == 52 || outfitItemID == 53) //check if its an inmate outfit (this is because the inmate sleeping outfit sprite is not 16x16 like every other sprite for some reason)
+        {
+            if (NPCSave.instance.playerCharacter != 1)
+            {
+                player.transform.Find("Outfit").localPosition = new Vector3(0, -.025f, 0);
+            }
+            else
+            {
+                player.transform.Find("Outfit").localPosition = new Vector3(0, -.02f, 0);
+            }
+        }
+        else if (outfitItemID == 33 || outfitItemID == 34 || outfitItemID == 35 || outfitItemID == 36)
+        {
+            if (NPCSave.instance.playerCharacter == 1)
+            {
+                player.transform.Find("Outfit").localPosition = new Vector3(0, -.035f, 0);
+            }
+            else
+            {
+                player.transform.Find("Outfit").localPosition = new Vector3(0, -.04f, 0);
+            }
+        }
+
         yield return new WaitForSeconds(1);
         player.GetComponent<PlayerCollectionData>().playerData.heat = 0;
         player.GetComponent<PlayerCollectionData>().playerData.energy -= 50;
         player.GetComponent<PlayerCollectionData>().playerData.health = Mathf.FloorToInt((player.GetComponent<PlayerCollectionData>().playerData.strength / 2) * .75f);
-        player.GetComponent<PlayerCollectionData>().playerData.money -= Mathf.FloorToInt(player.GetComponent<PlayerCollectionData>().playerData.money * .1f);
+        player.GetComponent<PlayerCollectionData>().playerData.money -= Mathf.CeilToInt(player.GetComponent<PlayerCollectionData>().playerData.money * .1f);
 
         yield return new WaitForSeconds(1);//waits for the animation to stop and for the game to allow the player to get off the bed
         player.GetComponent<PlayerCollectionData>().playerData.isDead = false;

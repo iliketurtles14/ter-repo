@@ -2449,6 +2449,21 @@ public class LoadPrison : MonoBehaviour
         string[] data = File.ReadAllLines(Path.Combine(extractPath, "Data.ini"));
         File.Delete(Path.Combine(extractPath, "Data.ini"));
 
+        for (int i = 0; i < data.Length; i++)
+        {
+            data[i] = data[i].Trim();
+            data[i] = data[i].Replace("\n", "");
+            data[i] = data[i].Replace("\r", "");
+            data[i] = data[i].Replace("\u200B", "");
+        }
+
+        string tilesetStr = GetINIVar("Properties", "Tileset", data);
+        string groundStr = GetINIVar("Properties", "Ground", data);
+        string iconStr = GetINIVar("Properties", "Icon", data);
+        string musicStr = GetINIVar("Properties", "Music", data);
+        string speechStr = GetINIVar("Properties", "Speech", data);
+        string itemsStr = GetINIVar("Properties", "Items", data);
+
         //load other files to memory
         if (File.Exists(Path.Combine(extractPath, "Tiles.png")))
         {
@@ -2465,7 +2480,7 @@ public class LoadPrison : MonoBehaviour
             icon = ConvertPNGToSprite(Path.Combine(extractPath, "Icon.png"));
             File.Delete(Path.Combine(extractPath, "Icon.png"));
         }
-        if (File.Exists(Path.Combine(extractPath, "Speech.ini")))
+        if (File.Exists(Path.Combine(extractPath, "Speech.ini")) && speechStr == "Custom")
         {
             speech = File.ReadAllLines(Path.Combine(extractPath, "Speech.ini"));
             File.Delete(Path.Combine(extractPath, "Speech.ini"));
@@ -2474,13 +2489,15 @@ public class LoadPrison : MonoBehaviour
         {
             speech = Resources.Load<TextAsset>("Speech").text.Split("\n");
         }
-        if (File.Exists(Path.Combine(extractPath, "Items.ini")))
+        if (File.Exists(Path.Combine(extractPath, "Items.ini")) && itemsStr == "Custom")
         {
+            Debug.Log("doing the right thing");
             items = File.ReadAllLines(Path.Combine(extractPath, "Items.ini"));
             File.Delete(Path.Combine(extractPath, "Items.ini"));
         }
         else
         {
+            Debug.Log("doing the wrong thing");
             items = Resources.Load<TextAsset>("Items").text.Split("\n");
         }
         if (File.Exists(Path.Combine(extractPath, "Music.zip")))
@@ -2500,14 +2517,6 @@ public class LoadPrison : MonoBehaviour
             }
 
             Directory.Delete(Path.Combine(extractPath, "Items"), true);
-        }
-
-        for (int i = 0; i < data.Length; i++)
-        {
-            data[i] = data[i].Trim();
-            data[i] = data[i].Replace("\n", "");
-            data[i] = data[i].Replace("\r", "");
-            data[i] = data[i].Replace("\u200B", "");
         }
 
         string mapName = GetINIVar("Properties", "MapName", data);
@@ -2539,12 +2548,6 @@ public class LoadPrison : MonoBehaviour
         }
         int guardCount = Convert.ToInt32(GetINIVar("Properties", "Guards", data));
         int inmateCount = Convert.ToInt32(GetINIVar("Properties", "Inmates", data));
-        string tilesetStr = GetINIVar("Properties", "Tileset", data);
-        string groundStr = GetINIVar("Properties", "Ground", data);
-        string iconStr = GetINIVar("Properties", "Icon", data);
-        string musicStr = GetINIVar("Properties", "Music", data);
-        string speechStr = GetINIVar("Properties", "Speech", data);
-        string itemsStr = GetINIVar("Properties", "Items", data);
         if (tilesetStr != "Custom")
         {
             tileset = TextureToSprite(givenDataScript.tileTextureList[tilesetDict[prisonDict[tilesetStr]]]);

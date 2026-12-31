@@ -1,5 +1,7 @@
 using NUnit.Framework;
+using NUnit.Framework.Constraints;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using TMPro;
@@ -34,6 +36,7 @@ public class DebugMenu : MonoBehaviour
     private Transform undergroundLight;
     private Saving savingScript;
     private Transform aStar;
+    private Map currentMap;
     private List<string> objLayers = new List<string>
     {
         "GroundObjects", "UndergroundObjects", "VentObjects", "RoofObjects"
@@ -75,6 +78,16 @@ public class DebugMenu : MonoBehaviour
         {
             CloseMenu();
         }
+        StartCoroutine(StartWait());
+    }
+    private IEnumerator StartWait()
+    {
+        yield return new WaitForEndOfFrame();
+        yield return new WaitForEndOfFrame();
+        yield return new WaitForEndOfFrame();
+        yield return new WaitForEndOfFrame();
+        yield return new WaitForEndOfFrame();
+        currentMap = RootObjectCache.GetRoot("ScriptObject").GetComponent<LoadPrison>().currentMap;
     }
     private void Update()
     {
@@ -160,7 +173,9 @@ public class DebugMenu : MonoBehaviour
                 "/wardenMove\n\t" +
                 "/getPlayerFloorTileData\n\t" +
                 "/sharkSpeed [float speed (default:3.5)]\n\t" +
-                "/removeFood";
+                "/removeFood\n\t" +
+                "/rng\n\t" +
+                "/getTileData [int tileID]";
             return;
         }
 
@@ -338,7 +353,7 @@ public class DebugMenu : MonoBehaviour
             }
             else
             {
-                savingScript.Save();
+                savingScript.Save(false);
                 output.text += "\nSaving to slot " + ds.currentSave + ".";
             }
             return;
@@ -428,10 +443,39 @@ public class DebugMenu : MonoBehaviour
             output.text += "\nSetting the sharks' speeds to " + newSpeed.ToString() + ".";
             return;
         }
-        if (args[0] == "/removeFood")
+        if (command == "/removeFood")
         {
             player.GetComponent<PlayerCollectionData>().playerData.hasFood = false;
             output.text += "\nSetting playerData.hasFood to false.";
+            return;
+        }
+        if (command == "/rng")
+        {
+            routineScript.RNGContainers();
+            output.text += "\nRandomizing desks and other containers.";
+            return;
+        }
+        if (args[0] == "/getTileData")
+        {
+            try
+            {
+                int id = Convert.ToInt32(args[1]);
+                Tile tile = TileTools.GetTileObj(id, currentMap);
+                string outText = "\ntype: " + tile.GetTileType() + "\n";
+                outText += "roofLedgeType: " + tile.GetRoofLedgeType() + "\n";
+                outText += "roofFloorHeight: " + tile.GetRoofFloorHeight() + "\n";
+                outText += "drawsShads: " + tile.drawsShads + "\n";
+                outText += "drawAbovePlayer: " + tile.drawAbovePlayer + "\n";
+                outText += "canPath: " + tile.canPath + "\n";
+                outText += "belowShads: " + tile.belowShads + "\n";
+                outText += "seeThrough: " + tile.seeThrough + "\n";
+                outText += "isBroken: " + tile.isBroken;
+                output.text += outText;
+            }
+            catch
+            {
+                output.text += "\nInvalid tile ID.";
+            }
             return;
         }
         //keep at end

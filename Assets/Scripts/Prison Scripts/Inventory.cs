@@ -314,6 +314,11 @@ public class Inventory : MonoBehaviour
             }
             else if (!Physics2D.GetIgnoreLayerCollision(playerLayer, undergroundLayer)) //underground deropping
             {
+                if (inventory[slotIndex].itemData.id == 123)
+                {
+                    PSoundController.PlaySound("lose");
+                    return;
+                }
                 Vector3 playerPosition = Player.transform.position;
                 GameObject droppedItem = Instantiate(inventory[slotIndex].itemData.prefab, playerCollisionScript.playerFloor.transform.position, Quaternion.identity, tiles.Find("UndergroundObjects"));
                 droppedItem.GetComponent<ItemCollectionData>().itemData = inventory[slotIndex].itemData;
